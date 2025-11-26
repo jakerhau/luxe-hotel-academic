@@ -1,0 +1,67 @@
+meta {
+  name: Get restrictions by date range
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/restrictions/room-types/{{roomTypeId}}/date-range?startDate={{startDate}}&endDate={{endDate}}
+  body: none
+  auth: none
+}
+
+params:query {
+  startDate: {{startDate}}
+  endDate: {{endDate}}
+}
+
+vars:pre-request {
+  hotelId: 1
+  roomTypeId: 1
+  startDate: 2025-11-10
+  endDate: 2025-11-11
+}
+
+docs {
+  # Get Restrictions By Date Range API
+  
+  ## Mô tả
+  API này lấy tất cả restrictions của một loại phòng trong khoảng thời gian cụ thể.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/hotels/{hotelId}/restrictions/room-types/{roomTypeId}/date-range?startDate={startDate}&endDate={endDate}`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  - `roomTypeId` (Long): ID của loại phòng
+  
+  ## Query Parameters
+  - `startDate` (LocalDate, required): Ngày bắt đầu (format: YYYY-MM-DD)
+  - `endDate` (LocalDate, required): Ngày kết thúc (format: YYYY-MM-DD)
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Restrictions by date range retrieved successfully",
+    "result": [
+      {
+        "id": 1,
+        "hotelId": 1,
+        "roomTypeId": 1,
+        "roomTypeName": "Deluxe Room",
+        "date": "2025-01-01",
+        "scope": "CHECKOUT",
+        "closedToArrival": false,
+        "closedToDeparture": false,
+        "minLengthOfStay": 2,
+        "maxLengthOfStay": 7
+      }
+    ]
+  }
+  ```
+  
+}

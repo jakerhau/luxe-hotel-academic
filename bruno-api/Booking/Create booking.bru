@@ -1,0 +1,73 @@
+meta {
+  name: Create booking
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{PrefixURL}}/public/bookings
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "holdId": 3,
+    "guest": {
+      "firstName": "John",
+      "lastName": "Doe",
+      "email": "john.doe@example.com",
+      "phone": "+84123456789",
+      "city": "Ho Chi Minh",
+      "country": "Vietnam",
+      "notes": "Early check-in preferred"
+    }
+  }
+}
+
+docs {
+  # Create Booking
+  
+  - Endpoint: `POST {{PrefixURL}}/api/public/bookings`
+  - Tạo đơn đặt phòng từ Hold đã có
+  - Request body:
+    - holdId: ID của hold đã tạo trước đó
+    - guest: Thông tin khách hàng
+      - firstName: Tên
+      - lastName: Họ
+      - email: Email
+      - phone: Số điện thoại
+      - city: Thành phố
+      - country: Quốc gia
+      - notes: Ghi chú (tùy chọn)
+  
+  Flow:
+  1. INSERT vào bảng bookings
+  2. INSERT vào bảng booking_guests
+  3. UPDATE trạng thái holds thành CONFIRMED
+  4. UPDATE payment gắn với booking
+  5. INSERT vào inventory_ledger để hoàn tác giữ chỗ và xác nhận đặt phòng
+  6. INSERT vào bảng booking_rooms
+  7. UPDATE trạng thái rooms thành OCCUPIED
+
+  ** Ket qua:
+  ```json
+  {
+    "status": 200,
+    "message": "Booking created",
+    "result": {
+      "id": 1,
+      "code": "BK-1730435400000",
+      "hotelName": "Hotel 1",
+      "roomTypeName": "Room Type 1",
+      "ratePlanName": "Rate Plan 1",
+      "packageName": "Package 1",
+      "qty": 2,
+      "state": "RESERVED",
+      "currency": "VND",
+      "totalPrice": 10000.00,
+      "checkinDate": "2025-11-01",
+      "checkoutDate": "2025-11-03"
+  }
+  ```
+}

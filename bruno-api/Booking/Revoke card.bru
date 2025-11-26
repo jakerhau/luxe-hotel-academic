@@ -1,0 +1,108 @@
+meta {
+  name: Revoke card
+  type: http
+  seq: 8
+}
+
+patch {
+  url: {{PrefixURL}}/pms/front-desk/revoke-card/{{bookingCode}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "cardId": 1,
+    "reason": "Guest reported card lost"
+  }
+}
+
+vars:pre-request {
+  bookingCode: BK-1234567890
+}
+
+docs {
+  # Revoke Card API
+  
+  ## Mô tả
+  API này cho phép vô hiệu hóa một thẻ từ cụ thể cho booking đang ở trạng thái CHECKED_IN. API này hữu ích khi khách hàng báo mất thẻ hoặc cần vô hiệu hóa thẻ vì lý do bảo mật.
+  
+  ## Endpoint
+  `PATCH {{PrefixURL}}/pms/front-desk/revoke-card/{bookingCode}`
+  
+  ## Path Parameters
+  - `bookingCode` (string): Mã booking chứa thẻ cần vô hiệu hóa
+  
+  ## Request Body
+  ```json
+  {
+    "cardId": 1,
+    "reason": "Guest reported card lost"
+  }
+  ```
+  
+  ### Request Body Parameters
+  - `cardId` (Long, required): ID của thẻ từ cần vô hiệu hóa
+  - `reason` (string, optional): Lý do vô hiệu hóa thẻ
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Card revoked successfully",
+    "result": {
+      "id": 1,
+      "code": "BK-1234567890",
+      "hotelName": "Hotel ABC",
+      "roomTypeName": "Deluxe Double",
+      "ratePlanName": "Standard",
+      "packageName": null,
+      "qty": 1,
+      "state": "CHECKED_IN",
+      "currency": "VND",
+      "totalPrice": 2500000,
+      "checkinDate": "2025-11-01",
+      "checkoutDate": "2025-11-03"
+    }
+  }
+  ```
+  
+  ### Lỗi không tìm thấy booking (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Booking not found"
+  }
+  ```
+  
+  ### Lỗi booking không ở trạng thái CHECKED_IN (400 Bad Request):
+  
+  ```json
+  {
+    "status": 400,
+    "message": "Bad request"
+  }
+  ```
+  
+  ### Lỗi không tìm thấy thẻ được gán (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Not found"
+  }
+  ```
+  
+  ## Lưu ý
+  - Booking phải có state = CHECKED_IN mới có thể vô hiệu hóa thẻ
+  - Thẻ phải đang được gán cho booking (state = ASSIGNED trong CardAssignment)
+  - Sau khi vô hiệu hóa, thẻ sẽ chuyển sang trạng thái INACTIVE
+  - CardAssignment sẽ có state = REVOKED và note sẽ chứa lý do vô hiệu hóa
+  - Booking vẫn giữ nguyên trạng thái CHECKED_IN sau khi vô hiệu hóa thẻ
+  
+}
+

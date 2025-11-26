@@ -1,0 +1,53 @@
+meta {
+  name: Delete role
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{PrefixURL}}/roles/{{roleId}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  roleId: TEST_ROLE
+}
+
+docs {
+  # Delete Role API
+  
+  ## Mô tả
+  API này xóa một vai trò khỏi hệ thống.
+  
+  ## Endpoint
+  `DELETE {{PrefixURL}}/roles/{roleId}`
+  
+  ## Path Parameters
+  - `roleId` (string): ID của vai trò cần xóa
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Deleted role"
+  }
+  ```
+  
+  ### Lỗi không tìm thấy (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Role not found"
+  }
+  ```
+  
+  ## Lưu ý
+  - Không thể xóa vai trò đang được sử dụng bởi người dùng
+  
+}
+

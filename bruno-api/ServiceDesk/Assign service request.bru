@@ -1,0 +1,87 @@
+meta {
+  name: Assign service request
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{PrefixURL}}/pms/service-desk/requests/{{requestId}}/assign
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "staffUserId": 5,
+    "priority": 2,
+    "slaHours": 2
+  }
+}
+
+vars:pre-request {
+  requestId: 1
+}
+
+docs {
+  # Assign Service Request API
+  
+  ## Mô tả
+  API này cho phép phân công yêu cầu dịch vụ cho nhân viên. Sau khi phân công, trạng thái chuyển sang IN_PROGRESS.
+  
+  ## Endpoint
+  `POST {{PrefixURL}}/pms/service-desk/requests/{requestId}/assign`
+  
+  ## Path Parameters
+  - `requestId` (Long): ID của yêu cầu dịch vụ
+  
+  ## Request Body
+  ```json
+  {
+    "staffUserId": 5,
+    "priority": 2,
+    "slaHours": 2
+  }
+  ```
+  
+  ### Request Body Parameters
+  - `staffUserId` (Long, required): ID của nhân viên được phân công
+  - `priority` (Integer, optional): Mức ưu tiên (1 cao nhất, mặc định 3)
+  - `slaHours` (Integer, optional): SLA tính bằng giờ
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Service request assigned successfully",
+    "result": {
+      "id": 1,
+      "bookingId": 1,
+      "bookingCode": "BK-1234567890",
+      "customerNote": "Need extra towels",
+      "category": "HK",
+      "state": "IN_PROGRESS",
+      "createdAt": "2025-11-01T10:00:00",
+      "updatedAt": "2025-11-01T10:00:00",
+      "assignment": {
+        "id": 1,
+        "staffUserId": 5,
+        "staffName": "staff@example.com",
+        "priority": 2,
+        "assignedAt": "2025-11-01T10:05:00",
+        "resolvedAt": null,
+        "slaDueAt": "2025-11-01T12:05:00"
+      }
+    }
+  }
+  ```
+  
+  ## Lưu ý
+  - Chỉ có thể phân công yêu cầu ở trạng thái OPEN
+  - Trạng thái tự động chuyển sang IN_PROGRESS
+  - Nếu có SLA, thời gian due được tính tự động
+  
+}
+

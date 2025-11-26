@@ -1,0 +1,66 @@
+meta {
+  name: Get inventory by room type and date
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/inventory/room-types/{{roomTypeId}}/date/{{date}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  hotelId: 1
+  roomTypeId: 1
+  date: 2025-01-01
+}
+
+docs {
+  # Get Inventory By Room Type And Date API
+  
+  ## Mô tả
+  API này lấy inventory record cho một loại phòng cụ thể trong một ngày cụ thể.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/hotels/{hotelId}/inventory/room-types/{roomTypeId}/date/{date}`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  - `roomTypeId` (Long): ID của loại phòng
+  - `date` (LocalDate): Ngày (format: YYYY-MM-DD)
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Inventory by date fetched successfully",
+    "result": {
+      "id": 1,
+      "hotelId": 1,
+      "roomTypeId": 1,
+      "roomTypeName": "Deluxe Room",
+      "date": "2025-01-01",
+      "allotment": 40,
+      "available": 35,
+      "booked": 5
+    }
+  }
+  ```
+  
+  ### Lỗi - Không tìm thấy (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Inventory not found"
+  }
+  ```
+  
+  ## Lưu ý
+  - Mỗi combination của hotel, room type và date chỉ có một inventory record
+  - Date phải theo format YYYY-MM-DD
+}

@@ -1,0 +1,102 @@
+meta {
+  name: Check-out
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{PrefixURL}}/pms/front-desk/check-out/{{bookingCode}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "paymentMethod": "",
+    "note": ""
+  }
+}
+
+vars:pre-request {
+  bookingCode: BK-1234567890
+}
+
+docs {
+  # Check-out API
+  
+  ## Mô tả
+  API này cho phép thực hiện check-out cho một booking và hoàn tất các thủ tục thanh toán. Booking phải có trạng thái CHECKED_IN để có thể check-out thành công. Sau khi check-out, trạng thái booking sẽ chuyển sang CHECKED_OUT, folio (nếu có) sẽ được đóng lại, và các phòng được gán sẽ được giải phóng.
+  
+  ## Endpoint
+  `PATCH {{PrefixURL}}/pms/front-desk/check-out/{bookingCode}`
+  
+  ## Path Parameters
+  - `bookingCode` (string): Mã booking cần check-out
+  
+  ## Request Body (Optional)
+  ```json
+  {
+    "paymentMethod": "Cash",
+    "note": "Guest satisfied with service"
+  }
+  ```
+  
+  ### Request Body Parameters
+  - `paymentMethod` (string, optional): Phương thức thanh toán
+  - `note` (string, optional): Ghi chú khi check-out
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Check-out successful",
+    "result": {
+      "id": 1,
+      "code": "BK-1234567890",
+      "hotelName": "Hotel ABC",
+      "roomTypeName": "Deluxe Double",
+      "ratePlanName": "Standard",
+      "packageName": null,
+      "qty": 1,
+      "state": "CHECKED_OUT",
+      "currency": "VND",
+      "totalPrice": 2500000,
+      "checkinDate": "2025-11-01",
+      "checkoutDate": "2025-11-03"
+    }
+  }
+  ```
+  
+  ### Lỗi không tìm thấy booking (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Booking not found"
+  }
+  ```
+  
+  ### Lỗi booking không ở trạng thái CHECKED_IN (400 Bad Request):
+  
+  ```json
+  {
+    "status": 400,
+    "message": "Bad request"
+  }
+  ```
+  
+  ## Lưu ý
+  - Booking phải có state = CHECKED_IN mới có thể check-out
+  - Sau khi check-out thành công, state sẽ chuyển sang CHECKED_OUT
+  - Booking sau khi check-out sẽ không còn trong danh sách in-house
+  - Folio (nếu có) sẽ được đóng lại (state = CLOSED)
+  - Tất cả các phòng được gán cho booking sẽ được giải phóng và chuyển sang trạng thái AVAILABLE
+  - Tất cả các thẻ từ được gán cho booking sẽ bị vô hiệu hóa (state = INACTIVE) và CardAssignment sẽ có state = RETURNED
+  - Request body là optional, có thể gửi một JSON rỗng hoặc bỏ qua hoàn toàn
+  - Note trong request body sẽ được lưu vào CardAssignment nếu có
+  
+}
+

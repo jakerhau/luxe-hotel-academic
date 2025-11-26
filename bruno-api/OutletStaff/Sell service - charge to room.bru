@@ -1,0 +1,92 @@
+meta {
+  name: Sell service - charge to room
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{PrefixURL}}/pms/outlet-staff/sell-service
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "roomNumber": "101",
+    "serviceType": "RESTAURANT",
+    "description": "Bữa sáng buffet",
+    "amount": 625000,
+    "qty": 2,
+    "chargeToRoom": true
+  }
+}
+
+docs {
+  # Sell Service - Charge to Room API
+  
+  ## Mô tả
+  API này cho phép nhân viên Outlet bán dịch vụ và ghi nợ vào phòng (folio).
+  
+  ## Endpoint
+  `POST {{PrefixURL}}/pms/outlet-staff/sell-service`
+  
+  ## Request Body
+  ```json
+  {
+    "roomNumber": "101",
+    "serviceType": "RESTAURANT",
+    "description": "Bữa sáng buffet",
+    "amount": 625000,
+    "qty": 2,
+    "chargeToRoom": true
+  }
+  ```
+  
+  ### Request Body Parameters
+  - `roomNumber` (String, required): Số phòng (ví dụ: "101")
+  - `cardCode` (String, optional): Mã thẻ từ (ví dụ: "CARD123")
+  - `serviceType` (String, required): Loại dịch vụ (RESTAURANT, SPA, LAUNDRY, etc.)
+  - `description` (String, required): Mô tả dịch vụ
+  - `amount` (BigDecimal, required): Đơn giá
+  - `qty` (BigDecimal, optional): Số lượng (mặc định: 1)
+  - `chargeToRoom` (Boolean, optional): true = ghi nợ vào phòng, false = trả tiền ngay (mặc định: false)
+  
+  ## Response
+  
+  ### Thành công - Ghi nợ vào phòng (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Service sold successfully",
+    "result": {
+      "id": 1,
+      "bookingId": 1,
+      "folioId": 1,
+      "serviceType": "RESTAURANT",
+      "description": "Bữa sáng buffet",
+      "amount": 625000,
+      "qty": 2,
+      "chargeToRoom": true,
+      "paymentStatus": "CHARGED",
+      "transactionDate": "2025-01-15T08:30:00"
+    }
+  }
+  ```
+  
+  ### Lỗi - Không thể ghi nợ (400 Bad Request):
+  
+  ```json
+  {
+    "status": 400,
+    "message": "Cannot charge to room - folio closed"
+  }
+  ```
+  
+  ## Lưu ý
+  - Khi chargeToRoom = true, chi phí sẽ được thêm vào FolioLine
+  - Folio phải ở trạng thái OPEN để có thể ghi nợ
+  - Booking phải ở trạng thái CHECKED_IN
+  
+}
+

@@ -1,0 +1,27 @@
+meta {
+  name: Search available room
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{PrefixURL}}/public/hotels/{{hotelId}}/availability?checkin_date={{checkinDate}}&checkout_date={{checkoutDate}}&adults={{adults}}&children={{children}}&hotel_id={{hotelId}}
+  body: none
+  auth: none
+}
+
+params:query {
+  checkin_date: {{checkinDate}}
+  checkout_date: {{checkoutDate}}
+  adults: {{adults}}
+  children: {{children}}
+  hotel_id: {{hotelId}}
+}
+
+vars:pre-request {
+  checkinDate: 2025-12-24
+  checkoutDate: 2025-12-26
+  adults: 2
+  children: 0
+  hotelId: 1
+}

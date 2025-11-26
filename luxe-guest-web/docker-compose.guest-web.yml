@@ -1,0 +1,43 @@
+# ============================================
+# LUXE GUEST WEB - Production (Next.js)
+# (Project-local compose)
+# ============================================
+
+services:
+  guest-web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    image: luxe-guest-web:production
+    container_name: guest-web
+    restart: unless-stopped
+    ports:
+      - "${WEB_GUEST_PORT:-8081}:3030"
+    environment:
+      - NODE_ENV=production
+      - NEXT_TELEMETRY_DISABLED=1
+      - API_BASE_URL=${API_BASE_URL:-http://localhost:8088}
+    networks:
+      - luxe-hotel
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3030/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 512M
+        reservations:
+          cpus: '0.5'
+          memory: 256M
+    labels:
+      - "com.luxe.app=guest-web"
+      - "com.luxe.environment=production"
+
+networks:
+  luxe-hotel:
+    name: luxe-hotel
+    driver: bridge

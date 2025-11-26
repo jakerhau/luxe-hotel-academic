@@ -1,0 +1,62 @@
+meta {
+  name: Get service requests by booking id
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{PrefixURL}}/pms/service-desk/requests/booking/{{bookingId}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  bookingId: 1
+}
+
+docs {
+  # Get Service Requests by Booking ID API
+  
+  ## Mô tả
+  API này trả về danh sách tất cả yêu cầu dịch vụ của một booking.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/pms/service-desk/requests/booking/{bookingId}`
+  
+  ## Path Parameters
+  - `bookingId` (Long): ID của booking
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Service requests found",
+    "result": [
+      {
+        "id": 1,
+        "bookingId": 1,
+        "bookingCode": "BK-1234567890",
+        "customerNote": "Need extra towels",
+        "category": "HK",
+        "state": "RESOLVED",
+        "createdAt": "2025-11-01T10:00:00",
+        "updatedAt": "2025-11-01T10:15:00",
+        "assignment": {
+          "id": 1,
+          "staffUserId": 5,
+          "staffName": "staff@example.com",
+          "priority": 2,
+          "assignedAt": "2025-11-01T10:05:00",
+          "resolvedAt": "2025-11-01T10:15:00",
+          "slaDueAt": "2025-11-01T12:05:00"
+        }
+      }
+    ]
+  }
+  ```
+  
+}
+

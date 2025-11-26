@@ -1,0 +1,57 @@
+meta {
+  name: Get Rate plan
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/rate-plans
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  hotelId: 1
+}
+
+docs {
+  # Get All Rate Plans API
+  
+  ## Mô tả
+  API này lấy danh sách tất cả rate plans (gói giá) của một khách sạn.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/hotels/{hotelId}/rate-plans`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Fetched all rate plans",
+    "result": [
+      {
+        "id": 1,
+        "code": "RL-881",
+        "name": "Standard Rate",
+        "policyJson": "{\"notes\": \"Gói giá linh hoạt nhất, phù hợp cho khách du lịch tự do.\"}"
+      },
+      {
+        "id": 2,
+        "code": "RL-882",
+        "name": "Non-Refundable Rate",
+        "policyJson": "{\"notes\": \"Gói giá không hoàn tiền, ưu đãi hơn.\"}"
+      }
+    ]
+  }
+  ```
+  
+  ## Lưu ý
+  - Trả về tất cả rate plans của khách sạn
+  - Rate plan định nghĩa các quy tắc và chính sách giá cả
+}

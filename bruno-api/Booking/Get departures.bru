@@ -1,0 +1,64 @@
+meta {
+  name: Get departures
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{PrefixURL}}/pms/front-desk/departures
+  body: none
+  auth: none
+}
+
+docs {
+  # Get Departures Today API
+  
+  ## Mô tả
+  API này trả về danh sách tất cả các booking có ngày check-out là hôm nay và trạng thái là CHECKED_IN (khách đang ở).
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/pms/front-desk/departures`
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Fetched departures for today",
+    "result": [
+      {
+        "id": 3,
+        "code": "BK-1234567892",
+        "hotelName": "Hotel ABC",
+        "roomTypeName": "Standard Twin",
+        "ratePlanName": "Standard",
+        "packageName": null,
+        "qty": 1,
+        "state": "CHECKED_IN",
+        "currency": "VND",
+        "totalPrice": 3000000,
+        "checkinDate": "2025-10-29",
+        "checkoutDate": "2025-11-01"
+      }
+    ]
+  }
+  ```
+  
+  ### Danh sách trống (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Fetched departures for today",
+    "result": []
+  }
+  ```
+  
+  ## Lưu ý
+  - API này chỉ trả về bookings có checkoutDate = hôm nay và state = CHECKED_IN
+  - Dùng để hiển thị danh sách khách hàng sẽ rời khỏi khách sạn trong ngày
+  
+}
+

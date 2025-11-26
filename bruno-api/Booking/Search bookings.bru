@@ -1,0 +1,107 @@
+meta {
+  name: Search bookings
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{PrefixURL}}/pms/front-desk/search?keyword={{keyword}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  keyword: Nguyen Van A
+}
+
+docs {
+  # Search Bookings API
+  
+  ## Mô tả
+  API này cho phép tìm kiếm bookings theo nhiều tiêu chí khác nhau như mã booking, tên khách hàng, hoặc số điện thoại. API sẽ trả về tất cả các bookings khớp với từ khóa tìm kiếm.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/pms/front-desk/search?keyword={keyword}`
+  
+  ## Query Parameters
+  - `keyword` (string, required): Từ khóa tìm kiếm. Có thể là:
+    - Mã booking (ví dụ: BK-1234567890)
+    - Tên khách hàng (ví dụ: Nguyen Van A)
+    - Số điện thoại (ví dụ: 0987654321)
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Search results found",
+    "result": [
+      {
+        "id": 1,
+        "code": "BK-1234567890",
+        "hotelName": "Hotel ABC",
+        "roomTypeName": "Deluxe Double",
+        "ratePlanName": "Standard",
+        "packageName": null,
+        "qty": 1,
+        "state": "RESERVED",
+        "currency": "VND",
+        "totalPrice": 2500000,
+        "checkinDate": "2025-11-01",
+        "checkoutDate": "2025-11-03"
+      },
+      {
+        "id": 2,
+        "code": "BK-9876543210",
+        "hotelName": "Hotel ABC",
+        "roomTypeName": "Suite King",
+        "ratePlanName": "Standard",
+        "packageName": "Breakfast",
+        "qty": 2,
+        "state": "CHECKED_IN",
+        "currency": "VND",
+        "totalPrice": 5000000,
+        "checkinDate": "2025-10-30",
+        "checkoutDate": "2025-11-05"
+      }
+    ]
+  }
+  ```
+  
+  ### Không tìm thấy kết quả (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Search results found",
+    "result": []
+  }
+  ```
+  
+  ## Các trường hợp sử dụng
+  
+  ### Tìm theo mã booking:
+  ```
+  GET {{PrefixURL}}/pms/front-desk/search?keyword=BK-1234567890
+  ```
+  
+  ### Tìm theo tên khách hàng:
+  ```
+  GET {{PrefixURL}}/pms/front-desk/search?keyword=Nguyen Van A
+  ```
+  
+  ### Tìm theo số điện thoại:
+  ```
+  GET {{PrefixURL}}/pms/front-desk/search?keyword=0987654321
+  ```
+  
+  ## Lưu ý
+  - API tìm kiếm không phân biệt chữ hoa/thường cho tên khách hàng
+  - Tìm kiếm dựa trên pattern matching (LIKE), nghĩa là nó sẽ tìm các kết quả chứa từ khóa
+  - Có thể tìm thấy nhiều kết quả nếu từ khóa khớp với nhiều bookings
+  - API trả về tất cả các bookings khớp, bất kể trạng thái
+  
+}
+

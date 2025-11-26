@@ -1,0 +1,64 @@
+meta {
+  name: Get rate by id
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/rates/{{rateId}}
+  body: none
+  auth: none
+}  
+
+vars:pre-request {
+  hotelId: 1
+  rateId: 1
+}
+
+docs {
+  # Get Rate By ID API
+  
+  ## Mô tả
+  API này lấy thông tin chi tiết của một rate cụ thể theo ID.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/hotels/{hotelId}/rates/{rateId}`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  - `rateId` (Long): ID của rate
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Fetched rate by ID",
+    "result": {
+      "id": 1,
+      "hotelId": 1,
+      "roomTypeId": 1,
+      "roomTypeName": "Deluxe Room",
+      "ratePlanId": 1,
+      "ratePlanName": "Standard Rate",
+      "date": "2025-01-01",
+      "price": 1500000,
+      "currency": "VND"
+    }
+  }
+  ```
+  
+  ### Lỗi - Không tìm thấy (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Rate not found"
+  }
+  ```
+  
+  ## Lưu ý
+  - rateId phải thuộc về hotelId được chỉ định
+}

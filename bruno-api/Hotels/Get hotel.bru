@@ -1,0 +1,75 @@
+meta {
+  name: Get hotel by id
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{PrefixURL}}/hotels/{{id}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  id: 1
+}
+
+docs {
+  # Get Hotel By ID API
+  
+  ## Mô tả
+  API này cho phép lấy thông tin chi tiết của một khách sạn cụ thể dựa trên ID.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/hotels/{id}`
+  
+  ## Path Parameters
+  - `id` (Long): ID của khách sạn cần lấy thông tin
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Fetched hotel successfully",
+    "result": {
+      "id": 1,
+      "name": "Hotel ABC",
+      "city": "Hanoi",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "currency": "VND",
+      "hotelDescription": "A lovely hotel in the heart of the city.",
+      "amenities": [
+        "Free WiFi",
+        "Swimming Pool",
+        "Gym",
+        "Spa"
+      ],
+      "coverImage": "https://example.com/images/hotel-abc-cover.jpg",
+      "galleryImages": [
+        "https://example.com/images/hotel-abc-1.jpg",
+        "https://example.com/images/hotel-abc-2.jpg"
+      ],
+      "taxConfigJson": {
+        "vat": 10,
+        "serviceTax": 5
+      }
+    }
+  }
+  ```
+  
+  ### Lỗi không tìm thấy (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Hotel not found"
+  }
+  ```
+  
+  ## Lưu ý
+  - API này không yêu cầu authentication
+  - Trả về thông tin đầy đủ của khách sạn bao gồm tất cả các trường
+}

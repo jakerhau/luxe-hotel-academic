@@ -1,0 +1,126 @@
+meta {
+  name: Occupancy report
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{PrefixURL}}/admin/report/occupancy?start_date={{start_date}}&end_date={{end_date}}
+  body: none
+  auth: bearer
+}
+
+headers {
+  Authorization: Bearer {{adminToken}}
+}
+
+params:query {
+  start_date: {{start_date}}
+  end_date: {{end_date}}
+}
+
+vars:pre-request {
+  start_date: 2025-01-01
+  end_date: 2025-01-31
+}
+
+docs {
+  # Occupancy Report API
+  
+  ## Mô tả
+  API này cho phép manager xem báo cáo về tỷ lệ lấp đầy phòng theo ngày, tuần, tháng để đánh giá hiệu quả kinh doanh.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/admin/report/occupancy`
+  
+  ## Headers
+  
+  - `Authorization: Bearer {token}` - JWT token của manager (required)
+  
+  ## Query Parameters
+  
+  ### Bắt buộc:
+  - `start_date` (string): Ngày bắt đầu (format: YYYY-MM-DD)
+  - `end_date` (string): Ngày kết thúc (format: YYYY-MM-DD)
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Occupancy report retrieved successfully",
+    "result": {
+      "dateRange": {
+        "startDate": "2025-01-01",
+        "endDate": "2025-01-31"
+      },
+      "summary": {
+        "totalRooms": 1500,
+        "totalOccupiedRooms": 850,
+        "averageOccupancyRate": 56.67,
+        "maxOccupancy": 60,
+        "minOccupancy": 45
+      },
+      "dailyData": [
+        {
+          "date": "2025-01-01",
+          "totalRooms": 50,
+          "occupiedRooms": 32,
+          "availableRooms": 18,
+          "occupancyRate": 64.00
+        },
+        {
+          "date": "2025-01-02",
+          "totalRooms": 50,
+          "occupiedRooms": 28,
+          "availableRooms": 22,
+          "occupancyRate": 56.00
+        },
+        {
+          "date": "2025-01-03",
+          "totalRooms": 50,
+          "occupiedRooms": 35,
+          "availableRooms": 15,
+          "occupancyRate": 70.00
+        }
+      ]
+    }
+  }
+  ```
+  
+  ## Business Logic
+  
+  ### 1. Tính tổng số phòng (Total Rooms)
+  - Lấy từ bảng `inventory` cho tất cả các ngày trong khoảng
+  - Tổng `allotment` của tất cả room types
+  
+  ### 2. Tính số phòng đã sử dụng (Occupied Rooms)
+  - Lấy từ bảng `booking_rooms`
+  - Đếm số phòng có booking trong khoảng thời gian
+  - Điều kiện: `checkinDate <= date AND checkoutDate > date AND state IN ('RESERVED', 'CHECKED_IN')`
+  
+  ### 3. Tính tỷ lệ lấp đầy (Occupancy Rate)
+  - `(Occupied Rooms / Total Rooms) * 100`
+  - Làm tròn 2 chữ số thập phân
+  
+  ### 4. Báo cáo theo ngày
+  - Mỗi ngày trong khoảng sẽ có 1 record
+  - Bao gồm: totalRooms, occupiedRooms, availableRooms, occupancyRate
+  
+  ### 5. Tổng kết (Summary)
+  - `totalRooms`: Tổng số phòng trong toàn bộ khoảng thời gian
+  - `totalOccupiedRooms`: Tổng số phòng đã sử dụng
+  - `averageOccupancyRate`: Tỷ lệ lấp đầy trung bình
+  - `maxOccupancy`: Số phòng sử dụng cao nhất trong 1 ngày
+  - `minOccupancy`: Số phòng sử dụng thấp nhất trong 1 ngày
+  
+  ## Lưu ý
+  - API yêu cầu authentication (manager/admin login)
+  - Chỉ tính phòng từ các room types đang hoạt động (isActive = true)
+  - Occupancy rate có thể > 100% nếu có overbooking
+  - Available rooms = Total Rooms - Occupied Rooms
+  
+}
+

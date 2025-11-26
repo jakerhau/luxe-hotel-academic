@@ -1,0 +1,149 @@
+meta {
+  name: Update hotel
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{PrefixURL}}/hotels/{{id}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Luxe Beach Resort Da Nang",
+    "city": "Da Nang",
+    "address": "My Khe Beach, Da Nang, Vietnam",
+    "contactPhone": "+84 236 3456 789",
+    "contactEmail": "contact@luxebeachresort.com",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "currency": "VND",
+    "hotelDescription": "Khu nghỉ dưỡng cao cấp nằm bên bãi biển Mỹ Khê, nổi bật với kiến trúc hiện đại, hồ bơi vô cực và không gian thư giãn riêng tư cho du khách.",
+    "amenities": [
+      "Private Beach",
+      "Infinity Pool",
+      "Spa & Sauna",
+      "Free Parking",
+      "Restaurant & Bar",
+      "Kids Club"
+    ],
+    "coverImage": "https://example.com/images/luxe-beach-resort-cover.jpg",
+    "galleryImages": [
+      "https://example.com/images/luxe-beach-resort-1.jpg",
+      "https://example.com/images/luxe-beach-resort-2.jpg",
+      "https://example.com/images/luxe-beach-resort-3.jpg"
+    ],
+    "taxConfigJson": {
+      "vat": 8,
+      "serviceTax": 4,
+      "environmentalFee": 1.5
+    }
+  }
+  
+}
+
+vars:pre-request {
+  id: 2
+}
+
+docs {
+  # Update Hotel API
+  
+  ## Mô tả
+  API này cho phép cập nhật thông tin của một khách sạn đã tồn tại trong hệ thống.
+  
+  ## Endpoint
+  `PUT {{PrefixURL}}/hotels/{id}`
+  
+  ## Path Parameters
+  - `id` (Long): ID của khách sạn cần cập nhật
+  
+  ## Request Body
+  
+  ### Các trường bắt buộc:
+  - `name` (string): Tên khách sạn
+  - `city` (string): Tên thành phố
+  
+  ### Các trường tùy chọn:
+  - `address` (string): Địa chỉ đầy đủ của khách sạn
+  - `contactPhone` (string): Số điện thoại liên hệ
+  - `contactEmail` (string): Email liên hệ
+  - `timezone` (string): Múi giờ (ví dụ: "Asia/Ho_Chi_Minh")
+  - `currency` (string): Mã tiền tệ (ví dụ: "VND", "USD")
+  - `hotelDescription` (string): Mô tả chi tiết về khách sạn
+  - `amenities` (array[string]): Danh sách các tiện ích của khách sạn
+  - `coverImage` (string): URL hình ảnh bìa
+  - `galleryImages` (array[string]): Danh sách URL hình ảnh trong gallery
+  - `taxConfigJson` (object): Cấu hình thuế (ví dụ: {"vat": 8, "serviceTax": 4, "environmentalFee": 1.5})
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Hotel updated successfully",
+    "result": {
+      "id": 2,
+      "name": "Luxe Beach Resort Da Nang",
+      "city": "Da Nang",
+      "address": "My Khe Beach, Da Nang, Vietnam",
+      "contactPhone": "+84 236 3456 789",
+      "contactEmail": "contact@luxebeachresort.com",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "currency": "VND",
+      "hotelDescription": "Khu nghỉ dưỡng cao cấp nằm bên bãi biển Mỹ Khê, nổi bật với kiến trúc hiện đại, hồ bơi vô cực và không gian thư giãn riêng tư cho du khách.",
+      "amenities": [
+        "Private Beach",
+        "Infinity Pool",
+        "Spa & Sauna",
+        "Free Parking",
+        "Restaurant & Bar",
+        "Kids Club"
+      ],
+      "coverImage": "https://example.com/images/luxe-beach-resort-cover.jpg",
+      "galleryImages": [
+        "https://example.com/images/luxe-beach-resort-1.jpg",
+        "https://example.com/images/luxe-beach-resort-2.jpg",
+        "https://example.com/images/luxe-beach-resort-3.jpg"
+      ],
+      "taxConfigJson": {
+        "vat": 8,
+        "serviceTax": 4,
+        "environmentalFee": 1.5
+      }
+    }
+  }
+  ```
+  
+  ### Lỗi không tìm thấy (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Hotel not found",
+    "result": null
+  }
+  ```
+  
+  ### Lỗi Validation (400 Bad Request):
+  
+  ```json
+  {
+    "status": 400,
+    "message": "Validation failed",
+    "result": {
+      "name": "Hotel name is required",
+      "city": "City is required"
+    }
+  }
+  ```
+  
+  ## Lưu ý
+  - API này yêu cầu validation cho các trường `name` và `city`
+  - Chỉ cập nhật các trường được gửi trong request body
+  - ID của khách sạn không thể thay đổi
+  - Các trường không được gửi sẽ giữ nguyên giá trị cũ
+}

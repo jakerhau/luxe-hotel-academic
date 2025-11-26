@@ -1,0 +1,55 @@
+meta {
+  name: Delete inventory
+  type: http
+  seq: 1
+}
+
+delete {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/inventory/{{inventoryId}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  hotelId: 1
+  inventoryId: 1
+}
+
+docs {
+  # Delete Inventory By ID API
+  
+  ## Mô tả
+  API này xóa một inventory record dựa trên ID.
+  
+  ## Endpoint
+  `DELETE {{PrefixURL}}/hotels/{hotelId}/inventory/{inventoryId}`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  - `inventoryId` (Long): ID của inventory record cần xóa
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Inventory deleted successfully"
+  }
+  ```
+  
+  ### Lỗi - Không tìm thấy (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Inventory not found"
+  }
+  ```
+  
+  ## Lưu ý
+  - inventoryId phải thuộc về hotelId được chỉ định
+  - Hành động này xóa vĩnh viễn record khỏi database
+}
+

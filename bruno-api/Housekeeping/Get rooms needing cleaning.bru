@@ -1,0 +1,56 @@
+meta {
+  name: Get rooms needing cleaning
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{PrefixURL}}/pms/housekeeping/rooms/needing-cleaning?hotelId={{hotelId}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  hotelId: 1
+}
+
+docs {
+  # Get Rooms Needing Cleaning API
+  
+  ## Mô tả
+  API này trả về danh sách các phòng cần dọn dẹp (state = DIRTY). Thường được gọi sau khi khách check-out.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/pms/housekeeping/rooms/needing-cleaning?hotelId={hotelId}`
+  
+  ## Query Parameters
+  - `hotelId` (Long, required): ID của khách sạn
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Rooms needing cleaning retrieved successfully",
+    "result": [
+      {
+        "roomId": 101,
+        "roomNumber": "101",
+        "roomTypeName": "Deluxe Double",
+        "state": "DIRTY",
+        "needsCleaning": true,
+        "needsInspection": false,
+        "lastCleanedAt": "2025-10-30T12:00:00"
+      }
+    ]
+  }
+  ```
+  
+  ## Lưu ý
+  - API trả về các phòng có state = DIRTY
+  - Dùng để hiển thị danh sách phòng cần dọn dẹp cho nhân viên housekeeping
+  
+}
+

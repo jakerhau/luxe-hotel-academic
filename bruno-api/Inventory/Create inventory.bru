@@ -1,0 +1,148 @@
+meta {
+  name: Create inventory
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/inventory
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+      "roomTypeId": 3,
+      "date": "2025-10-30",
+      "allotment": 40
+    }
+}
+
+vars:pre-request {
+  hotelId: 1
+}
+
+docs {
+  # Create Inventory API
+  
+  ## Mô tả
+  API này cho phép tạo inventory (số lượng phòng có sẵn) mới cho một loại phòng trong một ngày cụ thể của khách sạn.
+  
+  ## Endpoint
+  `POST {{PrefixURL}}/hotels/{hotelId}/inventory`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  
+  ## Request Body
+  - `roomTypeId` (Long, required): ID của loại phòng
+  - `date` (String, required): Ngày (format: YYYY-MM-DD)
+  - `allotment` (Integer, required): Số lượng phòng có sẵn (0-999)
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Inventory added successfully",
+    "result": {
+      "id": 1,
+      "hotelId": 1,
+      "roomTypeId": 3,
+      "roomTypeName": "Standard Room",
+      "date": "2025-01-01",
+      "allotment": 40,
+      "available": 40,
+      "booked": 0
+    }
+  }
+  ```
+  
+  ### Lỗi - Inventory đã tồn tại (400 Bad Request):
+  
+  ```json
+  {
+    "status": 400,
+    "message": "Inventory already exists for the given hotel and date"
+  }
+  ```
+  
+  ### Lỗi - RoomType không tồn tại (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Room type not found"
+  }
+  ```
+  
+  ## Lưu ý
+  - Mỗi ngày chỉ có thể có một inventory record cho một room type
+  - Date phải theo format YYYY-MM-DD
+  - Allotment phải nằm trong khoảng 0-999
+  - Inventory sẽ được tạo với available = allotment và booked = 0
+}
+docs {
+  # Create Inventory API
+  
+  ## Mô tả
+  API này cho phép tạo inventory (số lượng phòng có sẵn) mới cho một loại phòng trong một ngày cụ thể của khách sạn.
+  
+  ## Endpoint
+  `POST {{PrefixURL}}/hotels/{hotelId}/inventory`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  
+  ## Request Body
+  - `roomTypeId` (Long, required): ID của loại phòng
+  - `date` (String, required): Ngày (format: YYYY-MM-DD)
+  - `allotment` (Integer, required): Số lượng phòng có sẵn (0-999)
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Inventory added successfully",
+    "result": {
+      "id": 1,
+      "hotelId": 1,
+      "roomTypeId": 3,
+      "roomTypeName": "Standard Room",
+      "date": "2025-01-01",
+      "allotment": 40,
+      "available": 40,
+      "booked": 0
+    }
+  }
+  ```
+  
+  ### Lỗi - Inventory đã tồn tại (400 Bad Request):
+  
+  ```json
+  {
+    "status": 400,
+    "message": "Inventory already exists for the given hotel and date"
+  }
+  ```
+  
+  ### Lỗi - RoomType không tồn tại (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Room type not found"
+  }
+  ```
+  
+  ## Lưu ý
+  - Mỗi ngày chỉ có thể có một inventory record cho một room type
+  - Date phải theo format YYYY-MM-DD
+  - Allotment phải nằm trong khoảng 0-999
+  - Inventory sẽ được tạo với available = allotment và booked = 0
+}

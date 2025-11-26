@@ -1,0 +1,51 @@
+meta {
+  name: Get open service requests
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{PrefixURL}}/pms/service-desk/requests/open
+  body: none
+  auth: none
+}
+
+docs {
+  # Get Open Service Requests API
+  
+  ## Mô tả
+  API này trả về danh sách tất cả yêu cầu dịch vụ chưa được phân công (state = OPEN).
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/pms/service-desk/requests/open`
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Open service requests found",
+    "result": [
+      {
+        "id": 2,
+        "bookingId": 2,
+        "bookingCode": "BK-1234567891",
+        "customerNote": "Fix TV",
+        "category": "MAINTENANCE",
+        "state": "OPEN",
+        "createdAt": "2025-11-01T11:00:00",
+        "updatedAt": "2025-11-01T11:00:00",
+        "assignment": null
+      }
+    ]
+  }
+  ```
+  
+  ## Lưu ý
+  - API chỉ trả về yêu cầu ở trạng thái OPEN
+  - Dùng để quản lý yêu cầu chưa phân công
+  
+}
+

@@ -1,0 +1,120 @@
+meta {
+  name: Get all hotels
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{PrefixURL}}/hotels
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~checkin_date: {{checkinDate}}
+  ~checkout_date: {{checkoutDate}}
+  ~adults: {{adults}}
+  ~children: {{children}}
+}
+
+auth:bearer {
+  token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJOZ3V54buFbiBWxINuIEhvdXNlIiwicm9sZSI6IkN1c3RvbWVyIiwic2NvcGUiOiJDdXN0b21lciIsImlzcyI6Ikx1eGUtaG90ZWwiLCJleHAiOjE3NjIwNjM2NzAsImlhdCI6MTc2MjA2MDA3MCwidXNlcklkIjoxLCJqdGkiOiJlN2E5ZDZhNC0zMGQ1LTQ4MjktYWZiNC04NDRkNGY3Y2I5YmQiLCJlbWFpbCI6ImhvdXNlMUBsdXhlLmNvbSJ9.zGN54zCe-vjb58B6CXB6XvWRRdma1ExAY75qjISZZ98
+}
+
+vars:pre-request {
+  hotelId: 1
+  checkinDate: 2025-10-20
+  checkoutDate: 2025-10-27
+  adults: 2
+  children: 0
+}
+
+docs {
+  # Get All Hotels API
+  
+  ## Mô tả
+  API này cho phép lấy danh sách tất cả các khách sạn trong hệ thống.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/hotels`
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Fetched all hotels successfully",
+    "result": [
+      {
+        "id": 1,
+        "name": "Hotel ABC",
+        "city": "Hanoi",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "currency": "VND",
+        "hotelDescription": "A lovely hotel in the heart of the city.",
+        "amenities": [
+          "Free WiFi",
+          "Swimming Pool",
+          "Gym"
+        ],
+        "coverImage": "https://example.com/images/hotel-abc-cover.jpg",
+        "galleryImages": [
+          "https://example.com/images/hotel-abc-1.jpg"
+        ],
+        "taxConfigJson": {
+          "vat": 10,
+          "serviceTax": 5
+        },
+        "pricingRange": {
+          "minPrice": 1800000,
+          "maxPrice": 3200000,
+          "currency": "VND"
+        },
+        "totalRooms": 4
+      },
+      {
+        "id": 2,
+        "name": "Luxe Beach Resort",
+        "city": "Da Nang",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "currency": "VND",
+        "hotelDescription": "Premium beachfront resort",
+        "amenities": [
+          "Private Beach",
+          "Infinity Pool",
+          "Spa"
+        ],
+        "coverImage": "https://example.com/images/luxe-resort-cover.jpg",
+        "galleryImages": [],
+        "taxConfigJson": {
+          "vat": 8,
+          "serviceTax": 4
+        },
+        "pricingRange": {
+          "minPrice": 1800000,
+          "maxPrice": 3200000,
+          "currency": "VND"
+        },
+        "totalRooms": 2
+      }
+    ]
+  }
+  ```
+  
+  ### Danh sách rỗng (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Fetched all hotels successfully",
+    "result": []
+  }
+  ```
+  
+  ## Lưu ý
+  - API này trả về tất cả khách sạn trong hệ thống, không phân trang
+  - Không yêu cầu authentication
+  - Kết quả trả về là một mảng các đối tượng Hotel
+}

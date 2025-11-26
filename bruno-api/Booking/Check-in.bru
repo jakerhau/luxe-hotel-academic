@@ -1,0 +1,102 @@
+meta {
+  name: Check-in
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{PrefixURL}}/pms/front-desk/check-in/{{bookingCode}}
+  body: json
+  auth: none
+}
+
+vars:pre-request {
+  bookingCode: BK-1234567890
+}
+
+body:json {
+  {
+    "roomId": 1,
+    "cardIds": [1, 2]
+  }
+}
+
+docs {
+  # Check-in API
+  
+  ## Mô tả
+  API này cho phép thực hiện check-in cho một booking, gán phòng cụ thể và kích hoạt thẻ từ cho khách. Booking phải có trạng thái RESERVED để có thể check-in thành công. Sau khi check-in, trạng thái booking sẽ chuyển sang CHECKED_IN, phòng được gán sẽ chuyển sang trạng thái OCCUPIED, và các thẻ từ sẽ được kích hoạt.
+  
+  ## Endpoint
+  `PATCH {{PrefixURL}}/pms/front-desk/check-in/{bookingCode}`
+  
+  ## Path Parameters
+  - `bookingCode` (string): Mã booking cần check-in
+  
+  ## Request Body
+  ```json
+  {
+    "roomId": 1,
+    "cardIds": [1, 2]
+  }
+  ```
+  
+  ### Request Body Parameters
+  - `roomId` (Long, optional): ID của phòng cụ thể cần gán cho booking. Nếu không cung cấp, booking sẽ được check-in mà không gán phòng cụ thể.
+  - `cardIds` (List<Long>, optional): Danh sách ID của các thẻ từ cần kích hoạt cho booking. Nếu không cung cấp, booking sẽ được check-in mà không kích hoạt thẻ.
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Check-in successful",
+    "result": {
+      "id": 1,
+      "code": "BK-1234567890",
+      "hotelName": "Hotel ABC",
+      "roomTypeName": "Deluxe Double",
+      "ratePlanName": "Standard",
+      "packageName": null,
+      "qty": 1,
+      "state": "CHECKED_IN",
+      "currency": "VND",
+      "totalPrice": 2500000,
+      "checkinDate": "2025-11-01",
+      "checkoutDate": "2025-11-03"
+    }
+  }
+  ```
+  
+  ### Lỗi không tìm thấy booking (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Booking not found"
+  }
+  ```
+  
+  ### Lỗi booking không ở trạng thái RESERVED (400 Bad Request):
+  
+  ```json
+  {
+    "status": 400,
+    "message": "Bad request"
+  }
+  ```
+  
+  ## Lưu ý
+  - Booking phải có state = RESERVED mới có thể check-in
+  - Sau khi check-in thành công, state sẽ chuyển sang CHECKED_IN
+  - Không thể check-in lại nếu booking đã ở trạng thái CHECKED_IN
+  - Nếu cung cấp roomId, phòng phải thuộc cùng hotel với booking và phải ở trạng thái AVAILABLE
+  - Phòng được gán sẽ chuyển sang trạng thái OCCUPIED và được liên kết với booking thông qua BookingRoom
+  - Nếu cung cấp cardIds, các thẻ từ phải thuộc cùng hotel với booking và sẽ được kích hoạt (ACTIVE)
+  - Mỗi thẻ được kích hoạt sẽ có CardAssignment với state = ASSIGNED và expiresAt = ngày checkout
+  - Có thể kích hoạt nhiều thẻ cho một booking (ví dụ: cho các thành viên khác nhau trong đoàn)
+  
+}
+

@@ -1,0 +1,81 @@
+meta {
+  name: Update revenue
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/revenue/update?hotelId={{hotelId}}
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    updates: [
+      {
+        date: "2025-10-22",
+        roomTypeId: 1,
+        ratePlanId: 1,
+        rate: 1200000,
+        inventory: 5,
+        minLos: 1,
+        maxLos: 10,
+        cta: true,
+        ctd: false,
+        scope: "ALL"
+      }
+    ]
+  }
+}
+
+vars:pre-request {
+  hotelId: 1
+}
+
+docs {
+  # Update Revenue API
+  
+  ## Mô tả
+  API này cho phép cập nhật hàng loạt dữ liệu revenue (rate, inventory, restrictions) cho nhiều room types và dates trong một lần.
+  
+  ## Endpoint
+  `POST {{PrefixURL}}/hotels/{hotelId}/revenue/update`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn (cũng có trong query param)
+  
+  ## Request Body
+  Mảng các đối tượng update, mỗi object chứa:
+  - `date` (String, required): Ngày (YYYY-MM-DD)
+  - `roomTypeId` (Long, required): ID loại phòng
+  - `ratePlanId` (Long, optional): ID rate plan (mặc định: 1)
+  - `rate` (BigDecimal, optional): Giá mới
+  - `inventory` (Integer, optional): Inventory mới
+  - `minLos` (Integer, optional): Minimum length of stay (1-30)
+  - `maxLos` (Integer, optional): Maximum length of stay (1-30)
+  - `cta` (Boolean, optional): Close to arrival
+  - `ctd` (Boolean, optional): Close to departure
+  - `scope` (String, optional): Phạm vi (ALL, DIRECT, OTA)
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Revenue updated successfully"
+  }
+  ```
+  
+  ## Lưu ý
+  - API này thực hiện upsert (update nếu tồn tại, insert nếu chưa có)
+  - Có thể cập nhật nhiều room types và dates trong một request
+  - Các trường optional có thể được bỏ qua nếu không muốn cập nhật
+  - minLos không được lớn hơn maxLos
+}

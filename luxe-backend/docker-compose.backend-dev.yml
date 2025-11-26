@@ -1,0 +1,82 @@
+# ============================================
+# LUXE HOTEL BACKEND - Development (Cloud DB)
+# (Project-local compose)
+# ============================================
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: backend-dev
+    restart: unless-stopped
+    environment:
+      # Spring profile and app name
+      SPRING_PROFILES_ACTIVE: dev
+      SPRING_APPLICATION_NAME: ${APP_NAME:-LuxeHotelBE}
+
+      # Ports and JVM opts
+      BACKEND_PORT: ${BACKEND_PORT:-8088}
+      TZ: ${TZ:-Asia/Ho_Chi_Minh}
+      JAVA_OPTS: ${JAVA_OPTS_DEV}
+
+      # Database (use shared names from .env)
+      DB_URL: ${DB_URL}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+      # JPA flags
+      JPA_DDL_AUTO: ${JPA_DDL_AUTO:-update}
+
+      # Redis (optional)
+      REDIS_HOST: ${REDIS_HOST}
+      REDIS_PORT: ${REDIS_PORT}
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      REDIS_DATABASE: ${REDIS_DATABASE:-0}
+      REDIS_SSL_ENABLED: ${REDIS_SSL_ENABLED:-true}
+      REDIS_TIMEOUT: ${REDIS_TIMEOUT:-2000}
+      REDIS_CONNECT_TIMEOUT: ${REDIS_CONNECT_TIMEOUT:-5000}
+      REDIS_LETTUCE_POOL_MAX_ACTIVE: ${REDIS_LETTUCE_POOL_MAX_ACTIVE:-8}
+      REDIS_LETTUCE_POOL_MAX_IDLE: ${REDIS_LETTUCE_POOL_MAX_IDLE:-8}
+      REDIS_LETTUCE_POOL_MIN_IDLE: ${REDIS_LETTUCE_POOL_MIN_IDLE:-0}
+      REDIS_LETTUCE_POOL_MAX_WAIT: ${REDIS_LETTUCE_POOL_MAX_WAIT:--1ms}
+
+      # DevTools and logging
+      SPRING_DEVTOOLS_RESTART_ENABLED: ${SPRING_DEVTOOLS_RESTART_ENABLED:-true}
+      SPRING_DEVTOOLS_LIVERELOAD_ENABLED: ${SPRING_DEVTOOLS_LIVERELOAD_ENABLED:-true}
+      LOG_LEVEL_ROOT: ${LOG_LEVEL_ROOT:-INFO}
+
+    dns:
+      - ${DNS_PRIMARY:-8.8.8.8}
+      - ${DNS_SECONDARY:-8.8.4.4}
+      - ${DNS_CLOUDFLARE:-1.1.1.1}
+    ports:
+      - "${BACKEND_PORT:-8088}:8088"
+      - "${BACKEND_DEBUG_PORT:-5005}:5005"
+      - "35729:35729"
+    volumes:
+      - ./src:/app/src:ro
+      - ./pom.xml:/app/pom.xml:ro
+      - ./target:/app/target
+      - maven-cache:/root/.m2
+      - ./logs:/app/logs
+    networks:
+      - luxe-hotel
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8088/actuator/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    stdin_open: true
+    tty: true
+
+networks:
+  luxe-hotel:
+    name: luxe-hotel
+    driver: bridge
+
+volumes:
+  maven-cache:
+    name: luxe-maven-cache
+    driver: local

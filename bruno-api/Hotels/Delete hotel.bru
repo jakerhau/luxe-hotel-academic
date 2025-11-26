@@ -1,0 +1,54 @@
+meta {
+  name: Delete hotel
+  type: http
+  seq: 1
+}
+
+delete {
+  url: {{PrefixURL}}/hotels/{{id}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  id: 1
+}
+
+docs {
+  # Delete Hotel API
+  
+  ## Mô tả
+  API này cho phép xóa một khách sạn khỏi hệ thống. Khách sạn sẽ được đánh dấu là DELETED thay vì xóa hoàn toàn khỏi database.
+  
+  ## Endpoint
+  `DELETE {{PrefixURL}}/hotels/{id}`
+  
+  ## Path Parameters
+  - `id` (Long): ID của khách sạn cần xóa
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Hotel deleted successfully"
+  }
+  ```
+  
+  ### Lỗi không tìm thấy (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Hotel not found"
+  }
+  ```
+  
+  ## Lưu ý
+  - API này thực hiện "soft delete" - chỉ thay đổi trạng thái khách sạn thành DELETED
+  - Dữ liệu khách sạn vẫn tồn tại trong database
+  - Khách sạn đã bị xóa không còn hiển thị trong danh sách khách sạn
+  - Không yêu cầu authentication
+}

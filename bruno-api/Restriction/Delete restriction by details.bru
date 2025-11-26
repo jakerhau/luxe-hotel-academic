@@ -1,0 +1,47 @@
+meta {
+  name: Delete restriction by details
+  type: http
+  seq: 9
+}
+
+delete {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/restrictions/room-types/{{roomTypeId}}/date/{{date}}/scope/{{scope}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  hotelId: 1
+  roomTypeId: 1
+  date: 2025-01-01
+  scope: ALL
+}
+
+docs {
+  # Delete Restriction By Details API
+  
+  ## Mô tả
+  API này xóa restriction theo room type, date và scope cụ thể.
+  
+  ## Endpoint
+  `DELETE {{PrefixURL}}/hotels/{hotelId}/restrictions/room-types/{roomTypeId}/date/{date}/scope/{scope}`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  - `roomTypeId` (Long): ID của loại phòng
+  - `date` (LocalDate): Ngày (format: YYYY-MM-DD)
+  - `scope` (String): Phạm vi (ALL, DIRECT, OTA)
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Restriction deleted by details successfully"
+  }
+  ```
+  
+}
+

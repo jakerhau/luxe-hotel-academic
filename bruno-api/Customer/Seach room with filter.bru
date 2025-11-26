@@ -1,0 +1,93 @@
+meta {
+  name: Seach room with filter
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{PrefixURL}}/public/hotels/{{hotelId}}/search?checkin_date={{checkinDate}}&checkout_date={{checkoutDate}}&adults={{adults}}&children={{children}}&min_price={{minPrice}}&max_price={{maxPrice}}&amenities={{amenities}}&sort_by={{sortBy}}
+  body: none
+  auth: none
+}
+
+params:query {
+  checkin_date: {{checkinDate}}
+  checkout_date: {{checkoutDate}}
+  adults: {{adults}}
+  children: {{children}}
+  min_price: {{minPrice}}
+  max_price: {{maxPrice}}
+  amenities: {{amenities}}
+  sort_by: {{sortBy}}
+}
+
+vars:pre-request {
+  hotelId: 1
+  checkinDate: 2025-12-24
+  checkoutDate: 2025-12-26
+  adults: 2
+  children: 0
+  minPrice: 1000000
+  maxPrice: 2000000
+  amenities: WiFi,Air Conditioning
+  sortBy: price
+}
+
+docs {
+  # Seach room with filter
+  
+  ## Mô tả
+  API này cho phép tìm kiếm phòng với các bộ lọc
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/public/hotels/{{hotelId}}/search?checkin_date={{checkinDate}}&checkout_date={{checkoutDate}}&adults={{adults}}&children={{children}}&min_price={{minPrice}}&max_price={{maxPrice}}&amenities={{amenities}}&sort_by={{sortBy}}`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn cần tìm kiếm phòng
+  - `checkin_date` (String): Ngày check-in
+  - `checkout_date` (String): Ngày check-out
+  - `adults` (Integer): Số người lớn
+  - `children` (Integer): Số trẻ em
+  - `min_price` (Double): Giá tối thiểu
+  - `max_price` (Double): Giá tối đa
+  - `amenities` (String): Danh sách tiện nghi
+  - `sort_by` (String): Cách sắp xếp
+
+  ## Response
+  - `status` (Integer): Mã trạng thái
+  - `message` (String): Thông báo
+  - `result` (List<AvailableRoomTypeResponse>): Danh sách phòng
+
+  ## Example
+  ```json
+  {
+    "status": 200,
+    "message": "Room search completed successfully",
+    "result": [
+      {
+        "roomTypeId": 1,
+        "roomTypeName": "Deluxe City View Room",
+        "description": "Spacious room with city view",
+        "price": 1200000.00,
+        "currency": "VND",
+        "capacity": 3,
+        "amenities": ["WiFi", "Air Conditioning", "Mini Bar"],
+        "imageUrls": ["https://example.com/image1.jpg", "https://example.com/image2.jpg"],
+        "ratePlan": {
+          "id": 1,
+          "code": "BAR",
+          "name": "Best Available Rate",
+          "policyJson": "{\"cancellation\": \"Free until 24h before\"}"
+        },
+        "availableRooms": 5,
+        "totalRooms": 5,
+        "isAvailable": true,
+        "checkinDate": "2025-12-24",
+        "checkoutDate": "2025-12-26",
+        "nights": 2,
+        "totalPrice": 2400000.00
+      }
+    ]
+  }
+  ```
+}

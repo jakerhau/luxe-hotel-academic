@@ -1,0 +1,90 @@
+meta {
+  name: Update rate
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/rates/{{rateId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+      "roomTypeId": 2,
+      "ratePlanId": 1,
+      "date": "2025-01-02",
+      "price": 2500000,
+      "currency": "VND"
+    }
+}
+
+vars:pre-request {
+  hotelId: 1
+  rateId: 4
+}
+
+docs {
+  # Update Rate API
+  
+  ## Mô tả
+  API này cập nhật thông tin của một rate đã tồn tại.
+  
+  ## Endpoint
+  `PUT {{PrefixURL}}/hotels/{hotelId}/rates/{rateId}`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  - `rateId` (Long): ID của rate cần cập nhật
+  
+  ## Request Body (Tất cả các trường là optional):
+  - `price` (BigDecimal): Giá tiền mới (>0)
+  - `currency` (String): Mã tiền tệ mới (3 ký tự)
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Updated rate successfully",
+    "result": {
+      "id": 4,
+      "hotelId": 1,
+      "roomTypeId": 2,
+      "roomTypeName": "Superior Room",
+      "ratePlanId": 1,
+      "ratePlanName": "Standard Rate",
+      "date": "2025-01-02",
+      "price": 2500000,
+      "currency": "VND"
+    }
+  }
+  ```
+  
+  ### Lỗi - Không tìm thấy (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Rate not found"
+  }
+  ```
+  
+  ### Lỗi Validation (400 Bad Request):
+  
+  ```json
+  {
+    "status": 400,
+    "message": "Price must be greater than 0"
+  }
+  ```
+  
+  ## Lưu ý
+  - Chỉ cập nhật các trường được gửi trong request body
+  - Price phải lớn hơn 0
+  - Currency phải là mã 3 ký tự (ví dụ: VND, USD, EUR)
+  - Không thể thay đổi roomTypeId, ratePlanId và date sau khi tạo
+}

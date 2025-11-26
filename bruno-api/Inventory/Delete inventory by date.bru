@@ -1,0 +1,56 @@
+meta {
+  name: Delete inventory by date
+  type: http
+  seq: 1
+}
+
+delete {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/inventory/room-types/{{roomTypeId}}/date/{{date}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  hotelId: 1
+  roomTypeId: 1
+  date: 2025-01-01
+}
+
+docs {
+  # Delete Inventory By Date API
+  
+  ## Mô tả
+  API này xóa inventory record dựa trên room type và ngày.
+  
+  ## Endpoint
+  `DELETE {{PrefixURL}}/hotels/{hotelId}/inventory/room-types/{roomTypeId}/date/{date}`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  - `roomTypeId` (Long): ID của loại phòng
+  - `date` (LocalDate): Ngày (format: YYYY-MM-DD)
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Inventory deleted by date successfully"
+  }
+  ```
+  
+  ### Lỗi - Không tìm thấy (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Inventory not found"
+  }
+  ```
+  
+  ## Lưu ý
+  - Date phải theo format YYYY-MM-DD
+  - Xóa inventory record của room type trong ngày được chỉ định
+}

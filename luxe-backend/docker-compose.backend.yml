@@ -1,0 +1,76 @@
+# ============================================
+# LUXE HOTEL BACKEND - Production (Cloud DB)
+# (Project-local compose)
+# ============================================
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - BUILDKIT_INLINE_CACHE=1
+    container_name: backend-prod
+    restart: unless-stopped
+    environment:
+      # Spring profile and app name
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_APPLICATION_NAME: ${APP_NAME:-LuxeHotelBE}
+
+      # Ports and JVM opts
+      BACKEND_PORT: ${BACKEND_PORT:-8088}
+      TZ: ${TZ:-Asia/Ho_Chi_Minh}
+      JAVA_OPTS: ${JAVA_OPTS_PROD}
+
+      # Database (use shared names from .env)
+      DB_URL: ${DB_URL}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+      # Redis (optional)
+      REDIS_HOST: ${REDIS_HOST}
+      REDIS_PORT: ${REDIS_PORT}
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      REDIS_DATABASE: ${REDIS_DATABASE:-0}
+      REDIS_SSL_ENABLED: ${REDIS_SSL_ENABLED:-true}
+      REDIS_TIMEOUT: ${REDIS_TIMEOUT:-2000}
+      REDIS_CONNECT_TIMEOUT: ${REDIS_CONNECT_TIMEOUT:-5000}
+      REDIS_LETTUCE_POOL_MAX_ACTIVE: ${REDIS_LETTUCE_POOL_MAX_ACTIVE:-8}
+      REDIS_LETTUCE_POOL_MAX_IDLE: ${REDIS_LETTUCE_POOL_MAX_IDLE:-8}
+      REDIS_LETTUCE_POOL_MIN_IDLE: ${REDIS_LETTUCE_POOL_MIN_IDLE:-0}
+      REDIS_LETTUCE_POOL_MAX_WAIT: ${REDIS_LETTUCE_POOL_MAX_WAIT:--1ms}
+
+    dns:
+      - ${DNS_PRIMARY:-8.8.8.8}
+      - ${DNS_SECONDARY:-8.8.4.4}
+      - ${DNS_CLOUDFLARE:-1.1.1.1}
+    ports:
+      - "${BACKEND_PORT:-8088}:8088"
+    volumes:
+      - backend-logs:/app/logs
+    networks:
+      - luxe-hotel
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8088/actuator/health || exit 1"]
+      interval: ${HEALTHCHECK_INTERVAL:-30s}
+      timeout: ${HEALTHCHECK_TIMEOUT:-10s}
+      retries: ${HEALTHCHECK_RETRIES:-3}
+      start_period: 60s
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 1536M
+        reservations:
+          cpus: '1'
+          memory: 512M
+
+networks:
+  luxe-hotel:
+    name: luxe-hotel
+    driver: bridge
+
+volumes:
+  backend-logs:
+    name: luxe-backend-logs-prod
+    driver: local

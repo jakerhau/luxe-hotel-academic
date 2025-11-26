@@ -1,0 +1,60 @@
+meta {
+  name: Get Rate plan by id
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/rate-plans/{{ratePlanId}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  hotelId: 1
+  ratePlanId: 1
+}
+
+docs {
+  # Get Rate Plan By ID API
+  
+  ## Mô tả
+  API này lấy thông tin chi tiết của một rate plan cụ thể theo ID.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/hotels/{hotelId}/rate-plans/{ratePlanId}`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  - `ratePlanId` (Long): ID của rate plan
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Fetched rate plan by ID",
+    "result": {
+      "id": 1,
+      "code": "RL-881",
+      "name": "Standard Rate",
+      "policyJson": "{\"notes\": \"Gói giá linh hoạt nhất, phù hợp cho khách du lịch tự do.\"}"
+    }
+  }
+  ```
+  
+  ### Lỗi - Không tìm thấy (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Rate plan not found"
+  }
+  ```
+  
+  ## Lưu ý
+  - ratePlanId phải thuộc về hotelId được chỉ định
+}
+

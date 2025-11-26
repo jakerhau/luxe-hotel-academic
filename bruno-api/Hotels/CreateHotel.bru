@@ -1,0 +1,135 @@
+meta {
+  name: Create hotel
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{PrefixURL}}/hotels
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Hotel ABC",
+    "city": "Hanoi",
+    "address": "123 Nguyen Du Street, Hanoi, Vietnam",
+    "contactPhone": "+84 24 1234 5678",
+    "contactEmail": "contact@hotelabc.com",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "currency": "VND",
+    "hotelDescription": "A lovely hotel in the heart of the city.",
+    "amenities": [
+      "Free WiFi",
+      "Swimming Pool",
+      "Gym",
+      "Spa"
+    ],
+    "coverImage": "https://example.com/images/hotel-abc-cover.jpg",
+    "galleryImages": [
+      "https://example.com/images/hotel-abc-1.jpg",
+      "https://example.com/images/hotel-abc-2.jpg",
+      "https://example.com/images/hotel-abc-3.jpg"
+    ],
+    "taxConfigJson": {
+      "vat": 10,
+      "serviceTax": 5
+    }
+  }
+  
+}
+
+docs {
+  # Create Hotel API
+  
+  ## Mô tả
+  API này cho phép tạo một khách sạn mới trong hệ thống. Khách sạn bao gồm thông tin cơ bản như tên, thành phố, múi giờ, tiền tệ, mô tả, tiện ích, hình ảnh và cấu hình thuế.
+  
+  ## Endpoint
+  `POST {{PrefixURL}}/hotels`
+  
+  ## Request Body
+  
+  ### Các trường bắt buộc:
+  - `name` (string): Tên khách sạn
+  - `city` (string): Tên thành phố
+  
+  ### Các trường tùy chọn:
+  - `address` (string): Địa chỉ đầy đủ của khách sạn
+  - `contactPhone` (string): Số điện thoại liên hệ
+  - `contactEmail` (string): Email liên hệ
+  - `timezone` (string): Múi giờ (ví dụ: "Asia/Ho_Chi_Minh")
+  - `currency` (string): Mã tiền tệ (ví dụ: "VND", "USD")
+  - `hotelDescription` (string): Mô tả chi tiết về khách sạn
+  - `amenities` (array[string]): Danh sách các tiện ích của khách sạn
+  - `coverImage` (string): URL hình ảnh bìa
+  - `galleryImages` (array[string]): Danh sách URL hình ảnh trong gallery
+  - `taxConfigJson` (object): Cấu hình thuế (ví dụ: {"vat": 10, "serviceTax": 5})
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Hotel created successfully",
+    "result": {
+      "id": 1,
+      "name": "Hotel ABC",
+      "city": "Hanoi",
+      "address": "123 Nguyen Du Street, Hanoi, Vietnam",
+      "contactPhone": "+84 24 1234 5678",
+      "contactEmail": "contact@hotelabc.com",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "currency": "VND",
+      "hotelDescription": "A lovely hotel in the heart of the city.",
+      "amenities": [
+        "Free WiFi",
+        "Swimming Pool",
+        "Gym",
+        "Spa"
+      ],
+      "coverImage": "https://example.com/images/hotel-abc-cover.jpg",
+      "galleryImages": [
+        "https://example.com/images/hotel-abc-1.jpg",
+        "https://example.com/images/hotel-abc-2.jpg",
+        "https://example.com/images/hotel-abc-3.jpg"
+      ],
+      "taxConfigJson": {
+        "vat": 10,
+        "serviceTax": 5
+      }
+    }
+  }
+  ```
+  
+  ### Lỗi Validation (400 Bad Request):
+  
+  ```json
+  {
+    "status": 400,
+    "message": "Validation failed",
+    "result": {
+      "name": "Hotel name is required",
+      "city": "City is required"
+    }
+  }
+  ```
+  
+  ### Lỗi Server (500 Internal Server Error):
+  
+  ```json
+  {
+    "status": 500,
+    "message": "An unexpected error occurred: [error details]"
+  }
+  ```
+  
+  ## Lưu ý
+  - API này yêu cầu validation cho các trường `name` và `city`
+  - Trạng thái mặc định của khách sạn được tạo là `ACTIVE`
+  - ID của khách sạn được tự động tạo và trả về trong response
+  
+}

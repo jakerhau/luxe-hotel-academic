@@ -1,0 +1,66 @@
+meta {
+  name: Get service requests by staff id
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{PrefixURL}}/pms/service-desk/requests/staff/{{staffId}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  staffId: 5
+}
+
+docs {
+  # Get Service Requests by Staff ID API
+  
+  ## Mô tả
+  API này trả về danh sách tất cả yêu cầu dịch vụ được phân công cho một nhân viên.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/pms/service-desk/requests/staff/{staffId}`
+  
+  ## Path Parameters
+  - `staffId` (Long): ID của nhân viên
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Service requests found",
+    "result": [
+      {
+        "id": 1,
+        "bookingId": 1,
+        "bookingCode": "BK-1234567890",
+        "customerNote": "Need extra towels",
+        "category": "HK",
+        "state": "IN_PROGRESS",
+        "createdAt": "2025-11-01T10:00:00",
+        "updatedAt": "2025-11-01T10:05:00",
+        "assignment": {
+          "id": 1,
+          "staffUserId": 5,
+          "staffName": "staff@example.com",
+          "priority": 2,
+          "assignedAt": "2025-11-01T10:05:00",
+          "resolvedAt": null,
+          "slaDueAt": "2025-11-01T12:05:00"
+        }
+      }
+    ]
+  }
+  ```
+  
+  ## Lưu ý
+  - API trả về tất cả yêu cầu được phân công cho nhân viên
+  - Dùng để quản lý công việc cá nhân
+  
+}
+

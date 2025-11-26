@@ -1,0 +1,1037 @@
+-- DROP SCHEMA public;
+
+CREATE SCHEMA public AUTHORIZATION pg_database_owner;
+
+-- DROP SEQUENCE public.audit_logs_id_seq;
+
+CREATE SEQUENCE public.audit_logs_id_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;
+-- DROP SEQUENCE public.booking_guests_id_seq;
+
+CREATE SEQUENCE public.booking_guests_id_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;
+-- DROP SEQUENCE public.booking_package_usage_id_seq;
+
+CREATE SEQUENCE public.booking_package_usage_id_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;
+-- DROP SEQUENCE public.booking_rooms_id_seq;
+
+CREATE SEQUENCE public.booking_rooms_id_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;
+-- DROP SEQUENCE public.bookings_id_seq;
+
+CREATE SEQUENCE public.bookings_id_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;
+-- DROP SEQUENCE public.card_assignments_id_seq;
+
+CREATE SEQUENCE public.card_assignments_id_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;
+-- DROP SEQUENCE public.card_usage_logs_id_seq;
+
+CREATE SEQUENCE public.card_usage_logs_id_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;
+-- DROP SEQUENCE public.cards_id_seq;
+
+CREATE SEQUENCE public.cards_id_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;
+-- DROP SEQUENCE public.customers_id_seq;
+
+CREATE SEQUENCE public.customers_id_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;
+-- DROP SEQUENCE public.folio_lines_id_seq;
+
+CREATE SEQUENCE public.folio_lines_id_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;
+-- DROP SEQUENCE public.folios_id_seq;
+
+CREATE SEQUENCE public.folios_id_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;
+-- DROP SEQUENCE public.holds_id_seq;
+
+CREATE SEQUENCE public.holds_id_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;
+-- DROP SEQUENCE public.hotels_id_seq;
+
+CREATE SEQUENCE public.hotels_id_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;
+-- DROP SEQUENCE public.housekeeping_tasks_id_seq;
+
+CREATE SEQUENCE public.housekeeping_tasks_id_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;
+-- DROP SEQUENCE public.inventory_id_seq;
+
+CREATE SEQUENCE public.inventory_id_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;
+-- DROP SEQUENCE public.inventory_ledger_id_seq;
+
+CREATE SEQUENCE public.inventory_ledger_id_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;
+-- DROP SEQUENCE public.package_items_id_seq;
+
+CREATE SEQUENCE public.package_items_id_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;
+-- DROP SEQUENCE public.packages_id_seq;
+
+CREATE SEQUENCE public.packages_id_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;
+-- DROP SEQUENCE public.payment_events_id_seq;
+
+CREATE SEQUENCE public.payment_events_id_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;
+-- DROP SEQUENCE public.payment_tokens_id_seq;
+
+CREATE SEQUENCE public.payment_tokens_id_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;
+-- DROP SEQUENCE public.payments_id_seq;
+
+CREATE SEQUENCE public.payments_id_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;
+-- DROP SEQUENCE public.rate_plans_id_seq;
+
+CREATE SEQUENCE public.rate_plans_id_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;
+-- DROP SEQUENCE public.rates_id_seq;
+
+CREATE SEQUENCE public.rates_id_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;
+-- DROP SEQUENCE public.restrictions_id_seq;
+
+CREATE SEQUENCE public.restrictions_id_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;
+-- DROP SEQUENCE public.room_ooo_periods_id_seq;
+
+CREATE SEQUENCE public.room_ooo_periods_id_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;
+-- DROP SEQUENCE public.room_stays_id_seq;
+
+CREATE SEQUENCE public.room_stays_id_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;
+-- DROP SEQUENCE public.room_types_id_seq;
+
+CREATE SEQUENCE public.room_types_id_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;
+-- DROP SEQUENCE public.rooms_id_seq;
+
+CREATE SEQUENCE public.rooms_id_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;
+-- DROP SEQUENCE public.service_request_assignments_id_seq;
+
+CREATE SEQUENCE public.service_request_assignments_id_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;
+-- DROP SEQUENCE public.service_requests_id_seq;
+
+CREATE SEQUENCE public.service_requests_id_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;
+-- DROP SEQUENCE public.service_tickets_id_seq;
+
+CREATE SEQUENCE public.service_tickets_id_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;
+-- DROP SEQUENCE public.ticket_redemptions_id_seq;
+
+CREATE SEQUENCE public.ticket_redemptions_id_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;
+-- DROP SEQUENCE public.users_id_seq;
+
+CREATE SEQUENCE public.users_id_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;-- public.hotels definition
+
+-- Drop table
+
+-- DROP TABLE public.hotels;
+
+CREATE TABLE public.hotels (
+	id int8 GENERATED BY DEFAULT AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1 CACHE 1 NO CYCLE) NOT NULL,
+	amenities jsonb NULL,
+	city varchar(255) NOT NULL,
+	cover_image varchar(255) NULL,
+	currency varchar(255) NULL,
+	gallery_images jsonb NULL,
+	hotel_description text NULL,
+	"name" varchar(255) NOT NULL,
+	status varchar(255) NOT NULL,
+	tax_config_json jsonb NULL,
+	timezone varchar(255) NULL,
+	CONSTRAINT hotels_pkey PRIMARY KEY (id),
+	CONSTRAINT hotels_status_check CHECK (((status)::text = ANY ((ARRAY['ACTIVE'::character varying, 'INACTIVE'::character varying, 'DELETED'::character varying])::text[])))
+);
+
+
+-- public.payment_tokens definition
+
+-- Drop table
+
+-- DROP TABLE public.payment_tokens;
+
+CREATE TABLE public.payment_tokens (
+	id int8 GENERATED BY DEFAULT AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1 CACHE 1 NO CYCLE) NOT NULL,
+	created_at timestamp(6) NOT NULL,
+	expires_at timestamp(6) NOT NULL,
+	"token" varchar(255) NOT NULL,
+	CONSTRAINT payment_tokens_pkey PRIMARY KEY (id),
+	CONSTRAINT ukp2sjq6x1580bqma8fff0kpch6 UNIQUE (token)
+);
+
+
+-- public.roles definition
+
+-- Drop table
+
+-- DROP TABLE public.roles;
+
+CREATE TABLE public.roles (
+	code varchar(255) NOT NULL,
+	created_at timestamp(6) NULL,
+	description varchar(255) NULL,
+	"name" varchar(255) NULL,
+	CONSTRAINT roles_pkey PRIMARY KEY (code)
+);
+
+
+-- public.audit_logs definition
+
+-- Drop table
+
+-- DROP TABLE public.audit_logs;
+
+CREATE TABLE public.audit_logs (
+	id int8 GENERATED BY DEFAULT AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1 CACHE 1 NO CYCLE) NOT NULL,
+	"action" varchar(255) NOT NULL,
+	actor_id int8 NULL,
+	actor_role varchar(255) NULL,
+	after_json jsonb NULL,
+	before_json jsonb NULL,
+	created_at timestamp(6) NOT NULL,
+	entity varchar(255) NOT NULL,
+	entity_id int8 NULL,
+	ip inet NULL,
+	hotel_id int8 NOT NULL,
+	CONSTRAINT audit_logs_pkey PRIMARY KEY (id),
+	CONSTRAINT fkob0fi3lpelcja79nhcobv6gbx FOREIGN KEY (hotel_id) REFERENCES public.hotels(id)
+);
+
+
+-- public.cards definition
+
+-- Drop table
+
+-- DROP TABLE public.cards;
+
+CREATE TABLE public.cards (
+	id int8 GENERATED BY DEFAULT AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1 CACHE 1 NO CYCLE) NOT NULL,
+	card_code varchar(255) NOT NULL,
+	created_at timestamp(6) NOT NULL,
+	entry_code varchar(255) NULL,
+	expired timestamp(6) NULL,
+	note varchar(255) NULL,
+	state varchar(255) NOT NULL,
+	updated_at timestamp(6) NULL,
+	hotel_id int8 NOT NULL,
+	CONSTRAINT cards_pkey PRIMARY KEY (id),
+	CONSTRAINT uksfv4goiwfe57umf10xqs8g3ag UNIQUE (hotel_id, card_code),
+	CONSTRAINT fk88i91i6dtlf1n5q4i0dlny82b FOREIGN KEY (hotel_id) REFERENCES public.hotels(id)
+);
+
+
+-- public.customers definition
+
+-- Drop table
+
+-- DROP TABLE public.customers;
+
+CREATE TABLE public.customers (
+	id int8 GENERATED BY DEFAULT AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1 CACHE 1 NO CYCLE) NOT NULL,
+	citizen_id varchar(255) NULL,
+	created_at timestamp(6) NOT NULL,
+	email varchar(255) NULL,
+	full_name varchar(255) NOT NULL,
+	phone varchar(255) NULL,
+	role_code varchar(255) NULL,
+	CONSTRAINT customers_pkey PRIMARY KEY (id),
+	CONSTRAINT uk58mfehgvyygc4yrmuf7fl4emo UNIQUE (citizen_id),
+	CONSTRAINT fka0p9xnb3woo3sfe7ioeyjwyrx FOREIGN KEY (role_code) REFERENCES public.roles(code)
+);
+
+
+-- public.packages definition
+
+-- Drop table
+
+-- DROP TABLE public.packages;
+
+CREATE TABLE public.packages (
+	id int8 GENERATED BY DEFAULT AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1 CACHE 1 NO CYCLE) NOT NULL,
+	code varchar(255) NOT NULL,
+	description varchar(255) NULL,
+	"name" varchar(255) NOT NULL,
+	pricing_model varchar(255) NOT NULL,
+	hotel_id int8 NOT NULL,
+	CONSTRAINT packages_pkey PRIMARY KEY (id),
+	CONSTRAINT uk2rvgrr8lau9nc8jbdpxxh79bs UNIQUE (hotel_id, code),
+	CONSTRAINT fktdvo93d233voyr7g07irkg040 FOREIGN KEY (hotel_id) REFERENCES public.hotels(id)
+);
+
+
+-- public.payment_settings definition
+
+-- Drop table
+
+-- DROP TABLE public.payment_settings;
+
+CREATE TABLE public.payment_settings (
+	hotel_id int8 NOT NULL,
+	sepay_api_key varchar(255) NULL,
+	sepay_return_url varchar(255) NULL,
+	sepay_secret varchar(255) NULL,
+	sepay_webhook_secret varchar(255) NULL,
+	CONSTRAINT payment_settings_pkey PRIMARY KEY (hotel_id),
+	CONSTRAINT fkl7bi76c9964h9nml2m5yxudqd FOREIGN KEY (hotel_id) REFERENCES public.hotels(id)
+);
+
+
+-- public.rate_plans definition
+
+-- Drop table
+
+-- DROP TABLE public.rate_plans;
+
+CREATE TABLE public.rate_plans (
+	id int8 GENERATED BY DEFAULT AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1 CACHE 1 NO CYCLE) NOT NULL,
+	code varchar(255) NOT NULL,
+	"name" varchar(255) NOT NULL,
+	policy_json jsonb DEFAULT '{}'::jsonb NOT NULL,
+	hotel_id int8 NOT NULL,
+	CONSTRAINT rate_plans_pkey PRIMARY KEY (id),
+	CONSTRAINT ukncd5wqvguaj2od6my7ops2gom UNIQUE (hotel_id, code),
+	CONSTRAINT fkhod689omce5cx5ibwkaabubo7 FOREIGN KEY (hotel_id) REFERENCES public.hotels(id)
+);
+
+
+-- public.room_types definition
+
+-- Drop table
+
+-- DROP TABLE public.room_types;
+
+CREATE TABLE public.room_types (
+	id int8 GENERATED BY DEFAULT AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1 CACHE 1 NO CYCLE) NOT NULL,
+	amenities jsonb NULL,
+	capacity int4 NOT NULL,
+	code varchar(255) NOT NULL,
+	description text NULL,
+	"name" varchar(255) NOT NULL,
+	hotel_id int8 NOT NULL,
+	CONSTRAINT room_types_pkey PRIMARY KEY (id),
+	CONSTRAINT ukfc3u7dbo64h3ay70hmhbalt35 UNIQUE (hotel_id, code),
+	CONSTRAINT fk42cc0t2sr43om89u1loqh7arj FOREIGN KEY (hotel_id) REFERENCES public.hotels(id)
+);
+
+
+-- public.rooms definition
+
+-- Drop table
+
+-- DROP TABLE public.rooms;
+
+CREATE TABLE public.rooms (
+	id int8 GENERATED BY DEFAULT AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1 CACHE 1 NO CYCLE) NOT NULL,
+	entry_code varchar(255) NULL,
+	floor varchar(255) NULL,
+	"number" varchar(255) NOT NULL,
+	state varchar(255) NOT NULL,
+	hotel_id int8 NOT NULL,
+	room_type_id int8 NOT NULL,
+	CONSTRAINT rooms_pkey PRIMARY KEY (id),
+	CONSTRAINT rooms_state_check CHECK (((state)::text = ANY ((ARRAY['AVAILABLE'::character varying, 'OCCUPIED'::character varying, 'OOO'::character varying, 'OOS'::character varying])::text[]))),
+	CONSTRAINT ukj1e2icfdjrv3xpl1xftqpq243 UNIQUE (hotel_id, number),
+	CONSTRAINT fkh9m2n1paq5hmd3u0klfl7wsfv FOREIGN KEY (room_type_id) REFERENCES public.room_types(id),
+	CONSTRAINT fkp5lufxy0ghq53ugm93hdc941k FOREIGN KEY (hotel_id) REFERENCES public.hotels(id)
+);
+
+
+-- public.users definition
+
+-- Drop table
+
+-- DROP TABLE public.users;
+
+CREATE TABLE public.users (
+	id int8 GENERATED BY DEFAULT AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1 CACHE 1 NO CYCLE) NOT NULL,
+	citizen_id varchar(255) NOT NULL,
+	created_at timestamp(6) NOT NULL,
+	email varchar(255) NULL,
+	full_name varchar(255) NOT NULL,
+	is_active bool NOT NULL,
+	password_hash varchar(255) NOT NULL,
+	phone varchar(255) NULL,
+	hotel_id int8 NOT NULL,
+	role_code varchar(255) NULL,
+	CONSTRAINT uk6dotkott2kjsp8vw4d0m25fb7 UNIQUE (email),
+	CONSTRAINT uk7d6rdtqo3uf074sa8pblprhb UNIQUE (citizen_id),
+	CONSTRAINT users_pkey PRIMARY KEY (id),
+	CONSTRAINT fkq77xl4gb544exgb3k0jy48h0 FOREIGN KEY (hotel_id) REFERENCES public.hotels(id),
+	CONSTRAINT fkqitn4yl3nrjxv4lj3r6i23evc FOREIGN KEY (role_code) REFERENCES public.roles(code)
+);
+
+
+-- public.holds definition
+
+-- Drop table
+
+-- DROP TABLE public.holds;
+
+CREATE TABLE public.holds (
+	id int8 GENERATED BY DEFAULT AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1 CACHE 1 NO CYCLE) NOT NULL,
+	checkin_date date NOT NULL,
+	checkout_date date NOT NULL,
+	created_at timestamp(6) NOT NULL,
+	expires_at timestamp(6) NOT NULL,
+	qty int4 NOT NULL,
+	state varchar(255) NOT NULL,
+	"token" varchar(255) NOT NULL,
+	hotel_id int8 NOT NULL,
+	package_id int8 NULL,
+	rate_plan_id int8 NOT NULL,
+	room_type_id int8 NOT NULL,
+	CONSTRAINT holds_pkey PRIMARY KEY (id),
+	CONSTRAINT uknkrov8cm2vaod8sutmyoqjfny UNIQUE (token),
+	CONSTRAINT fk5orsqx8u4po57mk9ink5468if FOREIGN KEY (package_id) REFERENCES public.packages(id),
+	CONSTRAINT fko9to0jsf3dyb0cuq3qpjgrsbi FOREIGN KEY (hotel_id) REFERENCES public.hotels(id),
+	CONSTRAINT fksx27b97mv8n06hbs91vql4hpf FOREIGN KEY (rate_plan_id) REFERENCES public.rate_plans(id),
+	CONSTRAINT fkxisl0i7n0hh6e2gv7olayjxr FOREIGN KEY (room_type_id) REFERENCES public.room_types(id)
+);
+
+
+-- public.housekeeping_tasks definition
+
+-- Drop table
+
+-- DROP TABLE public.housekeeping_tasks;
+
+CREATE TABLE public.housekeeping_tasks (
+	id int8 GENERATED BY DEFAULT AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1 CACHE 1 NO CYCLE) NOT NULL,
+	"date" date NOT NULL,
+	notes varchar(255) NULL,
+	state varchar(255) NOT NULL,
+	"type" varchar(255) NOT NULL,
+	hotel_id int8 NOT NULL,
+	room_id int8 NOT NULL,
+	CONSTRAINT housekeeping_tasks_pkey PRIMARY KEY (id),
+	CONSTRAINT ukn3d7yj4x6mmww3torpw2y9mq UNIQUE (room_id, date, type),
+	CONSTRAINT fkbuj2qtxq2odlqhj9qivxxvawn FOREIGN KEY (room_id) REFERENCES public.rooms(id),
+	CONSTRAINT fkw83yadoc3yvx6907b7nxnaoj FOREIGN KEY (hotel_id) REFERENCES public.hotels(id)
+);
+
+
+-- public.inventory definition
+
+-- Drop table
+
+-- DROP TABLE public.inventory;
+
+CREATE TABLE public.inventory (
+	id int8 GENERATED BY DEFAULT AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1 CACHE 1 NO CYCLE) NOT NULL,
+	allotment int4 NOT NULL,
+	"date" date NOT NULL,
+	hotel_id int8 NOT NULL,
+	room_type_id int8 NOT NULL,
+	CONSTRAINT inventory_pkey PRIMARY KEY (id),
+	CONSTRAINT ukndyvbfvqb4urmjhwm6q2mla8p UNIQUE (hotel_id, room_type_id, date),
+	CONSTRAINT fkj8tchrkcuq572xcpnj6f8vf87 FOREIGN KEY (hotel_id) REFERENCES public.hotels(id),
+	CONSTRAINT fkr2bo0fns6aa3gsekowwv90wk1 FOREIGN KEY (room_type_id) REFERENCES public.room_types(id)
+);
+
+
+-- public.inventory_ledger definition
+
+-- Drop table
+
+-- DROP TABLE public.inventory_ledger;
+
+CREATE TABLE public.inventory_ledger (
+	id int8 GENERATED BY DEFAULT AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1 CACHE 1 NO CYCLE) NOT NULL,
+	book_delta int4 NOT NULL,
+	created_at timestamp(6) NOT NULL,
+	"date" date NOT NULL,
+	hold_delta int4 NOT NULL,
+	updated_at timestamp(6) NOT NULL,
+	hold_id int8 NULL,
+	hotel_id int8 NOT NULL,
+	room_type_id int8 NOT NULL,
+	CONSTRAINT inventory_ledger_pkey PRIMARY KEY (id),
+	CONSTRAINT fk43fqcpwrk1wsyyc5a8ksdyrcq FOREIGN KEY (room_type_id) REFERENCES public.room_types(id),
+	CONSTRAINT fkhv27plr71o7cr3a6oco5xno1n FOREIGN KEY (hotel_id) REFERENCES public.hotels(id),
+	CONSTRAINT fkpdsphb07r9r9rnlm8199qwn3a FOREIGN KEY (hold_id) REFERENCES public.holds(id)
+);
+
+
+-- public.package_items definition
+
+-- Drop table
+
+-- DROP TABLE public.package_items;
+
+CREATE TABLE public.package_items (
+	id int8 GENERATED BY DEFAULT AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1 CACHE 1 NO CYCLE) NOT NULL,
+	allowance numeric(14, 2) NOT NULL,
+	item_type varchar(255) NOT NULL,
+	price_included bool NOT NULL,
+	unit varchar(255) NOT NULL,
+	package_id int8 NOT NULL,
+	CONSTRAINT package_items_pkey PRIMARY KEY (id),
+	CONSTRAINT fklk7ccw8ywkjidktb4627y7vbj FOREIGN KEY (package_id) REFERENCES public.packages(id)
+);
+
+
+-- public.rates definition
+
+-- Drop table
+
+-- DROP TABLE public.rates;
+
+CREATE TABLE public.rates (
+	id int8 GENERATED BY DEFAULT AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1 CACHE 1 NO CYCLE) NOT NULL,
+	currency varchar(255) NOT NULL,
+	"date" date NOT NULL,
+	price numeric(14, 2) NOT NULL,
+	hotel_id int8 NOT NULL,
+	rate_plan_id int8 NOT NULL,
+	room_type_id int8 NOT NULL,
+	CONSTRAINT rates_pkey PRIMARY KEY (id),
+	CONSTRAINT ukhioq92trsgosb62uxd21v8e00 UNIQUE (hotel_id, room_type_id, rate_plan_id, date),
+	CONSTRAINT fkbijn7ojxksidl1yl7iwkviud3 FOREIGN KEY (hotel_id) REFERENCES public.hotels(id),
+	CONSTRAINT fkc0mk76oq1g8frs8v7acp3qxhr FOREIGN KEY (room_type_id) REFERENCES public.room_types(id),
+	CONSTRAINT fkm1v33546i56rwgtdspnsv0r1v FOREIGN KEY (rate_plan_id) REFERENCES public.rate_plans(id)
+);
+
+
+-- public.restrictions definition
+
+-- Drop table
+
+-- DROP TABLE public.restrictions;
+
+CREATE TABLE public.restrictions (
+	id int8 GENERATED BY DEFAULT AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1 CACHE 1 NO CYCLE) NOT NULL,
+	auto_close_threshold int4 NULL,
+	cta bool NULL,
+	ctd bool NULL,
+	"date" date NOT NULL,
+	max_los int4 NULL,
+	min_los int4 NULL,
+	"scope" varchar(255) NOT NULL,
+	stop_sell_direct bool NULL,
+	stop_sell_ota bool NULL,
+	hotel_id int8 NOT NULL,
+	room_type_id int8 NOT NULL,
+	CONSTRAINT restrictions_pkey PRIMARY KEY (id),
+	CONSTRAINT uk6rcc1fiya15734040d7al4gkl UNIQUE (hotel_id, room_type_id, date, scope),
+	CONSTRAINT fkf7n1u147n3px6e0q9dq45r7nk FOREIGN KEY (room_type_id) REFERENCES public.room_types(id),
+	CONSTRAINT fkpxhhnyrb91xe5drfw0bp7klmv FOREIGN KEY (hotel_id) REFERENCES public.hotels(id)
+);
+
+
+-- public.room_ooo_periods definition
+
+-- Drop table
+
+-- DROP TABLE public.room_ooo_periods;
+
+CREATE TABLE public.room_ooo_periods (
+	id int8 GENERATED BY DEFAULT AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1 CACHE 1 NO CYCLE) NOT NULL,
+	end_date date NOT NULL,
+	reason varchar(255) NULL,
+	start_date date NOT NULL,
+	hotel_id int8 NOT NULL,
+	room_id int8 NOT NULL,
+	CONSTRAINT room_ooo_periods_pkey PRIMARY KEY (id),
+	CONSTRAINT ukbykmik5cvkaf7ta5ij5ku75p7 UNIQUE (room_id, start_date, end_date),
+	CONSTRAINT fka32p16mnli0tekbdvqyvwyk16 FOREIGN KEY (room_id) REFERENCES public.rooms(id),
+	CONSTRAINT fki7r6e6btacnrv0p86pv5swlw1 FOREIGN KEY (hotel_id) REFERENCES public.hotels(id)
+);
+
+
+-- public.bookings definition
+
+-- Drop table
+
+-- DROP TABLE public.bookings;
+
+CREATE TABLE public.bookings (
+	id int8 GENERATED BY DEFAULT AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1 CACHE 1 NO CYCLE) NOT NULL,
+	adults int4 NOT NULL,
+	channel varchar(255) NOT NULL,
+	checkin_date date NOT NULL,
+	checkout_date date NOT NULL,
+	children int4 NOT NULL,
+	code varchar(255) NOT NULL,
+	created_at timestamp(6) NOT NULL,
+	currency varchar(255) NOT NULL,
+	policy_snapshot_json jsonb DEFAULT '{}'::jsonb NOT NULL,
+	state varchar(255) NOT NULL,
+	total_price numeric(14, 2) NOT NULL,
+	customer_id int8 NULL,
+	hold_id int8 NULL,
+	hotel_id int8 NOT NULL,
+	package_id int8 NULL,
+	rate_plan_id int8 NULL,
+	room_type_id int8 NULL,
+	CONSTRAINT bookings_pkey PRIMARY KEY (id),
+	CONSTRAINT ukdbhy1hjapco4w66anfuxdt55r UNIQUE (code),
+	CONSTRAINT fk7y09f5lun38jnooaw2hch0ke9 FOREIGN KEY (hotel_id) REFERENCES public.hotels(id),
+	CONSTRAINT fkbnpnrttex59e6gy5eixdw6ct5 FOREIGN KEY (rate_plan_id) REFERENCES public.rate_plans(id),
+	CONSTRAINT fkbvfibgflhsb0g2hnjauiv5khs FOREIGN KEY (customer_id) REFERENCES public.customers(id),
+	CONSTRAINT fkgxj821at0er9dtw7wtyc05ni1 FOREIGN KEY (room_type_id) REFERENCES public.room_types(id),
+	CONSTRAINT fkpsi0jsj8kjkqse44mspx80bk3 FOREIGN KEY (package_id) REFERENCES public.packages(id),
+	CONSTRAINT fksvjy4lgauqsnrer69d01q6y95 FOREIGN KEY (hold_id) REFERENCES public.holds(id)
+);
+
+
+-- public.card_assignments definition
+
+-- Drop table
+
+-- DROP TABLE public.card_assignments;
+
+CREATE TABLE public.card_assignments (
+	id int8 GENERATED BY DEFAULT AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1 CACHE 1 NO CYCLE) NOT NULL,
+	assigned_at timestamp(6) NOT NULL,
+	expires_at timestamp(6) NULL,
+	note varchar(255) NULL,
+	state varchar(255) NOT NULL,
+	booking_id int8 NULL,
+	card_id int8 NULL,
+	customer_id int8 NULL,
+	hotel_id int8 NULL,
+	room_id int8 NULL,
+	CONSTRAINT card_assignments_pkey PRIMARY KEY (id),
+	CONSTRAINT ukey1v9slhpsgmo3oac9o2jq4ps UNIQUE (card_id, booking_id, assigned_at),
+	CONSTRAINT fk5qoi06yk75qaxtngd5t0usajf FOREIGN KEY (card_id) REFERENCES public.cards(id),
+	CONSTRAINT fk7y5542tibjb1mr0fjqi91b9q2 FOREIGN KEY (room_id) REFERENCES public.rooms(id),
+	CONSTRAINT fkclkplk3fi4qoiibo5byiyeoq6 FOREIGN KEY (hotel_id) REFERENCES public.hotels(id),
+	CONSTRAINT fkf5waa7aac4m97yjpjfynv6vcp FOREIGN KEY (booking_id) REFERENCES public.bookings(id),
+	CONSTRAINT fkj3rb06fm6dtdvdwhxja7sln0r FOREIGN KEY (customer_id) REFERENCES public.customers(id)
+);
+
+
+-- public.folios definition
+
+-- Drop table
+
+-- DROP TABLE public.folios;
+
+CREATE TABLE public.folios (
+	id int8 GENERATED BY DEFAULT AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1 CACHE 1 NO CYCLE) NOT NULL,
+	currency varchar(255) NOT NULL,
+	state varchar(255) NOT NULL,
+	total numeric(14, 2) NOT NULL,
+	booking_id int8 NOT NULL,
+	CONSTRAINT folios_pkey PRIMARY KEY (id),
+	CONSTRAINT ukogoil6nemxkfjsr1tbhdsmk4n UNIQUE (booking_id),
+	CONSTRAINT fkisbnbns7it1w8msv2i699xioh FOREIGN KEY (booking_id) REFERENCES public.bookings(id)
+);
+
+
+-- public.payments definition
+
+-- Drop table
+
+-- DROP TABLE public.payments;
+
+CREATE TABLE public.payments (
+	id int8 GENERATED BY DEFAULT AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1 CACHE 1 NO CYCLE) NOT NULL,
+	amount numeric(14, 2) NOT NULL,
+	created_at timestamp(6) NOT NULL,
+	currency varchar(255) NOT NULL,
+	external_id varchar(255) NULL,
+	idempotency_key varchar(255) NULL,
+	metadata jsonb DEFAULT '{}'::jsonb NOT NULL,
+	provider varchar(255) NOT NULL,
+	status varchar(255) NOT NULL,
+	booking_id int8 NOT NULL,
+	folio_id int8 NULL,
+	CONSTRAINT payments_pkey PRIMARY KEY (id),
+	CONSTRAINT fk8qatejgtsb0ydlj3hey57t7ej FOREIGN KEY (folio_id) REFERENCES public.folios(id),
+	CONSTRAINT fkc52o2b1jkxttngufqp3t7jr3h FOREIGN KEY (booking_id) REFERENCES public.bookings(id)
+);
+
+
+-- public.room_stays definition
+
+-- Drop table
+
+-- DROP TABLE public.room_stays;
+
+CREATE TABLE public.room_stays (
+	id int8 GENERATED BY DEFAULT AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1 CACHE 1 NO CYCLE) NOT NULL,
+	"date" date NOT NULL,
+	booking_id int8 NOT NULL,
+	room_id int8 NOT NULL,
+	CONSTRAINT room_stays_pkey PRIMARY KEY (id),
+	CONSTRAINT ukb5jfxy07dmlixne2j2472loe7 UNIQUE (room_id, date),
+	CONSTRAINT ukfc5nnixp23sd8hkew4rgi12e5 UNIQUE (booking_id, date),
+	CONSTRAINT fkqwnibyj61b8byvq7f61m1y9y8 FOREIGN KEY (booking_id) REFERENCES public.bookings(id),
+	CONSTRAINT fkr9t6ymid2jrs12qpsdkbe9mse FOREIGN KEY (room_id) REFERENCES public.rooms(id)
+);
+
+
+-- public.service_requests definition
+
+-- Drop table
+
+-- DROP TABLE public.service_requests;
+
+CREATE TABLE public.service_requests (
+	id int8 GENERATED BY DEFAULT AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1 CACHE 1 NO CYCLE) NOT NULL,
+	category varchar(255) NOT NULL,
+	created_at timestamp(6) NOT NULL,
+	customer_note varchar(255) NULL,
+	state varchar(255) NOT NULL,
+	updated_at timestamp(6) NULL,
+	booking_id int8 NOT NULL,
+	CONSTRAINT service_requests_pkey PRIMARY KEY (id),
+	CONSTRAINT fkisnpdj29yistippbji0h8bduq FOREIGN KEY (booking_id) REFERENCES public.bookings(id)
+);
+
+
+-- public.booking_guests definition
+
+-- Drop table
+
+-- DROP TABLE public.booking_guests;
+
+CREATE TABLE public.booking_guests (
+	id int8 GENERATED BY DEFAULT AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1 CACHE 1 NO CYCLE) NOT NULL,
+	full_name varchar(255) NOT NULL,
+	note varchar(255) NULL,
+	"role" varchar(255) NOT NULL,
+	booking_id int8 NOT NULL,
+	customer_id int8 NULL,
+	CONSTRAINT booking_guests_pkey PRIMARY KEY (id),
+	CONSTRAINT fkeuo33uocyjahxhr3gc0fut203 FOREIGN KEY (booking_id) REFERENCES public.bookings(id),
+	CONSTRAINT fkq9kgg4nwc4sgt8pqpejm4pcka FOREIGN KEY (customer_id) REFERENCES public.customers(id)
+);
+
+
+-- public.booking_package_usage definition
+
+-- Drop table
+
+-- DROP TABLE public.booking_package_usage;
+
+CREATE TABLE public.booking_package_usage (
+	id int8 GENERATED BY DEFAULT AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1 CACHE 1 NO CYCLE) NOT NULL,
+	item_type varchar(255) NOT NULL,
+	used_amount numeric(14, 2) NOT NULL,
+	booking_id int8 NOT NULL,
+	CONSTRAINT booking_package_usage_pkey PRIMARY KEY (id),
+	CONSTRAINT fkmwbwktmrplrvatis62m3qkeqm FOREIGN KEY (booking_id) REFERENCES public.bookings(id)
+);
+
+
+-- public.booking_rooms definition
+
+-- Drop table
+
+-- DROP TABLE public.booking_rooms;
+
+CREATE TABLE public.booking_rooms (
+	id int8 GENERATED BY DEFAULT AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1 CACHE 1 NO CYCLE) NOT NULL,
+	guests int4 NOT NULL,
+	booking_id int8 NOT NULL,
+	room_id int8 NULL,
+	CONSTRAINT booking_rooms_pkey PRIMARY KEY (id),
+	CONSTRAINT fk71qgxnmri4s08xrlny5wptrej FOREIGN KEY (booking_id) REFERENCES public.bookings(id),
+	CONSTRAINT fkcjk0abrppkbsw5w03uq8tvgfc FOREIGN KEY (room_id) REFERENCES public.rooms(id)
+);
+
+
+-- public.card_usage_logs definition
+
+-- Drop table
+
+-- DROP TABLE public.card_usage_logs;
+
+CREATE TABLE public.card_usage_logs (
+	id int8 GENERATED BY DEFAULT AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1 CACHE 1 NO CYCLE) NOT NULL,
+	created_at timestamp(6) NOT NULL,
+	details jsonb DEFAULT '{}'::jsonb NOT NULL,
+	usage_time timestamp(6) NOT NULL,
+	usage_type varchar(255) NOT NULL,
+	card_id int8 NOT NULL,
+	hotel_id int8 NOT NULL,
+	room_id int8 NULL,
+	service_request_id int8 NULL,
+	CONSTRAINT card_usage_logs_pkey PRIMARY KEY (id),
+	CONSTRAINT fk2a9wi9c3srqj2uoox74nxe1ci FOREIGN KEY (hotel_id) REFERENCES public.hotels(id),
+	CONSTRAINT fk3a26j2i1eptpx7v7pkekk69s5 FOREIGN KEY (service_request_id) REFERENCES public.service_requests(id),
+	CONSTRAINT fkkcf6q681nk53yqmkisxbilgwu FOREIGN KEY (room_id) REFERENCES public.rooms(id),
+	CONSTRAINT fkmaorlktp7l9ev4cuvu47neihc FOREIGN KEY (card_id) REFERENCES public.cards(id)
+);
+
+
+-- public.folio_lines definition
+
+-- Drop table
+
+-- DROP TABLE public.folio_lines;
+
+CREATE TABLE public.folio_lines (
+	id int8 GENERATED BY DEFAULT AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1 CACHE 1 NO CYCLE) NOT NULL,
+	amount numeric(14, 2) NOT NULL,
+	"date" date NULL,
+	description varchar(255) NULL,
+	line_type varchar(255) NOT NULL,
+	qty numeric(14, 2) NOT NULL,
+	tax_json jsonb DEFAULT '{}'::jsonb NOT NULL,
+	unit_price numeric(14, 2) NOT NULL,
+	folio_id int8 NOT NULL,
+	CONSTRAINT folio_lines_pkey PRIMARY KEY (id),
+	CONSTRAINT fkpubs9g0mhcd59n4xq8fu9g3e7 FOREIGN KEY (folio_id) REFERENCES public.folios(id)
+);
+
+
+-- public.payment_events definition
+
+-- Drop table
+
+-- DROP TABLE public.payment_events;
+
+CREATE TABLE public.payment_events (
+	id int8 GENERATED BY DEFAULT AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1 CACHE 1 NO CYCLE) NOT NULL,
+	created_at timestamp(6) NOT NULL,
+	event_type varchar(255) NOT NULL,
+	payload jsonb DEFAULT '{}'::jsonb NOT NULL,
+	payment_id int8 NOT NULL,
+	CONSTRAINT payment_events_pkey PRIMARY KEY (id),
+	CONSTRAINT fke86hr8sww5wcn9aiilg8ykchi FOREIGN KEY (payment_id) REFERENCES public.payments(id)
+);
+
+
+-- public.service_request_assignments definition
+
+-- Drop table
+
+-- DROP TABLE public.service_request_assignments;
+
+CREATE TABLE public.service_request_assignments (
+	id int8 GENERATED BY DEFAULT AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1 CACHE 1 NO CYCLE) NOT NULL,
+	assigned_at timestamp(6) NOT NULL,
+	priority int4 NOT NULL,
+	resolved_at timestamp(6) NULL,
+	sla_due_at timestamp(6) NULL,
+	service_request_id int8 NOT NULL,
+	staff_user_id int8 NOT NULL,
+	CONSTRAINT service_request_assignments_pkey PRIMARY KEY (id),
+	CONSTRAINT fkp6jfogtebpben1oy7r7vduxt3 FOREIGN KEY (service_request_id) REFERENCES public.service_requests(id),
+	CONSTRAINT fkt694r8gvldlxw2sy4g5waa5fp FOREIGN KEY (staff_user_id) REFERENCES public.users(id)
+);
+
+
+-- public.service_tickets definition
+
+-- Drop table
+
+-- DROP TABLE public.service_tickets;
+
+CREATE TABLE public.service_tickets (
+	id int8 GENERATED BY DEFAULT AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1 CACHE 1 NO CYCLE) NOT NULL,
+	allowance numeric(14, 2) NOT NULL,
+	item_type varchar(255) NOT NULL,
+	qr_token varchar(255) NOT NULL,
+	remaining numeric(14, 2) NOT NULL,
+	state varchar(255) NOT NULL,
+	unit varchar(255) NOT NULL,
+	valid_from timestamp(6) NULL,
+	valid_to timestamp(6) NULL,
+	booking_id int8 NOT NULL,
+	guest_id int8 NULL,
+	CONSTRAINT service_tickets_pkey PRIMARY KEY (id),
+	CONSTRAINT ukrt59kjna1i0aklync3eqogsh1 UNIQUE (qr_token),
+	CONSTRAINT fkk8dswdfhgf3rd6acy5sk27gto FOREIGN KEY (booking_id) REFERENCES public.bookings(id),
+	CONSTRAINT fkspex8tmlvrd371c09aenfxao9 FOREIGN KEY (guest_id) REFERENCES public.booking_guests(id)
+);
+
+
+-- public.ticket_redemptions definition
+
+-- Drop table
+
+-- DROP TABLE public.ticket_redemptions;
+
+CREATE TABLE public.ticket_redemptions (
+	id int8 GENERATED BY DEFAULT AS IDENTITY( INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START 1 CACHE 1 NO CYCLE) NOT NULL,
+	amount numeric(14, 2) NOT NULL,
+	"location" varchar(255) NULL,
+	note varchar(255) NULL,
+	redeemed_at timestamp(6) NOT NULL,
+	staff_user_id int8 NULL,
+	ticket_id int8 NOT NULL,
+	CONSTRAINT ticket_redemptions_pkey PRIMARY KEY (id),
+	CONSTRAINT fk302al7uosij1oag81du9g30o7 FOREIGN KEY (ticket_id) REFERENCES public.service_tickets(id),
+	CONSTRAINT fk99gy0u1d7k4sy8r962y90nmfi FOREIGN KEY (staff_user_id) REFERENCES public.users(id)
+);

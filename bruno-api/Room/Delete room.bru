@@ -1,0 +1,55 @@
+meta {
+  name: Delete room
+  type: http
+  seq: 1
+}
+
+delete {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/rooms/{{id}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  hotelId: 1
+  id: 1
+}
+
+docs {
+  # Delete Room API
+  
+  ## Mô tả
+  API này xóa một phòng khỏi hệ thống.
+  
+  ## Endpoint
+  `DELETE {{PrefixURL}}/hotels/{hotelId}/rooms/{id}`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  - `id` (Long): ID của phòng cần xóa
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Room deleted successfully"
+  }
+  ```
+  
+  ### Lỗi - Không tìm thấy (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Room not found"
+  }
+  ```
+  
+  ## Lưu ý
+  - id phải thuộc về hotelId được chỉ định
+  - Hành động này xóa vĩnh viễn phòng khỏi database
+  - Cẩn thận khi xóa phòng vì có thể ảnh hưởng đến các booking
+}

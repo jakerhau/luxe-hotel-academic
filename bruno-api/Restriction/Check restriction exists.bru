@@ -1,0 +1,58 @@
+meta {
+  name: Check restriction exists
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/restrictions/exists/room-types/{{roomTypeId}}/date/{{date}}/scope/{{scope}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  hotelId: 1
+  roomTypeId: 1
+  date: 2025-01-01
+  scope: ALL
+}
+
+docs {
+  # Check Restriction Exists API
+  
+  ## Mô tả
+  API này kiểm tra xem restriction có tồn tại cho một loại phòng, ngày và scope cụ thể hay không.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/hotels/{hotelId}/restrictions/exists/room-types/{roomTypeId}/date/{date}/scope/{scope}`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  - `roomTypeId` (Long): ID của loại phòng
+  - `date` (LocalDate): Ngày (format: YYYY-MM-DD)
+  - `scope` (String): Phạm vi (ALL, DIRECT, OTA)
+  
+  ## Response
+  
+  ### Tồn tại (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Restriction existence checked",
+    "result": true
+  }
+  ```
+  
+  ### Không tồn tại (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Restriction existence checked",
+    "result": false
+  }
+  ```
+  
+}
+

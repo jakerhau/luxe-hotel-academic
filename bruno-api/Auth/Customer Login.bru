@@ -1,0 +1,105 @@
+meta {
+  name: Customer Login
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{PrefixURL}}/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "customer@luxe.com",
+    "password": "password123"
+  }
+}
+
+docs {
+  # Customer Login API
+  
+  ## Mô tả
+  API này cho phép khách hàng đăng nhập vào hệ thống bằng email và mật khẩu. Chỉ cho phép đăng nhập với vai trò Customer. Sau khi đăng nhập thành công, hệ thống sẽ trả về JWT token để sử dụng cho các request tiếp theo.
+  
+  ## Endpoint
+  `POST {{PrefixURL}}/auth/login`
+  
+  ## Request Body
+  
+  ### Các trường bắt buộc:
+  - `email` (string): Email của khách hàng
+  - `password` (string): Mật khẩu của khách hàng
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "result": {
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+      "expires": "2025-12-01T10:00:00.000+00:00",
+      "user": {
+        "id": 123,
+        "hotelId": 1,
+        "hotelName": "Luxe Grand Hotel",
+        "roleCode": "CUSTOMER",
+        "roleName": "Customer",
+        "citizenId": "001234567890",
+        "fullName": "Nguyễn Văn Khách",
+        "email": "customer@luxe.com",
+        "phone": "0901234567",
+        "isActive": true,
+        "createdAt": "2025-11-03T09:00:00"
+      }
+    }
+  }
+  ```
+  
+  ### Lỗi xác thực (401 Unauthorized):
+  
+  ```json
+  {
+    "status": 401,
+    "message": "Invalid username or password"
+  }
+  ```
+  
+  ### Lỗi tài khoản không có quyền (401 Unauthorized):
+  
+  ```json
+  {
+    "status": 401,
+    "message": "Unauthorized - Only Customer role allowed"
+  }
+  ```
+  
+  ### Lỗi tài khoản bị vô hiệu hóa (403 Forbidden):
+  
+  ```json
+  {
+    "status": 403,
+    "message": "Account is disabled"
+  }
+  ```
+  
+  ### Lỗi không tìm thấy user (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "User not found"
+  }
+  ```
+  
+  ## Lưu ý
+  - Chỉ cho phép đăng nhập với vai trò Customer
+  - Token được trả về có thời hạn (expires field)
+  - Sử dụng token này trong header `Authorization: Bearer {token}` cho các API cần authentication
+  - Token này cần được lưu lại để sử dụng cho các request tiếp theo
+  - Khác với Staff Login, không trả về trường `port`
+  
+}

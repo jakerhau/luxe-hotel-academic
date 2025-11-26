@@ -1,0 +1,70 @@
+meta {
+  name: Create role
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{PrefixURL}}/roles
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "id": "TEST_ROLE",
+    "name": "Test Role",
+    "description": "Test role for testing"
+  }
+}
+
+docs {
+  # Create Role API
+  
+  ## Mô tả
+  API này tạo một vai trò mới trong hệ thống.
+  
+  ## Endpoint
+  `POST {{PrefixURL}}/roles`
+  
+  ## Request Body
+  ```json
+  {
+    "id": "TEST_ROLE",
+    "name": "Test Role",
+    "description": "Test role for testing"
+  }
+  ```
+  
+  ### Request Body Parameters
+  - `id` (string, required): ID của vai trò (phải unique)
+  - `name` (string, required): Tên hiển thị của vai trò
+  - `description` (string, required): Mô tả vai trò
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Created role",
+    "result": {
+      "id": "TEST_ROLE",
+      "name": "Test Role",
+      "description": "Test role for testing"
+    }
+  }
+  ```
+  
+  ### Lỗi đã tồn tại (400 Bad Request):
+  
+  ```json
+  {
+    "status": 400,
+    "message": "Role already exists"
+  }
+  ```
+  
+}
+

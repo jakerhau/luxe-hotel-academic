@@ -1,0 +1,113 @@
+meta {
+  name: Register
+  type: http
+  seq: 0
+}
+
+post {
+  url: {{PrefixURL}}/auth/register
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "fullName": "Nguyễn Văn Khách",
+    "email": "customer@luxe.com",
+    "password": "password123",
+    "citizenId": "001234567890",
+    "phone": "0901234567"
+  }
+}
+
+docs {
+  # Customer Register API
+  
+  ## Mô tả
+  API này cho phép khách hàng đăng ký tài khoản mới trong hệ thống. Sau khi đăng ký thành công, hệ thống sẽ tự động:
+  - Tạo User với vai trò CUSTOMER
+  - Gán vào hotel mặc định (hotel đầu tiên active trong hệ thống)
+  - Trả về JWT token để khách hàng có thể đăng nhập ngay lập tức
+  
+  ## Endpoint
+  `POST {{PrefixURL}}/auth/register`
+  
+  ## Request Body
+  
+  ### Các trường bắt buộc:
+  - `fullName` (string): Họ và tên đầy đủ của khách hàng
+  - `email` (string): Email của khách hàng (phải là định dạng email hợp lệ, duy nhất)
+  - `password` (string): Mật khẩu tối thiểu 6 ký tự
+  - `citizenId` (string): Số CCCD hoặc hộ chiếu (duy nhất)
+  - `phone` (string): Số điện thoại liên hệ
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "result": {
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+      "expires": "2025-12-01T10:00:00.000+00:00",
+      "user": {
+        "id": 123,
+        "hotelId": 1,
+        "hotelName": "Luxe Grand Hotel",
+        "roleCode": "CUSTOMER",
+        "roleName": "Customer",
+        "citizenId": "001234567890",
+        "fullName": "Nguyễn Văn Khách",
+        "email": "customer@luxe.com",
+        "phone": "0901234567",
+        "isActive": true,
+        "createdAt": "2025-11-03T09:00:00"
+      }
+    }
+  }
+  ```
+  
+  ### Lỗi email đã tồn tại (400 Bad Request):
+  
+  ```json
+  {
+    "status": 400,
+    "message": "Email already exists"
+  }
+  ```
+  
+  ### Lỗi validation (400 Bad Request):
+  
+  ```json
+  {
+    "status": 400,
+    "message": "Validation failed",
+    "result": {
+      "email": "must be a well-formed email address",
+      "password": "must not be null",
+      "fullName": "must not be null"
+    }
+  }
+  ```
+  
+  ### Lỗi không tìm thấy hotel hoặc role (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Resource not found"
+  }
+  ```
+  
+  ## Lưu ý
+  - Email và citizenId phải là duy nhất trong hệ thống
+  - Mật khẩu sẽ được mã hóa bằng BCrypt trước khi lưu vào database
+  - Khách hàng sẽ được gán vào hotel đầu tiên active trong hệ thống
+  - Role mặc định là CUSTOMER
+  - Tài khoản sẽ được set isActive = true mặc định
+  - Sau khi đăng ký thành công, token được trả về ngay lập tức, không cần login lại
+  - Token có thời hạn và cần lưu lại để sử dụng cho các request tiếp theo
+  
+}
+

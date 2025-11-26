@@ -1,0 +1,86 @@
+meta {
+  name: Add folio charge
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{PrefixURL}}/pms/front-desk/folio/{{bookingCode}}/charges
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "description": "Minibar charge",
+    "amount": 150000,
+    "qty": 1
+  }
+}
+
+vars:pre-request {
+  bookingCode: BK-1234567890
+}
+
+docs {
+  # Add Folio Charge API
+  
+  ## Mô tả
+  API này cho phép thêm các khoản phí phát sinh vào folio của một booking. Hữu ích cho các dịch vụ như minibar, dịch vụ phòng, hay các khoản phí khác.
+  
+  ## Endpoint
+  `POST {{PrefixURL}}/pms/front-desk/folio/{bookingCode}/charges`
+  
+  ## Path Parameters
+  - `bookingCode` (string): Mã booking cần thêm phí
+  
+  ## Request Body
+  ```json
+  {
+    "description": "Minibar charge",
+    "amount": 150000,
+    "qty": 1
+  }
+  ```
+  
+  ### Request Body Parameters
+  - `description` (string, required): Mô tả khoản phí (ví dụ: "Minibar charge", "Room service")
+  - `amount` (number, required): Số tiền phí
+  - `qty` (number, required): Số lượng
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Charge added to folio successfully",
+    "result": {
+      "id": 1,
+      "folioId": 1,
+      "lineType": "CHARGE",
+      "description": "Minibar charge",
+      "amount": 150000,
+      "qty": 1,
+      "createdAt": "2025-11-01T10:30:00"
+    }
+  }
+  ```
+  
+  ### Lỗi không tìm thấy booking (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Booking not found"
+  }
+  ```
+  
+  ## Lưu ý
+  - Booking phải tồn tại mới có thể thêm phí vào folio
+  - Folio sẽ được tạo tự động nếu chưa tồn tại
+  - Phí được thêm vào folio hiện tại của booking
+  
+}
+

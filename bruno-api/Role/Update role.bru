@@ -1,0 +1,74 @@
+meta {
+  name: Update role
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{PrefixURL}}/roles/{{roleId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Updated Role Name",
+    "description": "Updated description"
+  }
+}
+
+vars:pre-request {
+  roleId: TEST_ROLE
+}
+
+docs {
+  # Update Role API
+  
+  ## Mô tả
+  API này cập nhật thông tin của một vai trò đã tồn tại.
+  
+  ## Endpoint
+  `PUT {{PrefixURL}}/roles/{roleId}`
+  
+  ## Path Parameters
+  - `roleId` (string): ID của vai trò cần cập nhật
+  
+  ## Request Body
+  ```json
+  {
+    "name": "Updated Role Name",
+    "description": "Updated description"
+  }
+  ```
+  
+  ### Request Body Parameters
+  - `name` (string, optional): Tên mới của vai trò
+  - `description` (string, optional): Mô tả mới của vai trò
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Updated role",
+    "result": {
+      "id": "TEST_ROLE",
+      "name": "Updated Role Name",
+      "description": "Updated description"
+    }
+  }
+  ```
+  
+  ### Lỗi không tìm thấy (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Role not found"
+  }
+  ```
+  
+}
+

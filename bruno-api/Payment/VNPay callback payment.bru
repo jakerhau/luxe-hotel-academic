@@ -1,0 +1,34 @@
+meta {
+  name: VNPay callback payment
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{PrefixURL}}/api/payment/callback
+  body: none
+  auth: none
+}
+
+docs {
+  # VNPay callback payment
+  - Endpoint: `GET {{PrefixURL}}/api/payment/callback`
+  - Callback từ VNPay
+  - Lấy các tham số từ request
+  - Kiểm tra trạng thái vnp_ResponseCode. Nếu là 00 thì trả về thành công, nếu không thì trả về thất bại
+  - Trả về phản hồi cho FE
+  - FE sẽ kiểm tra trạng thái và điều hướng tới trang thành công hoặc thất bại
+
+  **Response**
+  ```json
+  {
+    "status": 200,
+    "message": "Payment successful",
+    "result": {
+      "status": "00",
+      "message": "Payment successful",
+      "paymentUrl": ""
+    }
+  }
+  ```
+}

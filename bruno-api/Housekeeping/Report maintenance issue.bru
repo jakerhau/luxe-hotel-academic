@@ -1,0 +1,76 @@
+meta {
+  name: Report maintenance issue
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{PrefixURL}}/pms/housekeeping/rooms/maintenance?hotelId={{hotelId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "roomId": 103,
+    "issue": "TV not working",
+    "priority": "HIGH"
+  }
+}
+
+vars:pre-request {
+  hotelId: 1
+}
+
+docs {
+  # Report Maintenance Issue API
+  
+  ## Mô tả
+  API này cho phép báo cáo các vấn đề bảo trì cần sửa chữa trong phòng. Phòng sẽ được đánh dấu OOO nếu cần.
+  
+  ## Endpoint
+  `POST {{PrefixURL}}/pms/housekeeping/rooms/maintenance?hotelId={hotelId}`
+  
+  ## Query Parameters
+  - `hotelId` (Long, required): ID của khách sạn
+  
+  ## Request Body
+  ```json
+  {
+    "roomId": 103,
+    "issue": "TV not working",
+    "priority": "HIGH"
+  }
+  ```
+  
+  ### Request Body Parameters
+  - `roomId` (Long, required): ID của phòng có vấn đề
+  - `issue` (string, required): Mô tả vấn đề
+  - `priority` (string, required): Mức ưu tiên (LOW, MEDIUM, HIGH)
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Maintenance issue reported successfully",
+    "result": {
+      "roomId": 103,
+      "roomNumber": "103",
+      "roomTypeName": "Standard Twin",
+      "state": "OOO",
+      "needsCleaning": false,
+      "needsInspection": false,
+      "lastCleanedAt": "2025-10-29T15:00:00"
+    }
+  }
+  ```
+  
+  ## Lưu ý
+  - Phòng sẽ được đánh dấu OOO sau khi báo cáo
+  - Vấn đề cần được xử lý bởi bộ phận bảo trì
+  
+}
+

@@ -1,0 +1,55 @@
+meta {
+  name: Get role by id
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{PrefixURL}}/roles/{{roleId}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  roleId: ADMIN
+}
+
+docs {
+  # Get Role by ID API
+  
+  ## Mô tả
+  API này lấy thông tin chi tiết một vai trò theo ID.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/roles/{roleId}`
+  
+  ## Path Parameters
+  - `roleId` (string): ID của vai trò (ví dụ: ADMIN, MANAGER)
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Fetched role by ID",
+    "result": {
+      "id": "ADMIN",
+      "name": "Administrator",
+      "description": "Full system access"
+    }
+  }
+  ```
+  
+  ### Lỗi không tìm thấy (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Role not found"
+  }
+  ```
+  
+}
+

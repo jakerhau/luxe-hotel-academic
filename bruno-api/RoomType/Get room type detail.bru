@@ -1,0 +1,160 @@
+meta {
+  name: Get room type detail
+  type: http
+  seq: 0
+}
+
+get {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/room-types/{{roomTypeId}}/detail
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  hotelId: 1
+  roomTypeId: 1
+}
+
+docs {
+  # Get Room Type Detail API
+
+  ## Mô tả
+  API này trả về thông tin chi tiết đầy đủ của một loại phòng, bao gồm:
+  - Thông tin cơ bản (tên, mô tả, sức chứa, tiện ích, hình ảnh)
+  - Khoảng giá và các chính sách giá (Rate Plans)
+  - Số phòng tổng và phòng còn trống
+  - Các gói dịch vụ có thể đi kèm
+  - Thông tin khách sạn chủ quản
+
+  ## Endpoint
+  `GET {{PrefixURL}}/hotels/{hotelId}/room-types/{roomTypeId}/detail`
+
+  ## Path Parameters
+
+  - `hotelId` (Long): ID của khách sạn
+  - `roomTypeId` (Long): ID của loại phòng
+
+  ## Response
+
+  ### Thành công (200 OK):
+
+  ```json
+  {
+    "status": 200,
+    "message": "Room type detail retrieved successfully",
+    "result": {
+      "id": 1,
+      "code": "RT-1698123456789-123",
+      "name": "Deluxe Suite",
+      "capacity": 2,
+      "description": "Spacious suite with ocean view and modern amenities",
+      "amenities": ["WiFi", "TV", "Minibar", "Balcony", "Ocean View"],
+      "coverImage": "https://example.com/images/deluxe-suite-cover.jpg",
+      "galleryImages": [
+        "https://example.com/images/deluxe-suite-1.jpg",
+        "https://example.com/images/deluxe-suite-2.jpg",
+        "https://example.com/images/deluxe-suite-3.jpg"
+      ],
+      "pricingRange": {
+        "minPrice": 2000000,
+        "maxPrice": 5000000,
+        "currency": "VND"
+      },
+      "ratePlans": [
+        {
+          "id": 1,
+          "code": "BAR",
+          "name": "Best Available Rate",
+          "policyJson": "{\"cancellation\": \"Free until 24h before\", \"breakfast\": \"included\"}"
+        },
+        {
+          "id": 2,
+          "code": "NON_REF",
+          "name": "Non-Refundable",
+          "policyJson": "{\"cancellation\": \"non-refundable\", \"discount\": \"15%\"}"
+        },
+        {
+          "id": 3,
+          "code": "EARLY_BIRD",
+          "name": "Early Bird",
+          "policyJson": "{\"cancellation\": \"Free until 7d before\", \"discount\": \"20%\"}"
+        }
+      ],
+      "totalRooms": 15,
+      "availableRooms": 15,
+      "packages": [
+        {
+          "id": 1,
+          "code": "PKG-001",
+          "name": "Romance Package",
+          "description": "Perfect for couples with champagne and spa access",
+          "pricingModel": "BUNDLE"
+        },
+        {
+          "id": 2,
+          "code": "PKG-002",
+          "name": "Family Package",
+          "description": "Great for families with kids activities and extra beds",
+          "pricingModel": "BUNDLE"
+        }
+      ],
+      "hotel": {
+        "id": 1,
+        "name": "Luxe Grand Hotel",
+        "city": "Ho Chi Minh City",
+        "address": "123 Nguyen Hue Boulevard, District 1",
+        "contactPhone": "+84 123 456 7890",
+        "contactEmail": "info@luxegrandhotel.com",
+        "coverImage": "https://example.com/images/hotel-cover.jpg",
+        "amenities": ["WiFi", "Pool", "Gym", "Spa", "Restaurant", "Bar"]
+      }
+    }
+  }
+  ```
+
+  ### Không tìm thấy (404 Not Found):
+
+  ```json
+  {
+    "status": 404,
+    "message": "Room type not found",
+    "result": null
+  }
+  ```
+
+  ## Business Logic
+
+  ### 1. Thông tin cơ bản
+  - Trả về tất cả thông tin cơ bản của room type
+  - Bao gồm danh sách amenities và gallery images
+
+  ### 2. Khoảng giá (Pricing Range)
+  - Tính từ tất cả các Rate có sẵn cho room type này
+  - `minPrice`: Giá thấp nhất
+  - `maxPrice`: Giá cao nhất
+  - `currency`: Đơn vị tiền tệ
+
+  ### 3. Chính sách giá (Rate Plans)
+  - Trả về tất cả các rate plans đang hoạt động của hotel
+  - Bao gồm policy JSON để hiển thị chi tiết chính sách
+
+  ### 4. Số phòng
+  - `totalRooms`: Tổng số phòng từ inventory
+  - `availableRooms`: Hiện tại trả về giống totalRooms (simplified view)
+  - ⚠️ Lưu ý: Không tính đến bookings/holds trong detail view. Để có available rooms chính xác, cần sử dụng API availability với checkin/checkout dates.
+
+  ### 5. Gói dịch vụ (Packages)
+  - Trả về tất cả các packages đang hoạt động của hotel
+  - Có thể đi kèm với room type để tạo bundle
+
+  ### 6. Thông tin khách sạn
+  - Trả về thông tin cơ bản của hotel chủ quản room type này
+  - Bao gồm contact info, amenities, và cover image
+
+  ## Lưu ý
+  - API này không yêu cầu authentication (public)
+  - Chỉ trả về room types và packages đang hoạt động (isActive = true)
+  - `availableRooms` là simplified - không trừ bookings/holds
+  - Để check availability theo dates, sử dụng API search hoặc availability
+}
+

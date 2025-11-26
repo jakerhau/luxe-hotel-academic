@@ -1,0 +1,53 @@
+meta {
+  name: Get booking by code
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{PrefixURL}}/public/bookings/BK-1730435400000
+  auth: none
+}
+
+params:path {
+  bookingCode: BK-1730435400000
+}
+
+docs {
+  # Get Booking by Code
+  
+  - Endpoint: `GET {{PrefixURL}}/api/public/bookings/{bookingCode}`
+  - Lấy thông tin booking theo mã đặt phòng (booking code)
+  - Path parameters:
+    - bookingCode: Mã đặt phòng (ví dụ: BK-1730435400000)
+  
+  ** Response mẫu:
+  ```json
+  {
+    "status": 200,
+    "message": "Booking found",
+    "result": {
+      "hotelName": "Hotel 1",
+      "roomTypeName": "Room Type 1",
+      "ratePlanName": "Rate Plan 1",
+      "packageName": "Package 1",
+      "qty": 2,
+      "state": "RESERVED",
+      "currency": "VND",
+      "totalPrice": 10000.00,
+      "checkinDate": "2025-11-01",
+      "checkoutDate": "2025-11-03"
+    }
+  }
+  ```
+  
+  ** Error Response (404):
+  ```json
+  {
+    "status": 404,
+    "message": "Booking not found",
+    "result": null
+  }
+  ```
+}
+

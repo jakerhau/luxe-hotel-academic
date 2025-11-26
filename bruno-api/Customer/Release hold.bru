@@ -1,0 +1,55 @@
+meta {
+  name: Release hold
+  type: http
+  seq: 3
+}
+
+delete {
+  url: {{PrefixURL}}/api/public/hotels/{{hotelId}}/hold/{{token}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  hotelId: 1
+  token: 550e8400-e29b-41d4-a716-446655440000
+}
+
+docs {
+  # Release Hold API
+  
+  ## Mô tả
+  API này hủy một hold (giải phóng phòng đã giữ).
+  
+  ## Endpoint
+  `DELETE {{PrefixURL}}/api/public/hotels/{hotelId}/hold/{token}`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  - `token` (String): Token của hold cần hủy
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Hold released successfully"
+  }
+  ```
+  
+  ### Lỗi - Hold không tồn tại (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Not found"
+  }
+  ```
+  
+  ## Lưu ý
+  - Sau khi release hold, phòng sẽ được giải phóng và có thể được đặt bởi khách khác
+  - Hold sẽ tự động hết hạn sau 15 phút nếu không được release thủ công
+  - API này không yêu cầu authentication
+}

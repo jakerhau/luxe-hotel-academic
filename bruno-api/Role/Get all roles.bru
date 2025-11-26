@@ -1,0 +1,51 @@
+meta {
+  name: Get all roles
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{PrefixURL}}/roles
+  body: none
+  auth: none
+}
+
+docs {
+  # Get All Roles API
+  
+  ## Mô tả
+  API này lấy danh sách tất cả vai trò (roles) trong hệ thống.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/roles`
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Fetched all roles",
+    "result": [
+      {
+        "id": "ADMIN",
+        "name": "Administrator",
+        "description": "Full system access"
+      },
+      {
+        "id": "MANAGER",
+        "name": "Manager",
+        "description": "Hotel management"
+      },
+      {
+        "id": "FRONT_DESK",
+        "name": "Front Desk",
+        "description": "Front desk operations"
+      }
+    ]
+  }
+  ```
+  
+}
+

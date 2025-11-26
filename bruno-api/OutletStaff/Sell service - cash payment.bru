@@ -1,0 +1,83 @@
+meta {
+  name: Sell service - cash payment
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{PrefixURL}}/pms/outlet-staff/sell-service
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "roomNumber": "101",
+    "serviceType": "SPA",
+    "description": "Massage body",
+    "amount": 2000000,
+    "qty": 1,
+    "chargeToRoom": false
+  }
+}
+
+docs {
+  # Sell Service - Cash Payment API
+  
+  ## Mô tả
+  API này cho phép nhân viên Outlet bán dịch vụ và thanh toán ngay (tiền mặt/thẻ).
+  
+  ## Endpoint
+  `POST {{PrefixURL}}/pms/outlet-staff/sell-service`
+  
+  ## Request Body
+  ```json
+  {
+    "roomNumber": "101",
+    "serviceType": "SPA",
+    "description": "Massage body",
+    "amount": 2000000,
+    "qty": 1,
+    "chargeToRoom": false
+  }
+  ```
+  
+  ### Request Body Parameters
+  - `roomNumber` (String, required): Số phòng (ví dụ: "101")
+  - `cardCode` (String, optional): Mã thẻ từ (ví dụ: "CARD123")
+  - `serviceType` (String, required): Loại dịch vụ (RESTAURANT, SPA, LAUNDRY, etc.)
+  - `description` (String, required): Mô tả dịch vụ
+  - `amount` (BigDecimal, required): Đơn giá
+  - `qty` (BigDecimal, optional): Số lượng (mặc định: 1)
+  - `chargeToRoom` (Boolean, optional): true = ghi nợ vào phòng, false = trả tiền ngay (mặc định: false)
+  
+  ## Response
+  
+  ### Thành công - Thanh toán ngay (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Service sold successfully",
+    "result": {
+      "id": 2,
+      "bookingId": 1,
+      "folioId": 1,
+      "serviceType": "SPA",
+      "description": "Massage body",
+      "amount": 2000000,
+      "qty": 1,
+      "chargeToRoom": false,
+      "paymentStatus": "PAID",
+      "transactionDate": "2025-01-15T14:30:00"
+    }
+  }
+  ```
+  
+  ## Lưu ý
+  - Khi chargeToRoom = false, khách trả tiền ngay tại chỗ
+  - Giao dịch vẫn có thể được ghi vào folio để tracking
+  - paymentStatus = "PAID" để phân biệt với "CHARGED"
+  
+}
+

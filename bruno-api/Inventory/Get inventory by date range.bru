@@ -1,0 +1,78 @@
+meta {
+  name: Get inventory by date range
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/inventory/room-types/{{roomTypeId}}/date-range?startDate={{startDate}}&endDate={{endDate}}
+  body: none
+  auth: none
+}
+
+params:query {
+  startDate: {{startDate}}
+  endDate: {{endDate}}
+}
+
+vars:pre-request {
+  hotelId: 1
+  roomTypeId: 1
+  startDate: 2025-01-01
+  endDate: 2025-01-02
+}
+
+docs {
+  # Get Inventory By Date Range API
+  
+  ## Mô tả
+  API này lấy tất cả inventory records của một loại phòng trong một khoảng thời gian.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/hotels/{hotelId}/inventory/room-types/{roomTypeId}/date-range`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  - `roomTypeId` (Long): ID của loại phòng
+  
+  ## Query Parameters
+  - `startDate` (LocalDate, required): Ngày bắt đầu (format: YYYY-MM-DD)
+  - `endDate` (LocalDate, required): Ngày kết thúc (format: YYYY-MM-DD)
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Inventory by date range fetched successfully",
+    "result": [
+      {
+        "id": 1,
+        "hotelId": 1,
+        "roomTypeId": 1,
+        "roomTypeName": "Deluxe Room",
+        "date": "2025-01-01",
+        "allotment": 20,
+        "available": 18,
+        "booked": 2
+      },
+      {
+        "id": 2,
+        "hotelId": 1,
+        "roomTypeId": 1,
+        "roomTypeName": "Deluxe Room",
+        "date": "2025-01-02",
+        "allotment": 20,
+        "available": 15,
+        "booked": 5
+      }
+    ]
+  }
+  ```
+  
+  ## Lưu ý
+  - endDate phải lớn hơn hoặc bằng startDate
+  - Kết quả bao gồm tất cả các ngày trong khoảng thời gian có inventory
+}

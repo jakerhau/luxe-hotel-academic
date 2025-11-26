@@ -1,0 +1,28 @@
+# ============================================
+# LUXE GUEST APP - Flutter Web Development
+# ============================================
+# Hot reload enabled for rapid development
+# ============================================
+
+FROM ghcr.io/cirruslabs/flutter:3.27.1 AS base
+
+# Set working directory
+WORKDIR /app
+
+# Copy pubspec files
+COPY pubspec.yaml pubspec.lock* ./
+
+# Get dependencies
+RUN flutter pub get
+
+# Copy source code
+COPY . .
+
+# Enable web platform
+RUN flutter config --enable-web
+
+# Expose port for web server
+EXPOSE 8080
+
+# Run development server with hot reload
+CMD ["flutter", "run", "-d", "web-server", "--web-port=8080", "--web-hostname=0.0.0.0"]

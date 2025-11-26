@@ -1,0 +1,79 @@
+meta {
+  name: Update service request status
+  type: http
+  seq: 3
+}
+
+patch {
+  url: {{PrefixURL}}/pms/service-desk/requests/{{requestId}}/status
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "state": "RESOLVED"
+  }
+}
+
+vars:pre-request {
+  requestId: 1
+}
+
+docs {
+  # Update Service Request Status API
+  
+  ## Mô tả
+  API này cho phép cập nhật trạng thái yêu cầu dịch vụ. Có thể chuyển từ OPEN/IN_PROGRESS sang RESOLVED hoặc CANCELLED.
+  
+  ## Endpoint
+  `PATCH {{PrefixURL}}/pms/service-desk/requests/{requestId}/status`
+  
+  ## Path Parameters
+  - `requestId` (Long): ID của yêu cầu dịch vụ
+  
+  ## Request Body
+  ```json
+  {
+    "state": "RESOLVED"
+  }
+  ```
+  
+  ### Request Body Parameters
+  - `state` (string, required): Trạng thái mới (OPEN, IN_PROGRESS, RESOLVED, CANCELLED)
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Service request status updated successfully",
+    "result": {
+      "id": 1,
+      "bookingId": 1,
+      "bookingCode": "BK-1234567890",
+      "customerNote": "Need extra towels",
+      "category": "HK",
+      "state": "RESOLVED",
+      "createdAt": "2025-11-01T10:00:00",
+      "updatedAt": "2025-11-01T10:15:00",
+      "assignment": {
+        "id": 1,
+        "staffUserId": 5,
+        "staffName": "staff@example.com",
+        "priority": 2,
+        "assignedAt": "2025-11-01T10:05:00",
+        "resolvedAt": "2025-11-01T10:15:00",
+        "slaDueAt": "2025-11-01T12:05:00"
+      }
+    }
+  }
+  ```
+  
+  ## Lưu ý
+  - Nếu state = RESOLVED, assignment cũng được cập nhật resolvedAt tự động
+  
+}
+

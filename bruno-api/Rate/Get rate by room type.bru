@@ -1,0 +1,68 @@
+meta {
+  name: Get rate by room type
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/rates/room-types/{{roomTypeId}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  hotelId: 1
+  roomTypeId: 1
+}
+
+docs {
+  # Get Rate By Room Type API
+  
+  ## Mô tả
+  API này lấy tất cả rates của một loại phòng cụ thể.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/hotels/{hotelId}/rates/room-types/{roomTypeId}`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  - `roomTypeId` (Long): ID của loại phòng
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Fetched rates by room type",
+    "result": [
+      {
+        "id": 1,
+        "hotelId": 1,
+        "roomTypeId": 1,
+        "roomTypeName": "Deluxe Room",
+        "ratePlanId": 1,
+        "ratePlanName": "Standard Rate",
+        "date": "2025-01-01",
+        "price": 1500000,
+        "currency": "VND"
+      },
+      {
+        "id": 2,
+        "hotelId": 1,
+        "roomTypeId": 1,
+        "roomTypeName": "Deluxe Room",
+        "ratePlanId": 1,
+        "ratePlanName": "Standard Rate",
+        "date": "2025-01-02",
+        "price": 1600000,
+        "currency": "VND"
+      }
+    ]
+  }
+  ```
+  
+  ## Lưu ý
+  - Trả về tất cả rates của room type trong khách sạn, bao gồm tất cả rate plans và dates
+}

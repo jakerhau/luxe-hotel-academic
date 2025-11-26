@@ -1,0 +1,93 @@
+meta {
+  name: Get recommended rooms
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{PrefixURL}}/public/rooms/recommend
+  body: none
+  auth: none
+}
+
+docs {
+  # Get Recommended Rooms API
+  
+  ## Mô tả
+  API này trả về danh sách 3 loại phòng nổi bật được đề xuất cho khách hàng. Các phòng được lọc theo trạng thái isActive và trả về 3 phòng đầu tiên từ tất cả các khách sạn.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/public/rooms/recommend`
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Recommended rooms retrieved successfully",
+    "result": [
+      {
+        "id": 1,
+        "code": "RT-1698123456789-123",
+        "name": "Deluxe Room",
+        "capacity": 2,
+        "description": "Spacious room with city view",
+        "amenities": ["WiFi", "TV", "Air Conditioning", "Mini Bar"],
+        "coverImage": "https://example.com/images/deluxe-cover.jpg",
+        "galleryImages": [
+          "https://example.com/images/deluxe-1.jpg",
+          "https://example.com/images/deluxe-2.jpg"
+        ]
+      },
+      {
+        "id": 2,
+        "code": "RT-1698123456789-124",
+        "name": "Superior Room",
+        "capacity": 2,
+        "description": "Comfortable room with garden view",
+        "amenities": ["WiFi", "TV", "Air Conditioning"],
+        "coverImage": "https://example.com/images/superior-cover.jpg",
+        "galleryImages": [
+          "https://example.com/images/superior-1.jpg"
+        ]
+      },
+      {
+        "id": 3,
+        "code": "RT-1698123456789-125",
+        "name": "Executive Suite",
+        "capacity": 4,
+        "description": "Luxury suite with balcony and sea view",
+        "amenities": ["WiFi", "TV", "Air Conditioning", "Mini Bar", "Balcony", "Sea View"],
+        "coverImage": "https://example.com/images/executive-cover.jpg",
+        "galleryImages": [
+          "https://example.com/images/executive-1.jpg",
+          "https://example.com/images/executive-2.jpg",
+          "https://example.com/images/executive-3.jpg"
+        ]
+      }
+    ]
+  }
+  ```
+  
+  ### Không có phòng nổi bật (200 OK - Empty List):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Recommended rooms retrieved successfully",
+    "result": []
+  }
+  ```
+  
+  ## Lưu ý
+  - API trả về tối đa 3 loại phòng nổi bật
+  - Chỉ trả về các phòng có trạng thái isActive = true
+  - Phòng được lấy từ tất cả các khách sạn trong hệ thống
+  - Kết quả được sắp xếp theo thứ tự mặc định từ database
+  - Mỗi phòng bao gồm thông tin đầy đủ: tên, mô tả, sức chứa, tiện ích và hình ảnh
+  - Đây là API public, không yêu cầu authentication
+  
+}
+

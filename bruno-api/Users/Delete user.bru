@@ -1,0 +1,55 @@
+meta {
+  name: Delete user
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{PrefixURL}}/users/{{userId}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  userId: 1
+}
+
+docs {
+  # Delete User API
+  
+  ## Mô tả
+  API này cho phép xóa (soft delete) một người dùng khỏi hệ thống bằng cách đặt trạng thái isActive = false.
+  
+  ## Endpoint
+  `DELETE {{PrefixURL}}/users/{id}`
+  
+  ## Path Parameters
+  - `id` (Long): ID của người dùng cần xóa
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Deleted user"
+  }
+  ```
+  
+  ### Lỗi không tìm thấy (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Not found"
+  }
+  ```
+  
+  ## Lưu ý
+  - API này thực hiện soft delete, tức là chỉ đặt isActive = false chứ không xóa khỏi database
+  - Người dùng bị xóa sẽ không còn có thể đăng nhập vào hệ thống
+  - ID phải là số nguyên hợp lệ
+  
+}
+

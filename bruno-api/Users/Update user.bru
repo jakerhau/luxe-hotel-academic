@@ -1,0 +1,80 @@
+meta {
+  name: Update user
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{PrefixURL}}/users/{{userId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+  //   "fullName": "Nguyễn Văn FrontDesk Updated",
+  //   "phone": "0901112233",
+  //   "roleName": "FRONT_DESK",
+  //   "hotelId": 1,
+    "port": null
+  }
+}
+
+vars:pre-request {
+  userId: 7
+}
+
+docs {
+  # Update User API
+  
+  ## Mô tả
+  Cập nhật thông tin người dùng. Hỗ trợ cập nhật `fullName`, `phone`, `hotelId`, `roleName`, và `port` (staff).
+  
+  ## Endpoint
+  `PUT {{PrefixURL}}/users/{id}`
+  
+  ## Path Parameters
+  - `id` (Long): ID người dùng cần cập nhật
+  
+  ## Request Body (các trường tùy chọn)
+  - `fullName` (string)
+  - `phone` (string)
+  - `hotelId` (Long)
+  - `roleName` (string)
+  - `port` (int): Chỉ áp dụng cho staff (khác CUSTOMER)
+    - Nếu cung cấp: phải >= 10001 và không trùng với user khác
+    - Nếu đổi sang `CUSTOMER`: port sẽ bị xóa (null), không được gửi port
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  ```json
+  {
+    "status": 200,
+    "message": "Updated user",
+    "result": {
+      "id": 1,
+      "hotelId": 1,
+      "hotelName": "Hotel ABC",
+      "roleCode": "FRONT_DESK",
+      "roleName": "FRONT_DESK",
+      "citizenId": "001234567890",
+      "fullName": "Nguyễn Văn FrontDesk Updated",
+      "email": "frontdesk1@luxe.com",
+      "phone": "0901112233",
+      "port": 10002,
+      "isActive": true,
+      "createdAt": "2024-01-01T10:00:00"
+    }
+  }
+  ```
+  
+  ### Lỗi validation/logic (400 Bad Request):
+  - Gửi `port` cho CUSTOMER
+  - `port` < 10001
+  - `port` đã tồn tại
+  
+  ### Không tìm thấy (404 Not Found):
+  - User không tồn tại
+  - Hotel/Role không tồn tại
+}

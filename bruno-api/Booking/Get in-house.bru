@@ -1,0 +1,64 @@
+meta {
+  name: Get in-house
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{PrefixURL}}/pms/front-desk/in-house
+  body: none
+  auth: none
+}
+
+docs {
+  # Get In-House Guests API
+  
+  ## Mô tả
+  API này trả về danh sách tất cả các booking có trạng thái CHECKED_IN (khách đang ở trong khách sạn).
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/pms/front-desk/in-house`
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Fetched in-house guests",
+    "result": [
+      {
+        "id": 2,
+        "code": "BK-1234567891",
+        "hotelName": "Hotel ABC",
+        "roomTypeName": "Suite King",
+        "ratePlanName": "Standard",
+        "packageName": "Breakfast",
+        "qty": 1,
+        "state": "CHECKED_IN",
+        "currency": "VND",
+        "totalPrice": 5000000,
+        "checkinDate": "2025-10-30",
+        "checkoutDate": "2025-11-05"
+      }
+    ]
+  }
+  ```
+  
+  ### Danh sách trống (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Fetched in-house guests",
+    "result": []
+  }
+  ```
+  
+  ## Lưu ý
+  - API này chỉ trả về bookings có state = CHECKED_IN
+  - Dùng để hiển thị danh sách khách đang ở trong khách sạn
+  
+}
+

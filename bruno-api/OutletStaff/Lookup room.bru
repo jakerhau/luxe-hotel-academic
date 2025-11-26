@@ -1,0 +1,83 @@
+meta {
+  name: Lookup room
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{PrefixURL}}/pms/outlet-staff/lookup-room
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "roomNumber": "101"
+  }
+}
+
+docs {
+  # Lookup Room API
+  
+  ## Mô tả
+  API này cho phép nhân viên Outlet tra cứu thông tin khách qua số phòng hoặc mã thẻ từ.
+  
+  ## Endpoint
+  `POST {{PrefixURL}}/pms/outlet-staff/lookup-room`
+  
+  ## Request Body
+  ```json
+  {
+    "roomNumber": "101"
+  }
+  ```
+  
+  ### Request Body Parameters (Chỉ cần một trong hai)
+  - `roomNumber` (String, optional): Số phòng (ví dụ: "101")
+  - `cardCode` (String, optional): Mã thẻ từ (ví dụ: "CARD123")
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Room lookup successful",
+    "result": {
+      "bookingId": 1,
+      "bookingCode": "BK-1234567890",
+      "folioId": 1,
+      "customerName": "Nguyen Van A",
+      "roomNumber": "101",
+      "roomTypeName": "Deluxe Room",
+      "canCharge": true
+    }
+  }
+  ```
+  
+  ### Lỗi - Không tìm thấy (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Room not found"
+  }
+  ```
+  
+  ### Lỗi - Booking chưa CHECKED_IN (400 Bad Request):
+  
+  ```json
+  {
+    "status": 400,
+    "message": "Booking is not checked in"
+  }
+  ```
+  
+  ## Lưu ý
+  - Cần phải cung cấp roomNumber HOẶC cardCode
+  - Chỉ trả về thông tin cho booking ở trạng thái CHECKED_IN
+  - canCharge = true nếu có thể ghi nợ vào phòng (folio OPEN)
+  
+}
+

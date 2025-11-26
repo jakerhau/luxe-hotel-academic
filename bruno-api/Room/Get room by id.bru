@@ -1,0 +1,65 @@
+meta {
+  name: Get room by id
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/rooms/{{id}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  hotelId: 1
+  id: 1
+}
+
+docs {
+  # Get Room By ID API
+  
+  ## Mô tả
+  API này lấy thông tin chi tiết của một phòng cụ thể theo ID.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/hotels/{hotelId}/rooms/{id}`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  - `id` (Long): ID của phòng
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Fetched room by ID: 1",
+    "result": {
+      "id": 1,
+      "number": "101",
+      "state": "AVAILABLE",
+      "floor": "1",
+      "entryCode": "123456",
+      "hotelId": 1,
+      "hotelName": "Hotel ABC",
+      "roomTypeId": 1,
+      "roomTypeName": "Deluxe Room",
+      "roomTypeCode": "DLX"
+    }
+  }
+  ```
+  
+  ### Lỗi - Không tìm thấy (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Room not found"
+  }
+  ```
+  
+  ## Lưu ý
+  - id phải thuộc về hotelId được chỉ định
+}

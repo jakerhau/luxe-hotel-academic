@@ -1,0 +1,115 @@
+meta {
+  name: Move room
+  type: http
+  seq: 9
+}
+
+patch {
+  url: {{PrefixURL}}/pms/front-desk/move-room/{{bookingCode}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "fromRoomId": 1,
+    "toRoomId": 2,
+    "reason": "Room has technical issues"
+  }
+}
+
+vars:pre-request {
+  bookingCode: BK-1234567890
+}
+
+docs {
+  # Move Room API
+  
+  ## Mô tả
+  API này cho phép chuyển khách từ phòng hiện tại sang một phòng khác. Hữu ích khi có sự cố kỹ thuật, yêu cầu của khách, hoặc các tình huống khác cần thiết.
+  
+  ## Endpoint
+  `PATCH {{PrefixURL}}/pms/front-desk/move-room/{bookingCode}`
+  
+  ## Path Parameters
+  - `bookingCode` (string): Mã booking cần chuyển phòng
+  
+  ## Request Body
+  ```json
+  {
+    "fromRoomId": 1,
+    "toRoomId": 2,
+    "reason": "Room has technical issues"
+  }
+  ```
+  
+  ### Request Body Parameters
+  - `fromRoomId` (Long, required): ID của phòng hiện tại khách đang ở
+  - `toRoomId` (Long, required): ID của phòng muốn chuyển đến
+  - `reason` (string, optional): Lý do chuyển phòng
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Room moved successfully",
+    "result": {
+      "id": 1,
+      "code": "BK-1234567890",
+      "hotelName": "Hotel ABC",
+      "roomTypeName": "Deluxe Double",
+      "ratePlanName": "Standard",
+      "packageName": null,
+      "qty": 1,
+      "state": "CHECKED_IN",
+      "currency": "VND",
+      "totalPrice": 2500000,
+      "checkinDate": "2025-11-01",
+      "checkoutDate": "2025-11-03"
+    }
+  }
+  ```
+  
+  ### Lỗi không tìm thấy booking (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Booking not found"
+  }
+  ```
+  
+  ### Lỗi booking không ở trạng thái CHECKED_IN (400 Bad Request):
+  
+  ```json
+  {
+    "status": 400,
+    "message": "Bad request"
+  }
+  ```
+  
+  ### Lỗi phòng đích không khả dụng (400 Bad Request):
+  
+  ```json
+  {
+    "status": 400,
+    "message": "Bad request"
+  }
+  ```
+  
+  ## Lưu ý
+  - Booking phải có state = CHECKED_IN mới có thể chuyển phòng
+  - Phòng gốc (fromRoomId) phải đang được gán cho booking thông qua BookingRoom
+  - Phòng đích (toRoomId) phải thuộc cùng hotel với booking và phải ở trạng thái AVAILABLE
+  - Sau khi chuyển phòng:
+    - Phòng gốc sẽ chuyển sang trạng thái AVAILABLE
+    - Phòng đích sẽ chuyển sang trạng thái OCCUPIED
+    - BookingRoom sẽ được cập nhật để trỏ tới phòng mới
+    - Tất cả CardAssignment đang ASSIGNED sẽ được cập nhật để trỏ tới phòng mới
+  - Booking state vẫn giữ nguyên CHECKED_IN
+  
+}
+

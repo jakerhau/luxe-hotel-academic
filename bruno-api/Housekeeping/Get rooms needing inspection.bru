@@ -1,0 +1,57 @@
+meta {
+  name: Get rooms needing inspection
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{PrefixURL}}/pms/housekeeping/rooms/needing-inspection?hotelId={{hotelId}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  hotelId: 1
+}
+
+docs {
+  # Get Rooms Needing Inspection API
+  
+  ## Mô tả
+  API này trả về danh sách các phòng cần kiểm tra (state = CLEAN). Sau khi dọn dẹp xong, phòng cần được kiểm tra trước khi chuyển sang AVAILABLE.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/pms/housekeeping/rooms/needing-inspection?hotelId={hotelId}`
+  
+  ## Query Parameters
+  - `hotelId` (Long, required): ID của khách sạn
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Rooms needing inspection retrieved successfully",
+    "result": [
+      {
+        "roomId": 102,
+        "roomNumber": "102",
+        "roomTypeName": "Suite King",
+        "state": "CLEAN",
+        "needsCleaning": false,
+        "needsInspection": true,
+        "lastCleanedAt": "2025-11-01T14:00:00"
+      }
+    ]
+  }
+  ```
+  
+  ## Lưu ý
+  - API trả về các phòng có state = CLEAN
+  - Dùng để hiển thị danh sách phòng cần kiểm tra cho supervisor
+  - Sau khi kiểm tra, phòng chuyển sang AVAILABLE
+  
+}
+

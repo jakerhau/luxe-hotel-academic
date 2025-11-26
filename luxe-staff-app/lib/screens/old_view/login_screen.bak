@@ -1,0 +1,304 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import '../services/tcp_service.dart';
+import 'employee_home_screen.dart';
+import 'device_waiting_screen.dart';
+import 'device_pairing_screen.dart';
+
+class LoginScreen extends StatefulWidget {
+  const LoginScreen({super.key});
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  final _formKey = GlobalKey<FormState>();
+  final _employeeIdController = TextEditingController();
+  final _passwordController = TextEditingController();
+  final _portController = TextEditingController(text: '8080');
+
+  String _selectedRole = 'Nhân viên';
+  bool _isLoading = false;
+
+  final List<String> _roles = ['Nhân viên', 'Thiết bị kỹ thuật'];
+
+  @override
+  void dispose() {
+    _employeeIdController.dispose();
+    _passwordController.dispose();
+    _portController.dispose();
+    super.dispose();
+  }
+
+  void _login() async {
+    if (!_formKey.currentState!.validate()) {
+      return;
+    }
+
+    setState(() {
+      _isLoading = true;
+    });
+
+    final port = int.tryParse(_portController.text.trim()) ?? 8080;
+    TcpService().updatePort(port);
+
+    try {
+      if (_selectedRole == 'Thiết bị kỹ thuật') {
+        // Khởi động server và chuyển đến màn hình chờ
+        await TcpService().startServer();
+        if (mounted) {
+          Navigator.of(context).pushReplacement(
+            MaterialPageRoute(
+              builder: (context) => DeviceWaitingScreen(port: port),
+            ),
+          );
+        }
+      } else {
+        // Nhân viên - kiểm tra có mã OTP không
+        if (_employeeIdController.text.trim().isEmpty) {
+          // Không có mã, đi thẳng vào màn hình gửi
+          if (mounted) {
+            Navigator.of(context).pushReplacement(
+              MaterialPageRoute(
+                builder: (context) => const EmployeeHomeScreen(),
+              ),
+            );
+          }
+        } else {
+          // Có mã, đi vào màn hình ghép nối
+          if (mounted) {
+            Navigator.of(context).pushReplacement(
+              MaterialPageRoute(
+                builder: (context) => DevicePairingScreen(
+                  employeeId: _employeeIdController.text.trim(),
+                  port: port,
+                ),
+              ),
+            );
+          }
+        }
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Lỗi đăng nhập: $e')));
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+    }
+  }
+
+  void _showForgotPasswordDialog() {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Quên mật khẩu'),
+        content: const Text(
+          'Vui lòng liên hệ với quản lý để được hỗ trợ khôi phục mật khẩu.\n\n'
+          'Email: admin@company.com\n'
+          'Số điện thoại: 0123 456 789',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('Đóng'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Ho Su Connect - Đăng nhập'),
+        centerTitle: true,
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(24.0),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const SizedBox(height: 32),
+              Icon(
+                Icons.connect_without_contact,
+                size: 80,
+                color: Theme.of(context).primaryColor,
+              ),
+              const SizedBox(height: 24),
+              const Text(
+                'Kết nối thiết bị',
+                style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                'Chọn vai trò và đăng nhập để bắt đầu',
+                style: TextStyle(fontSize: 16, color: Colors.grey),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 48),
+
+              // Chọn vai trò
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'Vai trò',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      DropdownButtonFormField<String>(
+                        value: _selectedRole,
+                        decoration: const InputDecoration(
+                          border: OutlineInputBorder(),
+                          prefixIcon: Icon(Icons.person),
+                        ),
+                        items: _roles.map((role) {
+                          return DropdownMenuItem(
+                            value: role,
+                            child: Text(role),
+                          );
+                        }).toList(),
+                        onChanged: (value) {
+                          setState(() {
+                            _selectedRole = value!;
+                          });
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 16),
+
+              // Thông tin đăng nhập
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'Thông tin đăng nhập',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+
+                      // Mã nhân viên (chỉ hiện với nhân viên)
+                      if (_selectedRole == 'Nhân viên') ...[
+                        TextFormField(
+                          controller: _employeeIdController,
+                          decoration: const InputDecoration(
+                            labelText: 'Mã nhân viên (OTP)',
+                            hintText: 'Nhập mã 6 số nếu có',
+                            border: OutlineInputBorder(),
+                            prefixIcon: Icon(Icons.badge),
+                            helperText: 'Để trống nếu không có mã OTP',
+                          ),
+                          keyboardType: TextInputType.number,
+                          inputFormatters: [
+                            FilteringTextInputFormatter.digitsOnly,
+                            LengthLimitingTextInputFormatter(6),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+
+                        TextFormField(
+                          controller: _passwordController,
+                          decoration: const InputDecoration(
+                            labelText: 'Mật khẩu',
+                            border: OutlineInputBorder(),
+                            prefixIcon: Icon(Icons.lock),
+                          ),
+                          obscureText: true,
+                          validator: (value) {
+                            if (value == null || value.trim().isEmpty) {
+                              return 'Vui lòng nhập mật khẩu';
+                            }
+                            return null;
+                          },
+                        ),
+                        const SizedBox(height: 16),
+                      ],
+
+                      // Số cổng thiết bị
+                      TextFormField(
+                        controller: _portController,
+                        decoration: const InputDecoration(
+                          labelText: 'Số cổng thiết bị',
+                          border: OutlineInputBorder(),
+                          prefixIcon: Icon(Icons.router),
+                          helperText: 'Port TCP để kết nối (1024-65535)',
+                        ),
+                        keyboardType: TextInputType.number,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
+                        validator: (value) {
+                          if (value == null || value.trim().isEmpty) {
+                            return 'Vui lòng nhập số cổng';
+                          }
+                          final port = int.tryParse(value.trim());
+                          if (port == null || port < 1024 || port > 65535) {
+                            return 'Port phải trong khoảng 1024-65535';
+                          }
+                          return null;
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 32),
+
+              // Nút đăng nhập
+              SizedBox(
+                height: 48,
+                child: ElevatedButton(
+                  onPressed: _isLoading ? null : _login,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Theme.of(context).primaryColor,
+                    foregroundColor: Colors.white,
+                  ),
+                  child: _isLoading
+                      ? const CircularProgressIndicator(color: Colors.white)
+                      : const Text('Đăng nhập', style: TextStyle(fontSize: 16)),
+                ),
+              ),
+
+              const SizedBox(height: 16),
+
+              // Nút quên mật khẩu
+              if (_selectedRole == 'Nhân viên')
+                TextButton(
+                  onPressed: _showForgotPasswordDialog,
+                  child: const Text('Quên mật khẩu? Liên hệ quản lý'),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

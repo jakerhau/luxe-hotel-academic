@@ -1,0 +1,58 @@
+meta {
+  name: Get rate by details
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/rates/room-types/{{roomTypeId}}/rate-plans/{{ratePlanId}}/date/{{date}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  hotelId: 1
+  roomTypeId: 1
+  ratePlanId: 1
+  date: 2025-01-01
+}
+
+docs {
+  # Get Rate By Details API
+  
+  ## Mô tả
+  API này lấy rate cụ thể theo room type, rate plan và date.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/hotels/{hotelId}/rates/room-types/{roomTypeId}/rate-plans/{ratePlanId}/date/{date}`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  - `roomTypeId` (Long): ID của loại phòng
+  - `ratePlanId` (Long): ID của rate plan
+  - `date` (LocalDate): Ngày (format: YYYY-MM-DD)
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Fetched rate by details",
+    "result": {
+      "id": 1,
+      "hotelId": 1,
+      "roomTypeId": 1,
+      "roomTypeName": "Deluxe Room",
+      "ratePlanId": 1,
+      "ratePlanName": "Standard Rate",
+      "date": "2025-01-01",
+      "price": 1500000,
+      "currency": "VND"
+    }
+  }
+  ```
+  
+}
+

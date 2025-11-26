@@ -1,0 +1,29 @@
+# ============================================
+# Development Dockerfile with Hot Reload
+# ============================================
+# This Dockerfile supports:
+# - Spring Boot DevTools for automatic restart
+# - Volume mounting for live code changes
+# - Maven wrapper for dependency management
+# - Debug port configuration
+# ============================================
+
+FROM maven:3.9.6-eclipse-temurin-21
+WORKDIR /app
+
+# Copy Maven wrapper and pom.xml
+COPY mvnw mvnw.cmd pom.xml ./
+COPY .mvn .mvn
+
+# Download dependencies (cached layer)
+RUN mvn dependency:go-offline -B || true
+
+# Copy source code
+COPY src ./src
+
+# Expose ports
+EXPOSE 8088 5005 35729
+
+# Use Maven Spring Boot plugin with DevTools and debug enabled
+# Debug port 5005 is configured here
+CMD ["mvn", "spring-boot:run", "-Dspring-boot.run.jvmArguments=-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"]

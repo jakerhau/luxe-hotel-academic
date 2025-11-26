@@ -1,0 +1,54 @@
+meta {
+  name: Get restriction by id
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/restrictions/{{restrictionId}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  hotelId: 1
+  restrictionId: 1
+}
+
+docs {
+  # Get Restriction By ID API
+  
+  ## Mô tả
+  API này lấy thông tin chi tiết của một restriction cụ thể theo ID.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/hotels/{hotelId}/restrictions/{restrictionId}`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  - `restrictionId` (Long): ID của restriction
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Restriction by ID retrieved successfully",
+    "result": {
+      "id": 1,
+      "hotelId": 1,
+      "roomTypeId": 1,
+      "roomTypeName": "Deluxe Room",
+      "date": "2025-01-01",
+      "scope": "CHECKOUT",
+      "closedToArrival": false,
+      "closedToDeparture": false,
+      "minLengthOfStay": 2,
+      "maxLengthOfStay": 7
+    }
+  }
+  ```
+  
+}

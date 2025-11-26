@@ -1,0 +1,79 @@
+meta {
+  name: Create room
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/rooms
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "roomTypeId": 1,
+    "number": "101",
+    "floor": "1",
+    "entryCode": "123456"
+  }
+}
+
+vars:pre-request {
+  hotelId: 1
+}
+
+docs {
+  # Create Room API
+  
+  ## Mô tả
+  API này tạo một phòng mới trong khách sạn.
+  
+  ## Endpoint
+  `POST {{PrefixURL}}/hotels/{hotelId}/rooms`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  
+  ## Request Body
+  - `roomTypeId` (Long, required): ID của loại phòng
+  - `number` (String, optional): Số phòng
+  - `floor` (String, optional): Tầng
+  - `entryCode` (String, optional): Mã vào phòng
+  
+  ## Response
+  
+  ### Thành công (201 Created):
+  
+  ```json
+  {
+    "status": 201,
+    "message": "Created room",
+    "result": {
+      "id": 1,
+      "number": "101",
+      "state": "AVAILABLE",
+      "floor": "1",
+      "entryCode": "123456",
+      "hotelId": 1,
+      "hotelName": "Hotel ABC",
+      "roomTypeId": 1,
+      "roomTypeName": "Deluxe Room",
+      "roomTypeCode": "DLX"
+    }
+  }
+  ```
+  
+  ### Lỗi - RoomType không tồn tại (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Room type not found"
+  }
+  ```
+  
+  ## Lưu ý
+  - Room sẽ được tạo với state mặc định là AVAILABLE
+  - roomTypeId phải thuộc cùng hotelId
+}

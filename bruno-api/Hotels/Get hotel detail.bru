@@ -1,0 +1,129 @@
+meta {
+  name: Get hotel detail
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{PrefixURL}}/hotels/{{id}}/detail
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  id: 2
+}
+
+docs {
+  # Get Hotel Detail API
+  
+  ## Mô tả
+  API này lấy thông tin chi tiết đầy đủ của một khách sạn, bao gồm thông tin khách sạn, tất cả các loại phòng với khoảng giá và chính sách giá, các phòng còn trống, và tất cả các gói dịch vụ.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/hotels/{id}/detail`
+  
+  ## Path Parameters
+  - `id` (Long): ID của khách sạn
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Fetched hotel detail successfully",
+    "result": {
+      "hotel": {
+        "id": 1,
+        "name": "Hotel ABC",
+        "city": "Hanoi",
+        "address": "123 Nguyen Du Street, Hanoi, Vietnam",
+        "contactPhone": "+84 24 1234 5678",
+        "contactEmail": "contact@hotelabc.com",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "currency": "VND",
+        "hotelDescription": "A lovely hotel in the heart of the city.",
+        "amenities": ["Free WiFi", "Swimming Pool", "Gym", "Spa"],
+        "coverImage": "https://example.com/images/hotel-abc-cover.jpg",
+        "galleryImages": [
+          "https://example.com/images/hotel-abc-1.jpg",
+          "https://example.com/images/hotel-abc-2.jpg"
+        ],
+        "taxConfigJson": {
+          "vat": 10,
+          "serviceTax": 5
+        }
+      },
+      "roomTypes": [
+        {
+          "id": 1,
+          "code": "RT-1698123456789-123",
+          "name": "Deluxe Suite",
+          "capacity": 2,
+          "description": "Spacious suite with ocean view",
+          "amenities": ["WiFi", "TV", "Minibar"],
+          "coverImage": "https://example.com/images/deluxe-suite-cover.jpg",
+          "galleryImages": [
+            "https://example.com/images/deluxe-suite-1.jpg",
+            "https://example.com/images/deluxe-suite-2.jpg"
+          ],
+          "pricingRange": {
+            "minPrice": 2000000,
+            "maxPrice": 5000000,
+            "currency": "VND"
+          },
+          "ratePlans": [
+            {
+              "id": 1,
+              "code": "BAR",
+              "name": "Best Available Rate",
+              "policyJson": "{}"
+            },
+            {
+              "id": 2,
+              "code": "NON_REF",
+              "name": "Non-Refundable",
+              "policyJson": "{\"cancellation\": \"non-refundable\"}"
+            }
+          ]
+        }
+      ],
+      "packages": [
+        {
+          "id": 1,
+          "code": "PKG-001",
+          "name": "Romance Package",
+          "description": "Perfect for couples",
+          "pricingModel": "BUNDLE"
+        },
+        {
+          "id": 2,
+          "code": "PKG-002",
+          "name": "Family Package",
+          "description": "Great for families with kids",
+          "pricingModel": "BUNDLE"
+        }
+      ]
+    }
+  }
+  ```
+  
+  ### Lỗi - Không tìm thấy (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Hotel not found",
+    "result": null
+  }
+  ```
+  
+  ## Lưu ý
+  - API này trả về thông tin chi tiết bao gồm cả loại phòng, khoảng giá, chính sách giá và gói dịch vụ
+  - Chỉ trả về thông tin khách sạn đang hoạt động (isActive = true)
+  - PricingRange được tính dựa trên tất cả các Rate có sẵn cho room type đó
+  - RatePlans bao gồm tất cả các gói giá hoạt động của khách sạn
+  
+}

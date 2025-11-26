@@ -1,0 +1,43 @@
+meta {
+  name: Delete restriction
+  type: http
+  seq: 7
+}
+
+delete {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/restrictions/{{restrictionId}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  hotelId: 1
+  restrictionId: 1
+}
+
+docs {
+  # Delete Restriction API
+  
+  ## Mô tả
+  API này xóa một restriction khỏi hệ thống.
+  
+  ## Endpoint
+  `DELETE {{PrefixURL}}/hotels/{hotelId}/restrictions/{restrictionId}`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  - `restrictionId` (Long): ID của restriction cần xóa
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Restriction deleted successfully"
+  }
+  ```
+  
+}
+

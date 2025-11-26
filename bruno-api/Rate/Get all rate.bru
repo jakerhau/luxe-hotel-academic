@@ -1,0 +1,56 @@
+meta {
+  name: Get all rates
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/rates
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  hotelId: 1
+}
+
+docs {
+  # Get All Rates API
+  
+  ## Mô tả
+  API này lấy danh sách tất cả rates (giá) của một khách sạn.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/hotels/{hotelId}/rates`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Fetched all rates",
+    "result": [
+      {
+        "id": 1,
+        "hotelId": 1,
+        "roomTypeId": 1,
+        "roomTypeName": "Deluxe Room",
+        "ratePlanId": 1,
+        "ratePlanName": "Standard Rate",
+        "date": "2025-01-01",
+        "price": 1500000,
+        "currency": "VND"
+      }
+    ]
+  }
+  ```
+  
+  ## Lưu ý
+  - Trả về tất cả rates của khách sạn, bao gồm tất cả room types, rate plans và dates
+}
+

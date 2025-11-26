@@ -1,0 +1,19 @@
+meta {
+  name: Get all room type for hotel
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{PrefixURL}}/public/hotels/{{hotelId}}/room-types
+  body: none
+  auth: none
+}
+
+params:query {
+  hotel_id: {{hotelId}}
+}
+
+vars:pre-request {
+  hotelId: 1
+}

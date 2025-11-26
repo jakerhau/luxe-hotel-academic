@@ -1,0 +1,55 @@
+meta {
+  name: Delete rate plan
+  type: http
+  seq: 1
+}
+
+delete {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/rate-plans/{{ratePlanId}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  hotelId: 1
+  ratePlanId: 4
+}
+
+docs {
+  # Delete Rate Plan API
+  
+  ## Mô tả
+  API này xóa một rate plan khỏi hệ thống.
+  
+  ## Endpoint
+  `DELETE {{PrefixURL}}/hotels/{hotelId}/rate-plans/{ratePlanId}`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  - `ratePlanId` (Long): ID của rate plan cần xóa
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Deleted rate plan"
+  }
+  ```
+  
+  ### Lỗi - Không tìm thấy (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Rate plan not found"
+  }
+  ```
+  
+  ## Lưu ý
+  - ratePlanId phải thuộc về hotelId được chỉ định
+  - Hành động này xóa vĩnh viễn rate plan khỏi database
+  - Cẩn thận khi xóa rate plan vì có thể ảnh hưởng đến các rates đang sử dụng
+}

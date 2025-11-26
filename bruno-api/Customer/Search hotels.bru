@@ -1,0 +1,155 @@
+meta {
+  name: Search hotels
+  type: http
+  seq: 0
+}
+
+get {
+  url: {{PrefixURL}}/public/search?city={{city}}&checkin={{checkin}}&checkout={{checkout}}&adults={{adults}}
+  body: none
+  auth: none
+}
+
+params:query {
+  city: {{city}}
+  checkin: {{checkin}}
+  checkout: {{checkout}}
+  adults: {{adults}}
+}
+
+vars:pre-request {
+  city: Ho Chi Minh City
+  checkin: 2025-11-10
+  checkout: 2025-11-12
+  adults: 2
+  children: 0
+}
+
+docs {
+  # Global Hotel Search API
+  
+  ## Mô tả
+  API này cho phép tìm kiếm khách sạn toàn cục dựa trên các tiêu chí như:
+  - Thành phố (city) - tùy chọn
+  - Ngày check-in và check-out
+  - Số lượng khách (adults, children)
+  
+  API sẽ trả về danh sách các khách sạn phù hợp cùng với các loại phòng có sẵn, giá cả, và thông tin chi tiết của từng phòng.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/public/search`
+  
+  ## Query Parameters
+  
+  ### Bắt buộc:
+  - `checkin` (string): Ngày check-in (format: YYYY-MM-DD)
+  - `checkout` (string): Ngày check-out (format: YYYY-MM-DD)
+  - `adults` (int): Số người lớn
+  
+  ### Tùy chọn:
+  - `city` (string): Tên thành phố để lọc kết quả
+  - `children` (int): Số trẻ em (mặc định: 0)
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Hotels search completed successfully",
+    "result": [
+      {
+        "hotelId": 1,
+        "hotelName": "Luxe Grand Hotel",
+        "city": "Ho Chi Minh City",
+        "coverImage": "https://cdn.example.com/hotels/luxe-grand/cover.jpg",
+        "amenities": ["WiFi", "Spa", "Gym"],
+        "rooms": [
+          {
+            "roomTypeId": 1,
+            "name": "Deluxe King Room",
+            "capacity": 2,
+            "pricePerNight": 1800000,
+            "currency": "VND",
+            "availableRooms": 3,
+            "coverImage": "https://cdn.example.com/hotels/luxe-grand/rooms/dlx-king/cover.jpg"
+          },
+          {
+            "roomTypeId": 2,
+            "name": "Premium Suite",
+            "capacity": 3,
+            "pricePerNight": 3200000,
+            "currency": "VND",
+            "availableRooms": 1
+          }
+        ]
+      },
+      {
+        "hotelId": 2,
+        "hotelName": "Luxe Riverside Hotel",
+        "city": "Da Nang",
+        "rooms": [
+          {
+            "roomTypeId": 4,
+            "name": "Deluxe River View",
+            "capacity": 2,
+            "pricePerNight": 2100000,
+            "currency": "VND",
+            "availableRooms": 2
+          }
+        ]
+      }
+    ]
+  }
+  ```
+  
+  ### Không có kết quả (200 OK - Empty List):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Hotels search completed successfully",
+    "result": []
+  }
+  ```
+  
+  ### Lỗi ngày không hợp lệ (200 OK - Empty List):
+  
+  Nếu check-out <= check-in, API sẽ trả về danh sách trống.
+  
+  ## Business Logic
+  
+  ### 1. Lọc khách sạn
+  - Chỉ hiển thị các khách sạn có `isActive = true`
+  - Nếu có city parameter, chỉ trả về hotels ở thành phố đó
+  - Không có city parameter sẽ trả về tất cả hotels
+  
+  ### 2. Kiểm tra phòng có sẵn
+  Đối với mỗi hotel, API sẽ:
+  - Kiểm tra tất cả room types có sẵn trong khoảng thời gian
+  - Áp dụng các tiêu chí:
+    * Capacity đủ cho số lượng guests
+    * Inventory > 0 cho tất cả các ngày
+    * Không có restrictions (CTA/CTD)
+    * Phải có rate (giá bán)
+  - Chỉ hiển thị hotel nếu có ít nhất 1 room type có sẵn
+  
+  ### 3. Tính giá phòng
+  - `pricePerNight`: Giá trung bình trong khoảng thời gian
+  - `availableRooms`: Số phòng tối thiểu có sẵn trong tất cả các ngày
+  
+  ### 4. Thông tin phòng
+  - `roomTypeId`: ID của loại phòng
+  - `name`: Tên loại phòng
+  - `capacity`: Sức chứa tối đa
+  - `coverImage`: Ảnh đầu tiên từ gallery (nếu có)
+  
+  ## Lưu ý
+  - API public, không yêu cầu authentication
+  - Kết quả chỉ bao gồm hotels có phòng trống
+  - Giá được tính trung bình cho toàn bộ khoảng thời gian
+  - Nếu không có city filter, sẽ trả về tất cả hotels có phòng trống
+  
+}
+

@@ -1,0 +1,60 @@
+meta {
+  name: Get service request by id
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{PrefixURL}}/pms/service-desk/requests/{{requestId}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  requestId: 1
+}
+
+docs {
+  # Get Service Request by ID API
+  
+  ## Mô tả
+  API này trả về thông tin chi tiết một yêu cầu dịch vụ theo ID.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/pms/service-desk/requests/{requestId}`
+  
+  ## Path Parameters
+  - `requestId` (Long): ID của yêu cầu dịch vụ
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Service request found",
+    "result": {
+      "id": 1,
+      "bookingId": 1,
+      "bookingCode": "BK-1234567890",
+      "customerNote": "Need extra towels",
+      "category": "HK",
+      "state": "RESOLVED",
+      "createdAt": "2025-11-01T10:00:00",
+      "updatedAt": "2025-11-01T10:15:00",
+      "assignment": {
+        "id": 1,
+        "staffUserId": 5,
+        "staffName": "staff@example.com",
+        "priority": 2,
+        "assignedAt": "2025-11-01T10:05:00",
+        "resolvedAt": "2025-11-01T10:15:00",
+        "slaDueAt": "2025-11-01T12:05:00"
+      }
+    }
+  }
+  ```
+  
+}
+

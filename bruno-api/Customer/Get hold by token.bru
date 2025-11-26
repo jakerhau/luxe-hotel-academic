@@ -1,0 +1,67 @@
+meta {
+  name: Get hold by token
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{PrefixURL}}/public/hotels/{{hotelId}}/hold/{{token}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  hotelId: 1
+  token: 8e58e7f9-fc6d-4efd-a89e-6ce7b6e55ed6
+}
+
+docs {
+  # Get Hold By Token API
+  
+  ## Mô tả
+  API này lấy thông tin chi tiết của một hold theo token.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/api/public/hotels/{hotelId}/hold/{token}`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  - `token` (String): Token của hold
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Hold retrieved successfully",
+    "result": {
+      "holdId": 1,
+      "token": "550e8400-e29b-41d4-a716-446655440000",
+      "roomTypeName": "Deluxe Room",
+      "ratePlanName": "Standard Rate",
+      "checkinDate": "2025-01-01",
+      "checkoutDate": "2025-01-03",
+      "packageName": null,
+      "qty": 2,
+      "expiresAt": "2025-01-01T10:15:00",
+      "hotelId": 1,
+      "hotelName": "Hotel ABC"
+    }
+  }
+  ```
+  
+  ### Lỗi - Hold không tồn tại hoặc hết hạn (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Not found"
+  }
+  ```
+  
+  ## Lưu ý
+  - Token phải hợp lệ và chưa hết hạn
+  - Hold sẽ tự động hết hạn sau 15 phút
+}

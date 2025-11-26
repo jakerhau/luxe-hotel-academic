@@ -1,0 +1,63 @@
+meta {
+  name: Get all room
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/rooms
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  hotelId: 1
+}
+
+docs {
+  # Get All Rooms API
+  
+  ## Mô tả
+  API này lấy danh sách tất cả phòng của một khách sạn.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/hotels/{hotelId}/rooms`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  
+  ## Query Parameters (Optional)
+  - `roomTypeId` (Long): ID của loại phòng để lọc theo room type
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Fetched all rooms for hotel ID: 1",
+    "result": [
+      {
+        "id": 1,
+        "number": "101",
+        "state": "AVAILABLE",
+        "floor": "1",
+        "entryCode": "123456",
+        "hotelId": 1,
+        "hotelName": "Hotel ABC",
+        "roomTypeId": 1,
+        "roomTypeName": "Deluxe Room",
+        "roomTypeCode": "DLX"
+      }
+    ]
+  }
+  ```
+  
+  ## Lưu ý
+  - Có thể lọc phòng theo room type bằng query parameter `roomTypeId`
+  - Trả về tất cả các phòng của khách sạn nếu không có filter
+}
+
+
+

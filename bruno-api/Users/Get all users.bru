@@ -1,0 +1,77 @@
+meta {
+  name: Get all users
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{PrefixURL}}/users
+  body: none
+  auth: none
+}
+
+docs {
+  # Get All Users API
+  
+  ## Mô tả
+  API này cho phép lấy danh sách tất cả người dùng trong hệ thống.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/users`
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Fetched all users",
+    "result": [
+      {
+        "id": 1,
+        "hotelId": 1,
+        "hotelName": "Hotel ABC",
+        "roleCode": "IT",
+        "roleName": "IT Staff",
+        "citizenId": "001234567890",
+        "fullName": "Nguyễn Văn Admin",
+        "email": "admin@luxe.com",
+        "phone": "0901234567",
+        "port": 10001,
+        "isActive": true,
+        "createdAt": "2024-01-01T10:00:00"
+      },
+      {
+        "id": 2,
+        "hotelId": 1,
+        "hotelName": "Hotel ABC",
+        "roleCode": "MANAGER",
+        "roleName": "Manager",
+        "citizenId": "002345678901",
+        "fullName": "Trần Thị Nhân Viên",
+        "email": "staff@luxe.com",
+        "phone": "0912345678",
+        "port": 10002,
+        "isActive": true,
+        "createdAt": "2024-01-02T11:00:00"
+      }
+    ]
+  }
+  ```
+  
+  ### Lỗi Server (500 Internal Server Error):
+  
+  ```json
+  {
+    "status": 500,
+    "message": "An unexpected error occurred: [error details]"
+  }
+  ```
+  
+  ## Lưu ý
+  - API này trả về danh sách tất cả người dùng trong hệ thống
+  - Trả về đầy đủ thông tin người dùng (trừ passwordHash)
+  - Bao gồm thông tin khách sạn và vai trò của người dùng
+  
+}

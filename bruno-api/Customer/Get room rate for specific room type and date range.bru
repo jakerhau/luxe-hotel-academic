@@ -1,0 +1,27 @@
+meta {
+  name: Get room rate for specific room type and date range
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{PrefixURL}}/public/hotels/{{hotelId}}/room-types/{{roomTypeId}}/rates?checkin_date={{checkinDate}}&checkout_date={{checkoutDate}}&adults={{adults}}&children={{children}}
+  body: none
+  auth: none
+}
+
+params:query {
+  checkin_date: {{checkinDate}}
+  checkout_date: {{checkoutDate}}
+  adults: {{adults}}
+  children: {{children}}
+}
+
+vars:pre-request {
+  hotelId: 1
+  roomTypeId: 1
+  checkinDate: 2025-12-24
+  checkoutDate: 2025-12-26
+  adults: 2
+  children: 0
+}

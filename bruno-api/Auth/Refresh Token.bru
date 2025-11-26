@@ -1,0 +1,66 @@
+meta {
+  name: Refresh Token
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{PrefixURL}}/auth/refresh-token
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "token": "{{authToken}}"
+  }
+}
+
+vars:pre-request {
+  authToken: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJBZG1pbiIsImlzcyI6Ikx1eGUtaG90ZWwiLCJpYXQiOjE3MzAzOTYwMDAsImV4cCI6MTczMDQ4MjQwMCwianRpIjoiMTIzNDU2Nzg5MCJ9.example
+}
+
+docs {
+  # Refresh Token API
+  
+  ## Mô tả
+  API này cho phép làm mới JWT token. Tạo ra một token mới với thời gian hết hạn mới để người dùng có thể tiếp tục sử dụng hệ thống.
+  
+  ## Endpoint
+  `POST {{PrefixURL}}/auth/refresh-token`
+  
+  ## Request Body
+  
+  ### Các trường bắt buộc:
+  - `token` (string): JWT token hiện tại cần làm mới
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "result": {
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+      "expires": "2025-12-01T15:00:00.000+00:00"
+    }
+  }
+  ```
+  
+  ### Lỗi token không hợp lệ (401 Unauthorized):
+  
+  ```json
+  {
+    "status": 401,
+    "message": "Token is invalid"
+  }
+  ```
+  
+  ## Lưu ý
+  - Token mới được tạo ra sẽ có thời gian hết hạn mới
+  - Cần cập nhật token mới này để sử dụng cho các request tiếp theo
+  - Token cũ sẽ vẫn còn hợp lệ cho đến khi hết hạn tự nhiên
+  
+}
+

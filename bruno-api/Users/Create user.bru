@@ -1,0 +1,127 @@
+meta {
+  name: Create user
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{PrefixURL}}/users
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "fullName": "Nguyễn Văn FrontDesk",
+    "email": "frontdesk1@luxe.com",
+    "password": "password123",
+    "hotelId": 1,
+    "roleName": "FRONT_DESK",
+    "citizenId": "001234567890",
+    "phone": "0901234567",
+    "port": 10001
+  }
+}
+
+docs {
+  # Create User API
+  
+  ## Mô tả
+  API này cho phép tạo một người dùng mới trong hệ thống. Người dùng sẽ được gán vào một khách sạn cụ thể và một vai trò cụ thể.
+  
+  ## Endpoint
+  `POST {{PrefixURL}}/users`
+  
+  ## Request Body
+  
+  ### Các trường bắt buộc:
+  - `fullName` (string): Họ và tên đầy đủ
+  - `email` (string): Email của người dùng (phải là định dạng email hợp lệ)
+  - `password` (string): Mật khẩu của người dùng
+  - `hotelId` (Long): ID của khách sạn mà người dùng thuộc về
+  - `roleName` (string): Tên vai trò của người dùng (ví dụ: IT, MANAGER, FRONT_DESK, HOUSEKEEPING, CUSTOMER)
+  - `citizenId` (string): Số CCCD hoặc hộ chiếu
+  - `phone` (string): Số điện thoại
+  
+  ### Trường tùy chọn (staff):
+  - `port` (int): Chỉ áp dụng cho staff (khác CUSTOMER)
+    - Nếu cung cấp: phải >= 10001 và chưa trùng người dùng khác
+    - Nếu không cung cấp: hệ thống tự gán `port` kế tiếp bắt đầu từ 10001
+    - CUSTOMER không được phép gửi `port` (sẽ trả lỗi 400)
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Created user",
+    "result": {
+      "id": 1,
+      "hotelId": 1,
+      "hotelName": "Hotel ABC",
+      "roleCode": "FRONT_DESK",
+      "roleName": "FRONT_DESK",
+      "citizenId": "001234567890",
+      "fullName": "Nguyễn Văn FrontDesk",
+      "email": "frontdesk1@luxe.com",
+      "phone": "0901234567",
+      "port": 10001,
+      "isActive": true,
+      "createdAt": "2024-01-01T10:00:00"
+    }
+  }
+  ```
+  
+  ### Lỗi email đã tồn tại (400 Bad Request):
+  
+  ```json
+  {
+    "status": 400,
+    "message": "Email already exists"
+  }
+  ```
+  
+  ### Lỗi khách sạn không tồn tại (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Hotel not found"
+  }
+  ```
+  
+  ### Lỗi vai trò không tồn tại (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Role not found"
+  }
+  ```
+  
+  ### Lỗi Validation (400 Bad Request):
+  
+  ```json
+  {
+    "status": 400,
+    "message": "Validation failed",
+    "result": {
+      "email": "must be a well-formed email address",
+      "fullName": "must not be null",
+      "password": "must not be null"
+    }
+  }
+  ```
+  
+  ## Lưu ý
+  - Email phải là duy nhất trong hệ thống
+  - Mật khẩu sẽ được mã hóa trước khi lưu vào database
+  - Người dùng sẽ được đặt trạng thái isActive = true mặc định
+  - Thời gian tạo (createdAt) sẽ được tự động set bởi hệ thống
+  - hotelId và roleName phải tham chiếu đến các bản ghi tồn tại trong database
+  - Nếu tạo staff không gửi `port`: hệ thống sẽ tự động gán port tiếp theo (>= 10001)
+  - CUSTOMER không gửi `port`; nếu gửi sẽ trả lỗi 400
+  
+}

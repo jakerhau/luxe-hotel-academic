@@ -1,0 +1,58 @@
+meta {
+  name: Get restriction by details
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/restrictions/room-types/{{roomTypeId}}/date/{{date}}/scope/{{scope}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  hotelId: 1
+  roomTypeId: 1
+  date: 2025-11-10
+  scope: ALL
+}
+
+docs {
+  # Get Restriction By Details API
+  
+  ## Mô tả
+  API này lấy thông tin restriction theo room type, date và scope cụ thể.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/hotels/{hotelId}/restrictions/room-types/{roomTypeId}/date/{date}/scope/{scope}`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  - `roomTypeId` (Long): ID của loại phòng
+  - `date` (LocalDate): Ngày (format: YYYY-MM-DD)
+  - `scope` (String): Phạm vi (ALL, DIRECT, OTA)
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Restriction by details retrieved successfully",
+    "result": {
+      "id": 1,
+      "hotelId": 1,
+      "roomTypeId": 1,
+      "roomTypeName": "Deluxe Room",
+      "date": "2025-01-01",
+      "scope": "ALL",
+      "closedToArrival": false,
+      "closedToDeparture": false,
+      "minLengthOfStay": 2,
+      "maxLengthOfStay": 7
+    }
+  }
+  ```
+  
+}

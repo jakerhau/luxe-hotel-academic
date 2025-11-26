@@ -1,0 +1,87 @@
+meta {
+  name: Update restriction
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/restrictions/{{restrictionId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "scope": "DIRECT",
+    "minLos": 3,
+    "maxLos": 10,
+    "cta": false,
+    "ctd": false
+  }
+}
+
+vars:pre-request {
+  hotelId: 1
+  restrictionId: 1
+}
+
+docs {
+  # Update Restriction API
+  
+  ## Mô tả
+  API này cập nhật thông tin của một restriction đã tồn tại.
+  
+  ## Endpoint
+  `PUT {{PrefixURL}}/hotels/{hotelId}/restrictions/{restrictionId}`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  - `restrictionId` (Long): ID của restriction cần cập nhật
+  
+  ## Request Body
+  ```json
+  {
+    "scope": "DIRECT",
+    "minLos": 3,
+    "maxLos": 10,
+    "cta": false,
+    "ctd": false
+  }
+  ```
+  
+  ### Request Body Parameters (Tất cả đều optional)
+  - `date` (String): Ngày mới (format: YYYY-MM-DD)
+  - `scope` (String): Phạm vi áp dụng (ALL, DIRECT, OTA)
+  - `minLos` (Integer): Số đêm tối thiểu (1-30)
+  - `maxLos` (Integer): Số đêm tối đa (1-30)
+  - `cta` (Boolean): Closed to Arrival
+  - `ctd` (Boolean): Closed to Departure
+  - `stopSellDirect` (Boolean): Stop sell direct
+  - `stopSellOta` (Boolean): Stop sell OTA
+  - `autoCloseThreshold` (Integer): Ngưỡng auto close (0-100)
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Restriction updated successfully",
+    "result": {
+      "id": 1,
+      "hotelId": 1,
+      "roomTypeId": 1,
+      "roomTypeName": "Deluxe Room",
+      "date": "2025-01-01",
+      "scope": "DIRECT",
+      "closedToArrival": false,
+      "closedToDeparture": false,
+      "minLengthOfStay": 3,
+      "maxLengthOfStay": 10
+    }
+  }
+  ```
+  
+}
+

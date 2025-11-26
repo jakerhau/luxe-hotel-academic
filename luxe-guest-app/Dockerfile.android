@@ -1,0 +1,60 @@
+# ============================================
+# LUXE GUEST APP - Android Build
+# ============================================
+# Build Android APK/AAB in Docker
+# ============================================
+
+FROM ghcr.io/cirruslabs/flutter:3.27.1
+
+# Install additional dependencies for Android
+RUN apt-get update && apt-get install -y \
+    wget \
+    unzip \
+    git \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Set environment variables for Android SDK
+ENV ANDROID_SDK_ROOT=/opt/android-sdk
+ENV PATH=$PATH:$ANDROID_SDK_ROOT/cmdline-tools/latest/bin:$ANDROID_SDK_ROOT/platform-tools
+
+# Create Android SDK directory
+RUN mkdir -p $ANDROID_SDK_ROOT
+
+# Download and install Android Command Line Tools
+RUN wget https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O /tmp/cmdline-tools.zip && \
+    unzip /tmp/cmdline-tools.zip -d $ANDROID_SDK_ROOT/cmdline-tools && \
+    mv $ANDROID_SDK_ROOT/cmdline-tools/cmdline-tools $ANDROID_SDK_ROOT/cmdline-tools/latest && \
+    rm /tmp/cmdline-tools.zip
+
+# Accept Android SDK licenses
+RUN yes | sdkmanager --licenses
+
+# Install required Android SDK components
+RUN sdkmanager \
+    "platform-tools" \
+    "platforms;android-34" \
+    "build-tools;34.0.0" \
+    "cmdline-tools;latest"
+
+# Set working directory
+WORKDIR /app
+
+# Copy pubspec files
+COPY pubspec.yaml pubspec.lock* ./
+
+# Get dependencies
+RUN flutter pub get
+
+# Copy source code
+COPY . .
+
+# Create output directory
+RUN mkdir -p /output
+
+# Build script
+COPY build-android.sh /build-android.sh
+RUN chmod +x /build-android.sh
+
+# Default command - build APK
+CMD ["/build-android.sh"]

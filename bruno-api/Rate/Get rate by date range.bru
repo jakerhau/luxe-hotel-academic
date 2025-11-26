@@ -1,0 +1,80 @@
+meta {
+  name: Get rate by date range
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/rates/room-types/{{roomTypeId}}/date-range?startDate={{startDate}}&endDate={{endDate}}
+  body: none
+  auth: none
+}
+
+params:query {
+  startDate: {{startDate}}
+  endDate: {{endDate}}
+}
+
+vars:pre-request {
+  hotelId: 1
+  roomTypeId: 4
+  startDate: 2025-01-01
+  endDate: 2025-01-02
+}
+
+docs {
+  # Get Rate By Date Range API
+  
+  ## Mô tả
+  API này lấy tất cả rates của một loại phòng trong một khoảng thời gian.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/hotels/{hotelId}/rates/room-types/{roomTypeId}/date-range`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  - `roomTypeId` (Long): ID của loại phòng
+  
+  ## Query Parameters
+  - `startDate` (LocalDate, required): Ngày bắt đầu (format: YYYY-MM-DD)
+  - `endDate` (LocalDate, required): Ngày kết thúc (format: YYYY-MM-DD)
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Fetched rates by date range",
+    "result": [
+      {
+        "id": 1,
+        "hotelId": 1,
+        "roomTypeId": 1,
+        "roomTypeName": "Deluxe Room",
+        "ratePlanId": 1,
+        "ratePlanName": "Standard Rate",
+        "date": "2025-01-01",
+        "price": 1500000,
+        "currency": "VND"
+      },
+      {
+        "id": 2,
+        "hotelId": 1,
+        "roomTypeId": 1,
+        "roomTypeName": "Deluxe Room",
+        "ratePlanId": 1,
+        "ratePlanName": "Standard Rate",
+        "date": "2025-01-02",
+        "price": 1600000,
+        "currency": "VND"
+      }
+    ]
+  }
+  ```
+  
+  ## Lưu ý
+  - endDate phải lớn hơn hoặc bằng startDate
+  - Kết quả bao gồm tất cả rates trong khoảng thời gian cho room type được chỉ định
+}

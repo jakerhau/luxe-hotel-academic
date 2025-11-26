@@ -1,0 +1,60 @@
+meta {
+  name: Assign card to room stay
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{PrefixURL_PMS}}/room-stays/{{stayId}}/assign-card
+  body: json
+  auth: none
+}
+
+vars:pre-request {
+  PrefixURL_PMS: {{PrefixURL}}/pms
+  stayId: 100
+}
+
+body:json {
+  {
+    "card_number": "XYZ123"
+  }
+}
+
+docs {
+  # Assign Card to Room Stay
+  
+  ## Mô tả
+  Gán một thẻ từ cụ thể cho một lượt lưu trú của khách.
+  
+  ## Endpoint
+  `POST {{PrefixURL}}/pms/room-stays/{stayId}/assign-card`
+  
+  ## Path Params
+  - `stayId` (Long): ID của room stay
+  
+  ## Request Body
+  - `card_number` (string): Mã thẻ từ
+  
+  ## Xử lý (Logic ở service)
+  - Tìm `RoomStay` theo `stayId`. Nếu không tồn tại: 404.
+  - Lấy `booking`, `room`, `hotel` từ `RoomStay`.
+  - Tìm `Card` theo `hotelId` và `card_number`. Nếu không tồn tại: 404.
+  - Validate trạng thái thẻ: phải là `ACTIVE` hoặc `NEW`, ngược lại 400.
+  - Tạo `CardAssignment` liên kết: `hotel`, `card`, `booking`, `room`, `customer`.
+    - `state = "ASSIGNED"`
+    - `note = "Assigned by room stay API"`
+    - `expiresAt = booking.checkoutDate` lúc 00:00 (startOfDay)
+  - Lưu `CardAssignment`.
+  - Nếu thẻ đang ở trạng thái `NEW` thì chuyển sang `ACTIVE` và lưu `Card`.
+  
+  ## Response (204 No Content)
+  Không trả body.
+  
+  ## Lỗi có thể gặp
+  - 404: `RoomStay` không tồn tại hoặc `Card` không tồn tại trong khách sạn.
+  - 400: Trạng thái thẻ không hợp lệ để gán (khác `ACTIVE`/`NEW`).
+  
+}
+
+

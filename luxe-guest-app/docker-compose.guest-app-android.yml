@@ -1,0 +1,42 @@
+# ============================================
+# LUXE GUEST APP - Android Build
+# (Project-local compose)
+# ============================================
+
+services:
+  android-builder:
+    build:
+      context: .
+      dockerfile: Dockerfile.android
+    image: luxe-guest-app-android:builder
+    container_name: luxe-guest-app-android-build
+
+    environment:
+      - BUILD_TYPE=${BUILD_TYPE:-release}
+      - APP_VERSION=${APP_VERSION:-0.1.0}
+
+    volumes:
+      - ./build-output/android:/output
+      # Optional: mount source code if you want to build from host
+      # - .:/app:ro
+
+    networks:
+      - luxe-build-network
+
+    deploy:
+      resources:
+        limits:
+          cpus: '4'
+          memory: 4G
+        reservations:
+          cpus: '2'
+          memory: 2G
+
+    labels:
+      - "com.luxe.app=guest-app"
+      - "com.luxe.build=android"
+
+networks:
+  luxe-build-network:
+    name: luxe-build-network
+    driver: bridge

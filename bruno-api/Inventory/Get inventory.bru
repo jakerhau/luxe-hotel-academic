@@ -1,0 +1,54 @@
+meta {
+  name: Get inventory
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/inventory
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  hotelId: 1
+}
+
+docs {
+  # Get All Inventory API
+  
+  ## Mô tả
+  API này lấy danh sách tất cả inventory của một khách sạn.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/hotels/{hotelId}/inventory`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Inventory fetched successfully",
+    "result": [
+      {
+        "id": 1,
+        "hotelId": 1,
+        "roomTypeId": 1,
+        "roomTypeName": "Deluxe Room",
+        "date": "2025-01-01",
+        "allotment": 20,
+        "available": 18,
+        "booked": 2
+      }
+    ]
+  }
+  ```
+  
+  ## Lưu ý
+  - Trả về tất cả inventory của khách sạn, bao gồm tất cả room types và dates
+}

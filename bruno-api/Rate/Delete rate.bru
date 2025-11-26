@@ -1,0 +1,54 @@
+meta {
+  name: Delete rate
+  type: http
+  seq: 1
+}
+
+delete {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/rates/{{rateId}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  hotelId: 1
+  rateId: 4
+}
+
+docs {
+  # Delete Rate API
+  
+  ## Mô tả
+  API này xóa một rate khỏi hệ thống.
+  
+  ## Endpoint
+  `DELETE {{PrefixURL}}/hotels/{hotelId}/rates/{rateId}`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  - `rateId` (Long): ID của rate cần xóa
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Deleted rate successfully"
+  }
+  ```
+  
+  ### Lỗi - Không tìm thấy (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Rate not found"
+  }
+  ```
+  
+  ## Lưu ý
+  - rateId phải thuộc về hotelId được chỉ định
+  - Hành động này xóa vĩnh viễn rate khỏi database
+}

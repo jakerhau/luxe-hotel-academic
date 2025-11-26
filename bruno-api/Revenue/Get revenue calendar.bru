@@ -1,0 +1,71 @@
+meta {
+  name: Get revenue calendar
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/revenue/calendar?start_date={{startDate}}&end_date={{endDate}}
+  body: none
+  auth: inherit
+}
+
+vars:pre-request {
+  hotelId: 1
+  startDate: 2025-10-20
+  endDate: 2025-10-27
+}
+
+docs {
+  # Get Revenue Calendar API
+  
+  ## Mô tả
+  API này lấy dữ liệu revenue calendar (lịch doanh thu) của khách sạn trong một khoảng thời gian, bao gồm rate, inventory, và restrictions cho tất cả room types.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/hotels/{hotelId}/revenue/calendar`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  
+  ## Query Parameters
+  - `start_date` (String, required): Ngày bắt đầu (format: YYYY-MM-DD)
+  - `end_date` (String, required): Ngày kết thúc (format: YYYY-MM-DD)
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Revenue calendar fetched successfully",
+    "result": [
+      {
+        "date": "2025-10-20",
+        "rooms": [
+          {
+            "roomTypeId": 1,
+            "roomTypeName": "Deluxe Room",
+            "rate": 1500000,
+            "currency": "VND",
+            "inventory": 20,
+            "available": 18,
+            "booked": 2,
+            "minLos": 1,
+            "maxLos": 7,
+            "cta": true,
+            "ctd": false
+          }
+        ]
+      }
+    ]
+  }
+  ```
+  
+  ## Lưu ý
+  - API trả về dữ liệu theo từng ngày
+  - Mỗi ngày chứa danh sách tất cả room types và thông tin liên quan
+  - Dữ liệu bao gồm: rate, inventory, restrictions
+  - endDate phải lớn hơn hoặc bằng startDate
+}

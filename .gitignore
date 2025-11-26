@@ -1,0 +1,24 @@
+# Luxe Hotel Academic - Docker & Environment Files
+
+## Ignore environment files (contains sensitive data)
+luxe-backend/.env
+.env.local
+.env.*.local
+
+## Docker-related files
+docker-compose.override.yml
+.dockerignore
+
+## Keep example files
+.env
+!.env.example
+*.log
+logs
+_*.*
+_*/.env
+ 
+## Local context and notes (do not track)
+_context/
+## IDE - IntelliJ IDEA
+.idea/dataSources.xml
+.idea/dataSources.local.xml

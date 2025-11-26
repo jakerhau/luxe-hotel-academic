@@ -1,0 +1,181 @@
+meta {
+  name: Redeem ticket
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{PrefixURL}}/pms/tickets/redeem
+  body: json
+  auth: bearer
+}
+
+headers {
+  Authorization: Bearer {{staffToken}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "qrToken": "TICKET-ABC123XYZ",
+    "location": "Pool Bar",
+    "note": "Guest redeemed drink voucher"
+  }
+}
+
+docs {
+  # Redeem Ticket API
+  
+  ## Mô tả
+  API này cho phép nhân viên quét mã QR để xác nhận và sử dụng vé dịch vụ của khách.
+  
+  Quy trình thực hiện:
+  1. Nhân viên quét mã QR từ ứng dụng của khách
+  2. Hệ thống kiểm tra tính hợp lệ của vé
+  3. Ghi nhận lượt sử dụng vào lịch sử
+  4. Cập nhật số lượng còn lại của vé
+  
+  ## Endpoint
+  `POST {{PrefixURL}}/pms/tickets/redeem`
+  
+  ## Headers
+  
+  - `Authorization: Bearer {token}` - JWT token của nhân viên (required)
+  - `Content-Type: application/json` - (required)
+  
+  ## Request Body
+  
+  ```json
+  {
+    "qrToken": "TICKET-ABC123XYZ",
+    "location": "Pool Bar",
+    "note": "Guest redeemed drink voucher"
+  }
+  ```
+  
+  ### Body Parameters
+  
+  - `qrToken` (string, required): Mã QR của vé dịch vụ
+  - `location` (string, optional): Địa điểm sử dụng vé (ví dụ: "Pool Bar", "Restaurant")
+  - `note` (string, optional): Ghi chú thêm
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Ticket redeemed successfully",
+    "result": {
+      "redemptionId": 1,
+      "qrToken": "TICKET-ABC123XYZ",
+      "itemType": "DRINK",
+      "unit": "COUNT",
+      "amount": 1,
+      "location": "Pool Bar",
+      "note": "Guest redeemed drink voucher",
+      "redeemedAt": "2025-11-02T14:30:00",
+      "status": "SUCCESS",
+      "remaining": 4,
+      "ticketState": "ACTIVE"
+    }
+  }
+  ```
+  
+  ### Lỗi - Vé không tìm thấy (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Ticket not found",
+    "result": null
+  }
+  ```
+  
+  ### Lỗi - Vé đã được sử dụng (400 Bad Request):
+  
+  ```json
+  {
+    "status": 1011,
+    "message": "Ticket has already been used"
+  }
+  ```
+  
+  ### Lỗi - Vé đã hết hạn (400 Bad Request):
+  
+  ```json
+  {
+    "status": 1012,
+    "message": "Ticket has expired"
+  }
+  ```
+  
+  ### Lỗi - Số lượng còn lại không đủ (400 Bad Request):
+  
+  ```json
+  {
+    "status": 1013,
+    "message": "Ticket has insufficient remaining balance"
+  }
+  ```
+  
+  ### Lỗi - Vé không hợp lệ (400 Bad Request):
+  
+  ```json
+  {
+    "status": 1010,
+    "message": "Ticket is invalid"
+  }
+  ```
+  
+  ## Business Logic
+  
+  ### 1. Xác thực QR Token
+  - Tìm vé trong database bằng `qrToken`
+  - Nếu không tìm thấy → 404 Not Found
+  
+  ### 2. Kiểm tra trạng thái vé
+  - `ACTIVE`: Hợp lệ, có thể sử dụng
+  - `USED`: Đã sử dụng hết → 400 (TICKET_ALREADY_USED)
+  - `EXPIRED`: Hết hạn → 400 (TICKET_EXPIRED)
+  - `VOID`: Đã hủy → 400 (TICKET_INVALID)
+  
+  ### 3. Kiểm tra số lượng còn lại
+  - `remaining` phải >= 1
+  - Nếu < 1 → 400 (TICKET_INSUFFICIENT_BALANCE)
+  
+  ### 4. Kiểm tra thời hạn hiệu lực
+  - `validFrom`: Thời điểm bắt đầu có hiệu lực
+  - `validTo`: Thời điểm hết hiệu lực
+  - Nếu hiện tại < `validFrom` → 400 (TICKET_INVALID)
+  - Nếu hiện tại > `validTo` → Đánh dấu EXPIRED và 400 (TICKET_EXPIRED)
+  
+  ### 5. Tạo bản ghi TicketRedemption
+  - Lưu thông tin ai quét (staff)
+  - Lưu thời gian quét
+  - Lưu địa điểm và ghi chú
+  - `amount` = 1 (mỗi lượt sử dụng)
+  
+  ### 6. Cập nhật ServiceTicket
+  - Giảm `remaining` đi 1
+  - Nếu `remaining` <= 0 → Đổi `state` thành `USED`
+  
+  ### 7. Trả về kết quả
+  - ID của redemption record
+  - Thông tin vé
+  - Số lượng còn lại sau khi redeem
+  - Trạng thái vé hiện tại
+  
+  ## Lưu ý
+  - API yêu cầu authentication (staff login)
+  - Transaction đảm bảo tính nhất quán dữ liệu
+  - Nếu redeem thành công, vé sẽ tự động chuyển `USED` khi `remaining = 0`
+  - Staff user ID được lấy từ JWT token tự động
+  
+}
+
+vars:pre-request {
+  staffToken: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJraW0uc21pdGhAeWFob28uY29tIiwiZW1haWwiOiJraW0uc21pdGhAeWFob28uY29tIiwiYXV0aCI6IlJPTEVfU1RBRkYiLCJleHAiOjE3MzA2NTkyNDV9
+}
+

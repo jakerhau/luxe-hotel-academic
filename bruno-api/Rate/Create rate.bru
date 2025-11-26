@@ -1,0 +1,81 @@
+meta {
+  name: Create rate
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/rates
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "roomTypeId": 1,
+    "ratePlanId": 1,
+    "date": "2025-01-01",
+    "price": 100,
+    "currency": "VND"
+  }
+}
+
+vars:pre-request {
+  hotelId: 1
+}
+
+docs {
+  # Create Rate API
+  
+  ## Mô tả
+  API này tạo giá (rate) mới cho một loại phòng trong một rate plan cụ thể cho một ngày.
+  
+  ## Endpoint
+  `POST {{PrefixURL}}/hotels/{hotelId}/rates`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  
+  ## Request Body
+  - `roomTypeId` (Long, required): ID của loại phòng
+  - `ratePlanId` (Long, required): ID của rate plan
+  - `date` (LocalDate, required): Ngày (format: YYYY-MM-DD)
+  - `price` (BigDecimal, required): Giá tiền (>0)
+  - `currency` (String, optional): Mã tiền tệ (3 ký tự, mặc định: "VND")
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Created rate successfully",
+    "result": {
+      "id": 1,
+      "hotelId": 1,
+      "roomTypeId": 1,
+      "roomTypeName": "Deluxe Room",
+      "ratePlanId": 1,
+      "ratePlanName": "Standard Rate",
+      "date": "2025-01-01",
+      "price": 100,
+      "currency": "VND"
+    }
+  }
+  ```
+  
+  ### Lỗi - Rate đã tồn tại (400 Bad Request):
+  
+  ```json
+  {
+    "status": 400,
+    "message": "Rate already exists for the given hotel, room type, rate plan and date"
+  }
+  ```
+  
+  ## Lưu ý
+  - Mỗi combination của hotel, room type, rate plan và date chỉ có một rate
+  - Price phải lớn hơn 0
+  - Currency phải là mã 3 ký tự (ví dụ: VND, USD, EUR)
+}

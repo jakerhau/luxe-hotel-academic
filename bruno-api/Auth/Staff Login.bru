@@ -1,0 +1,97 @@
+meta {
+  name: Staff Login
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{PrefixURL}}/auth/staff/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "dvt1@frontdesk.luxe.vn",
+    "password": "password123"
+  }
+}
+
+docs {
+  # Staff Login API
+  
+  ## Mô tả
+  API này cho phép nhân viên đăng nhập vào hệ thống PMS bằng email và mật khẩu. Sau khi đăng nhập thành công, hệ thống sẽ trả về JWT token và port từ role để sử dụng cho kết nối TCP.
+  
+  ## Endpoint
+  `POST {{PrefixURL}}/auth/staff/login`
+  
+  ## Request Body
+  
+  ### Các trường bắt buộc:
+  - `email` (string): Email của nhân viên
+  - `password` (string): Mật khẩu của nhân viên
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "result": {
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+      "expires": "2025-12-01T10:00:00.000+00:00",
+      "port": 10001,
+      "user": {
+        "id": 2,
+        "hotelId": 1,
+        "hotelName": "Luxe Grand Hotel",
+        "roleCode": "ADMIN",
+        "roleName": "Administrator",
+        "citizenId": "012345678901",
+        "fullName": "Admin User",
+        "email": "admin@luxe.com",
+        "phone": "0900000000",
+        "port": 10001,
+        "isActive": true,
+        "createdAt": "2025-11-03T09:00:00"
+      }
+    }
+  }
+  ```
+  
+  ### Lỗi xác thực (401 Unauthorized):
+  
+  ```json
+  {
+    "status": 401,
+    "message": "Invalid username or password"
+  }
+  ```
+  
+  ### Lỗi tài khoản bị vô hiệu hóa (403 Forbidden):
+  
+  ```json
+  {
+    "status": 403,
+    "message": "Account is disabled"
+  }
+  ```
+  
+  ### Lỗi không tìm thấy user (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "User not found"
+  }
+  ```
+  
+  ## Lưu ý
+  - Token được trả về có thời hạn (expires field)
+  - Port được lấy từ User của nhân viên, dùng để kết nối TCP
+  - Sử dụng token này trong header `Authorization: Bearer {token}` cho các API cần authentication
+  - Khác với Login thông thường, Staff Login trả về thêm trường `port`
+  
+}

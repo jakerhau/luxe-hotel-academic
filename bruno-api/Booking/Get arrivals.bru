@@ -1,0 +1,64 @@
+meta {
+  name: Get arrivals
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{PrefixURL}}/pms/front-desk/arrivals
+  body: none
+  auth: none
+}
+
+docs {
+  # Get Arrivals Today API
+  
+  ## Mô tả
+  API này trả về danh sách tất cả các booking có ngày check-in là hôm nay và trạng thái là RESERVED (chưa check-in).
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/pms/front-desk/arrivals`
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Fetched arrivals for today",
+    "result": [
+      {
+        "id": 1,
+        "code": "BK-1234567890",
+        "hotelName": "Hotel ABC",
+        "roomTypeName": "Deluxe Double",
+        "ratePlanName": "Standard",
+        "packageName": null,
+        "qty": 1,
+        "state": "RESERVED",
+        "currency": "VND",
+        "totalPrice": 2500000,
+        "checkinDate": "2025-11-01",
+        "checkoutDate": "2025-11-03"
+      }
+    ]
+  }
+  ```
+  
+  ### Danh sách trống (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Fetched arrivals for today",
+    "result": []
+  }
+  ```
+  
+  ## Lưu ý
+  - API này chỉ trả về bookings có checkinDate = hôm nay và state = RESERVED
+  - Dùng để hiển thị danh sách khách hàng sắp đến trong ngày
+  
+}
+

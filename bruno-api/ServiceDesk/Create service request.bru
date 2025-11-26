@@ -1,0 +1,71 @@
+meta {
+  name: Create service request
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{PrefixURL}}/pms/service-desk/requests
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "bookingId": 1,
+    "category": "HK",
+    "customerNote": "Need extra towels"
+  }
+}
+
+docs {
+  # Create Service Request API
+  
+  ## Mô tả
+  API này cho phép khách hàng tạo yêu cầu dịch vụ mới. Yêu cầu sẽ ở trạng thái OPEN chờ được phân công.
+  
+  ## Endpoint
+  `POST {{PrefixURL}}/pms/service-desk/requests`
+  
+  ## Request Body
+  ```json
+  {
+    "bookingId": 1,
+    "category": "HK",
+    "customerNote": "Need extra towels"
+  }
+  ```
+  
+  ### Request Body Parameters
+  - `bookingId` (Long, required): ID của booking
+  - `category` (string, required): Loại yêu cầu (HK, MAINTENANCE, ROOM_SERVICE...)
+  - `customerNote` (string, required): Ghi chú từ khách hàng
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Service request created successfully",
+    "result": {
+      "id": 1,
+      "bookingId": 1,
+      "bookingCode": "BK-1234567890",
+      "customerNote": "Need extra towels",
+      "category": "HK",
+      "state": "OPEN",
+      "createdAt": "2025-11-01T10:00:00",
+      "updatedAt": "2025-11-01T10:00:00",
+      "assignment": null
+    }
+  }
+  ```
+  
+  ## Lưu ý
+  - Yêu cầu tạo mới ở trạng thái OPEN
+  - Cần phân công nhân viên để xử lý
+  
+}
+

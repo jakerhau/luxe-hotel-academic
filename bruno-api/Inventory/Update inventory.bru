@@ -1,0 +1,84 @@
+meta {
+  name: Update inventory
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/inventory/{{inventoryId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  "roomTypeId": 1,
+  "date": "2025-01-01",
+  "allotment": 100
+}
+
+vars:pre-request {
+  hotelId: 1
+  inventoryId: 1
+}
+
+docs {
+  # Update Inventory API
+  
+  ## Mô tả
+  API này cập nhật thông tin của một inventory record đã tồn tại.
+  
+  ## Endpoint
+  `PUT {{PrefixURL}}/hotels/{hotelId}/inventory/{inventoryId}`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  - `inventoryId` (Long): ID của inventory record cần cập nhật
+  
+  ## Request Body (Tất cả các trường là optional):
+  - `date` (String): Ngày mới (format: YYYY-MM-DD)
+  - `allotment` (Integer): Số lượng phòng có sẵn mới (0-999)
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Inventory updated successfully",
+    "result": {
+      "id": 1,
+      "hotelId": 1,
+      "roomTypeId": 1,
+      "roomTypeName": "Deluxe Room",
+      "date": "2025-01-01",
+      "allotment": 100,
+      "available": 100,
+      "booked": 0
+    }
+  }
+  ```
+  
+  ### Lỗi - Không tìm thấy (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Inventory not found"
+  }
+  ```
+  
+  ### Lỗi Validation (400 Bad Request):
+  
+  ```json
+  {
+    "status": 400,
+    "message": "Allotment must be non-negative"
+  }
+  ```
+  
+  ## Lưu ý
+  - Chỉ cập nhật các trường được gửi trong request body
+  - Allotment phải nằm trong khoảng 0-999
+  - Date phải theo format YYYY-MM-DD
+}

@@ -1,0 +1,172 @@
+meta {
+  name: Hold room
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{PrefixURL}}/public/hotels/{{hotelId}}/hold
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "roomTypeId": 1,
+    "ratePlanId": 1,
+    "checkinDate": "2025-11-01",
+    "checkoutDate": "2025-11-02",
+    "qty": 1,
+    "packageId": 1
+  }
+}
+
+vars:pre-request {
+  hotelId: 1
+}
+
+docs {
+  # Hold Room API
+  
+  ## Mô tả
+  API này cho phép khách hàng tạm thời giữ phòng cho một khoảng thời gian cụ thể. Hệ thống sẽ thực hiện một Database Transaction với hai bước:
+  
+  **Bước 1:** INSERT một bản ghi mới vào bảng `holds` với `state = 'ACTIVE'` và `expires_at` là thời điểm hiện tại + 15 phút.
+  
+  **Bước 2:** Với mỗi đêm trong khoảng thời gian khách ở, INSERT một bản ghi vào bảng `inventory_ledger` với `hold_delta = +qty`. Cột `hold_id` sẽ trỏ về bản ghi vừa tạo ở Bước 1.
+  
+  Nếu cả hai bước thành công, transaction được COMMIT. Nếu có lỗi, toàn bộ sẽ được ROLLBACK.
+  
+  ## Endpoint
+  `POST {{PrefixURL}}/api/public/hotels/{hotelId}/hold`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  
+  ## Request Body
+  - `roomTypeId` (Long, required): ID của loại phòng
+  - `ratePlanId` (Long, required): ID của gói giá/rate plan
+  - `checkinDate` (String, required): Ngày nhận phòng (format: YYYY-MM-DD)
+  - `checkoutDate` (String, required): Ngày trả phòng (format: YYYY-MM-DD)
+  - `qty` (Integer, required): Số lượng phòng muốn giữ (tối thiểu 1)
+  - `packageId` (Long, optional): ID của gói dịch vụ (nếu có)
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Room held successfully",
+    "result": {
+      "holdId": 1,
+      "token": "550e8400-e29b-41d4-a716-446655440000",
+      "roomTypeName": "Deluxe Room",
+      "ratePlanName": "Standard Rate",
+      "checkinDate": "2025-01-01",
+      "checkoutDate": "2025-01-03",
+      "packageName": "Breakfast Package",
+      "qty": 2,
+      "expiresAt": "2025-01-01T10:15:00",
+      "hotelId": 1,
+      "hotelName": "Hotel ABC"
+    }
+  }
+  ```
+  
+  ### Lỗi - Khách sạn không tìm thấy (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Hotel not found"
+  }
+  ```
+  
+  ### Lỗi - Loại phòng không tìm thấy (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Room type not found"
+  }
+  ```
+  
+  ### Lỗi - Rate plan không tìm thấy (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Rate plan not found"
+  }
+  ```
+  
+  ### Lỗi - Package không tìm thấy (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Package not found"
+  }
+  ```
+  
+  ### Lỗi - Ngày không hợp lệ (400 Bad Request):
+  
+  ```json
+  {
+    "status": 400,
+    "message": "Invalid date range"
+  }
+  ```
+  
+  ### Lỗi - Không đủ phòng (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Inventory not found"
+  }
+  ```
+  
+  ### Lỗi - Duplicate key constraint (500 Internal Server Error):
+  
+  ```json
+  {
+    "status": 500,
+    "message": "An unexpected error occurred: duplicate key value violates unique constraint"
+  }
+  ```
+  
+  ## Database Transaction Flow
+  
+  1. **Validation Phase:**
+     - Kiểm tra Hotel, RoomType, RatePlan tồn tại
+     - Validate Package nếu được cung cấp
+     - Kiểm tra ngày hợp lệ (checkout > checkin)
+     - Kiểm tra inventory có đủ phòng cho từng ngày
+  
+  2. **Transaction Phase:**
+     - **Bước 1:** Tạo Hold record với:
+       - `token`: UUID tự động generate
+       - `state`: "ACTIVE"
+       - `expires_at`: now + 15 phút
+       - `created_at`: now
+     - **Bước 2:** Tạo InventoryLedger records cho từng ngày:
+       - `hold_delta`: +qty
+       - `book_delta`: 0
+       - `hold_id`: trỏ về Hold vừa tạo
+  
+  3. **Response Phase:**
+     - Trả về HoldResponse với token và thông tin chi tiết
+  
+  ## Lưu ý quan trọng
+  
+  - **Hold expires:** Sau 15 phút, hold sẽ tự động hết hạn và được cleanup bởi scheduled task
+  - **Token usage:** Token được sử dụng để xác thực khi booking hoặc release hold
+  - **Inventory tracking:** Mỗi hold tạo một bản ghi riêng trong `inventory_ledger` để track chính xác
+  - **Transaction safety:** Toàn bộ quá trình nằm trong một database transaction
+  - **No authentication:** API này không yêu cầu authentication vì dành cho khách hàng
+  - **Package support:** Package là optional, có thể null trong response
+  - **Unique constraint:** Hiện tại có thể gặp lỗi duplicate key nếu tạo nhiều hold cho cùng ngày
+}

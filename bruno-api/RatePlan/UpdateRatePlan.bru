@@ -1,0 +1,83 @@
+meta {
+  name: Update Rate plan
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/rate-plans/{{ratePlanId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "code": "RL-882",
+    "name": "test rate 2",
+    "policyJson": "{\"notes\": \"Gói giá linh hoạt thứ hai, phù hợp cho khách du lịch tự do.\"}"
+  }
+}
+
+vars:pre-request {
+  ratePlanId: 1
+  hotelId: 1
+}
+
+docs {
+  # Update Rate Plan API
+  
+  ## Mô tả
+  API này cập nhật thông tin của một rate plan đã tồn tại.
+  
+  ## Endpoint
+  `PUT {{PrefixURL}}/hotels/{hotelId}/rate-plans/{ratePlanId}`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  - `ratePlanId` (Long): ID của rate plan cần cập nhật
+  
+  ## Request Body
+  - `code` (String, required): Mã định danh của rate plan
+  - `name` (String, required): Tên của rate plan
+  - `policyJson` (String, required): JSON chứa thông tin chính sách
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Updated rate plan",
+    "result": {
+      "id": 1,
+      "code": "RL-882",
+      "name": "test rate 2",
+      "policyJson": "{\"notes\": \"Gói giá linh hoạt thứ hai, phù hợp cho khách du lịch tự do.\"}"
+    }
+  }
+  ```
+  
+  ### Lỗi - Không tìm thấy (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Rate plan not found"
+  }
+  ```
+  
+  ### Lỗi - Code đã tồn tại (400 Bad Request):
+  
+  ```json
+  {
+    "status": 400,
+    "message": "Rate plan code already exists"
+  }
+  ```
+  
+  ## Lưu ý
+  - Code của rate plan phải unique trong cùng một hotel
+  - policyJson là một string JSON chứa các thông tin chính sách
+  - Tất cả các trường đều bắt buộc
+}

@@ -1,0 +1,95 @@
+meta {
+  name: Update room type
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/room-types/{{id}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Premium Suite",
+    "description": "Luxury suite with panoramic view",
+    "amenities": [
+      "WiFi",
+      "TV",
+      "Minibar",
+      "Premium Bed"
+    ],
+    "coverImage": "https://example.com/images/premium-suite-cover.jpg",
+    "galleryImages": [
+      "https://example.com/images/premium-suite-1.jpg",
+      "https://example.com/images/premium-suite-2.jpg"
+    ]
+  }
+}
+
+vars:pre-request {
+  hotelId: 1
+  id: 4
+}
+
+docs {
+  # Update Room Type API
+  
+  ## Mô tả
+  API này cập nhật thông tin của một loại phòng đã tồn tại.
+  
+  ## Endpoint
+  `PUT {{PrefixURL}}/hotels/{hotelId}/room-types/{id}`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  - `id` (Long): ID của loại phòng cần cập nhật
+  
+  ## Request Body (Tất cả các trường là optional):
+  - `name` (String): Tên loại phòng mới
+  - `description` (String): Mô tả mới
+  - `price` (Double): Giá mặc định mới
+  - `maxOccupancy` (Integer): Số người tối đa mới
+  - `amenities` (List<String>): Danh sách tiện ích mới
+  - `coverImage` (String): URL ảnh bìa mới
+  - `galleryImages` (List<String>): Danh sách URL ảnh trong gallery mới
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Updated room type ID: 4",
+    "result": {
+      "id": 4,
+      "code": "RT-1698123456789-126",
+      "name": "Premium Suite",
+      "capacity": 2,
+      "description": "Luxury suite with panoramic view",
+      "amenities": ["WiFi", "TV", "Minibar", "Premium Bed"],
+      "coverImage": "https://example.com/images/premium-suite-cover.jpg",
+      "galleryImages": [
+        "https://example.com/images/premium-suite-1.jpg",
+        "https://example.com/images/premium-suite-2.jpg"
+      ]
+    }
+  }
+  ```
+  
+  ### Lỗi - Không tìm thấy (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Room type not found"
+  }
+  ```
+  
+  ## Lưu ý
+  - Chỉ cập nhật các trường được gửi trong request body
+  - Code không thể thay đổi sau khi tạo
+  - Capacity mặc định là 2 nếu không được chỉ định
+}

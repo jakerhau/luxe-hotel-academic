@@ -1,0 +1,56 @@
+meta {
+  name: Check if inventory exist
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/inventory/exists/room-types/{{roomTypeId}}/date/{{date}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  hotelId: 1
+  roomTypeId: 1
+  date: 2025-01-01
+}
+
+docs {
+  # Check If Inventory Exists API
+  
+  ## Mô tả
+  API này kiểm tra xem inventory có tồn tại cho một loại phòng và ngày cụ thể hay không.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/hotels/{hotelId}/inventory/exists/room-types/{roomTypeId}/date/{date}`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  - `roomTypeId` (Long): ID của loại phòng
+  - `date` (LocalDate): Ngày (format: YYYY-MM-DD)
+  
+  ## Response
+  
+  ### Tồn tại (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "true"
+  }
+  ```
+  
+  ### Không tồn tại (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "false"
+  }
+  ```
+  
+  ## Lưu ý
+  - API này chỉ trả về boolean để kiểm tra tồn tại
+  - Không trả về dữ liệu chi tiết của inventory
+}

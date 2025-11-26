@@ -1,0 +1,71 @@
+meta {
+  name: Create Rate plan
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/rate-plans
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "code": "RL-881",
+    "name": "test rate",
+    "policyJson": "{\"notes\": \"Gói giá linh hoạt nhất, phù hợp cho khách du lịch tự do.\"}"
+  }
+}
+
+vars:pre-request {
+  hotelId: 1
+}
+
+docs {
+  # Create Rate Plan API
+  
+  ## Mô tả
+  API này tạo một rate plan (gói giá) mới cho khách sạn. Rate plan định nghĩa các quy tắc và chính sách giá cả.
+  
+  ## Endpoint
+  `POST {{PrefixURL}}/hotels/{hotelId}/rate-plans`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  
+  ## Request Body
+  - `code` (String, required): Mã định danh của rate plan (unique trong hotel)
+  - `name` (String, required): Tên của rate plan
+  - `policyJson` (String, required): JSON chứa thông tin chính sách
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Created rate plan",
+    "result": {
+      "id": 1,
+      "code": "RL-881",
+      "name": "test rate",
+      "policyJson": "{\"notes\": \"Gói giá linh hoạt nhất, phù hợp cho khách du lịch tự do.\"}"
+    }
+  }
+  ```
+  
+  ### Lỗi - Code đã tồn tại (400 Bad Request):
+  
+  ```json
+  {
+    "status": 400,
+    "message": "Rate plan code already exists"
+  }
+  ```
+  
+  ## Lưu ý
+  - Code của rate plan phải unique trong cùng một hotel
+  - policyJson là một string JSON có thể chứa các thông tin như cancellation policy, breakfast inclusion, etc.
+}

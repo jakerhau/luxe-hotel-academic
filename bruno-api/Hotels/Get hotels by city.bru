@@ -1,0 +1,78 @@
+meta {
+  name: Get hotels by city
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{PrefixURL}}/hotels/city/{{city}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  city: Hanoi
+}
+
+docs {
+  # Get Hotels By City API
+  
+  ## Mô tả
+  API này cho phép lấy danh sách các khách sạn trong một thành phố cụ thể.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/hotels/city/{city}`
+  
+  ## Path Parameters
+  - `city` (String): Tên thành phố (ví dụ: Hanoi, Ho Chi Minh)
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Fetched hotels successfully",
+    "result": [
+      {
+        "id": 1,
+        "name": "Hotel ABC",
+        "city": "Hanoi",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "currency": "VND",
+        "hotelDescription": "A lovely hotel in the heart of the city.",
+        "amenities": [
+          "Free WiFi",
+          "Swimming Pool",
+          "Gym"
+        ],
+        "coverImage": "https://example.com/images/hotel-abc-cover.jpg",
+        "galleryImages": [
+          "https://example.com/images/hotel-abc-1.jpg"
+        ],
+        "taxConfigJson": {
+          "vat": 10,
+          "serviceTax": 5
+        }
+      }
+    ]
+  }
+  ```
+  
+  ### Danh sách trống (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Fetched hotels successfully",
+    "result": []
+  }
+  ```
+  
+  ## Lưu ý
+  - API tìm kiếm hotel theo tên city chính xác
+  - Trả về danh sách trống nếu không có hotel nào trong city đó
+  
+}
+

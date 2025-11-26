@@ -1,0 +1,55 @@
+# ============================================
+# LUXE GUEST WEB - Development (Next.js)
+# (Project-local compose)
+# ============================================
+
+services:
+  guest-web-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.web.dev
+    image: luxe-guest-web:dev
+    container_name: guest-web-dev
+    restart: unless-stopped
+
+    ports:
+      - "${WEB_GUEST_DEV_PORT:-8082}:3030"
+
+    environment:
+      - NODE_ENV=development
+      - NEXT_TELEMETRY_DISABLED=1
+      - WATCHPACK_POLLING=true
+      - CHOKIDAR_USEPOLLING=true
+      - CHOKIDAR_INTERVAL=200
+      - API_BASE_URL=${API_BASE_URL:-http://localhost:8088}
+
+    command: sh -c "npx next dev --turbopack -H 0.0.0.0"
+
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+
+    networks:
+      - luxe-hotel
+
+    stdin_open: true
+    tty: true
+
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 1G
+        reservations:
+          cpus: '1'
+          memory: 512M
+
+    labels:
+      - "com.luxe.app=guest-web"
+      - "com.luxe.environment=development"
+
+networks:
+  luxe-hotel:
+    name: luxe-hotel
+    driver: bridge

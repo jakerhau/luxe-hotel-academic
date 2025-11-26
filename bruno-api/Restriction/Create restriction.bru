@@ -1,0 +1,96 @@
+meta {
+  name: Create restriction
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/restrictions
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "roomTypeId": 1,
+    "date": "2025-01-01",
+    "scope": "ALL",
+    "minLos": 2,
+    "maxLos": 7,
+    "cta": false,
+    "ctd": false,
+    "stopSellDirect": false,
+    "stopSellOta": false,
+    "autoCloseThreshold": 0
+  }
+}
+
+vars:pre-request {
+  hotelId: 1
+}
+
+docs {
+  # Create Restriction API
+  
+  ## Mô tả
+  API này tạo một restriction (hạn chế) mới cho một loại phòng trong một ngày.
+  
+  ## Endpoint
+  `POST {{PrefixURL}}/hotels/{hotelId}/restrictions`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  
+  ## Request Body
+  ```json
+  {
+    "roomTypeId": 1,
+    "date": "2025-01-01",
+    "scope": "ALL",
+    "minLos": 2,
+    "maxLos": 7,
+    "cta": false,
+    "ctd": false,
+    "stopSellDirect": false,
+    "stopSellOta": false,
+    "autoCloseThreshold": 0
+  }
+  ```
+  
+  ### Request Body Parameters
+  - `roomTypeId` (Long, required): ID của loại phòng
+  - `date` (String, required): Ngày (format: YYYY-MM-DD)
+  - `scope` (String, required): Phạm vi áp dụng (ALL, DIRECT, OTA) - mặc định: "ALL"
+  - `minLos` (Integer): Số đêm tối thiểu (1-30)
+  - `maxLos` (Integer): Số đêm tối đa (1-30)
+  - `cta` (Boolean): Closed to Arrival
+  - `ctd` (Boolean): Closed to Departure
+  - `stopSellDirect` (Boolean): Stop sell direct
+  - `stopSellOta` (Boolean): Stop sell OTA
+  - `autoCloseThreshold` (Integer): Ngưỡng auto close (0-100)
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Restriction added successfully",
+    "result": {
+      "id": 1,
+      "hotelId": 1,
+      "roomTypeId": 1,
+      "roomTypeName": "Deluxe Room",
+      "date": "2025-01-01",
+      "scope": "ALL",
+      "closedToArrival": false,
+      "closedToDeparture": false,
+      "minLengthOfStay": 2,
+      "maxLengthOfStay": 7
+    }
+  }
+  ```
+  
+}
+

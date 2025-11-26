@@ -1,0 +1,121 @@
+meta {
+  name: Revenue report
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{PrefixURL}}/admin/report/revenue?start_date={{start_date}}&end_date={{end_date}}
+  body: none
+  auth: bearer
+}
+
+headers {
+  Authorization: Bearer {{adminToken}}
+}
+
+params:query {
+  start_date: {{start_date}}
+  end_date: {{end_date}}
+}
+
+vars:pre-request {
+  start_date: 2025-01-01
+  end_date: 2025-01-31
+}
+
+docs {
+  # Revenue Report API
+  
+  ## Mô tả
+  API này cho phép manager xem báo cáo tổng doanh thu thu được trong một khoảng thời gian nhất định.
+  
+  ## Endpoint
+  `GET {{PrefixURL}}/admin/report/revenue`
+  
+  ## Headers
+  
+  - `Authorization: Bearer {token}` - JWT token của manager (required)
+  
+  ## Query Parameters
+  
+  ### Bắt buộc:
+  - `start_date` (string): Ngày bắt đầu (format: YYYY-MM-DD)
+  - `end_date` (string): Ngày kết thúc (format: YYYY-MM-DD)
+  
+  ## Response
+  
+  ### Thành công (200 OK):
+  
+  ```json
+  {
+    "status": 200,
+    "message": "Revenue report retrieved successfully",
+    "result": {
+      "dateRange": {
+        "startDate": "2025-01-01",
+        "endDate": "2025-01-31"
+      },
+      "summary": {
+        "totalRevenue": 850000000,
+        "currency": "VND",
+        "totalBookings": 120,
+        "averageRevenuePerBooking": 7083333.33,
+        "maxDailyRevenue": 45000000,
+        "minDailyRevenue": 15000000
+      },
+      "dailyData": [
+        {
+          "date": "2025-01-01",
+          "revenue": 32000000,
+          "bookings": 8
+        },
+        {
+          "date": "2025-01-02",
+          "revenue": 28000000,
+          "bookings": 5
+        },
+        {
+          "date": "2025-01-03",
+          "revenue": 45000000,
+          "bookings": 12
+        }
+      ]
+    }
+  }
+  ```
+  
+  ## Business Logic
+  
+  ### 1. Lấy danh sách payments
+  - Lấy từ bảng `payments` trong khoảng thời gian
+  - Điều kiện: `createdAt BETWEEN startDateTime AND endDateTime`
+  - Chỉ tính payments có status = 'CAPTURED' hoặc 'AUTHORIZED'
+  - Lọc theo hotel của user hiện tại
+  
+  ### 2. Tính doanh thu theo ngày
+  - Nhóm payments theo ngày
+  - Tổng `amount` trong mỗi ngày
+  - Đếm số bookings trong mỗi ngày
+  
+  ### 3. Báo cáo theo ngày
+  - Mỗi ngày trong khoảng sẽ có 1 record
+  - Bao gồm: date, revenue, bookings
+  
+  ### 4. Tổng kết (Summary)
+  - `totalRevenue`: Tổng doanh thu trong khoảng thời gian
+  - `currency`: Đơn vị tiền tệ (mặc định: VND)
+  - `totalBookings`: Tổng số booking có payment
+  - `averageRevenuePerBooking`: Doanh thu trung bình mỗi booking
+  - `maxDailyRevenue`: Doanh thu cao nhất trong 1 ngày
+  - `minDailyRevenue`: Doanh thu thấp nhất trong 1 ngày (không tính ngày không có doanh thu)
+  
+  ## Lưu ý
+  - API yêu cầu authentication (manager/admin login)
+  - Chỉ tính payments đã thu thành công (CAPTURED/AUTHORIZED)
+  - Revenue được tính từ `createdAt` của payment
+  - Nếu không có doanh thu trong 1 ngày, revenue = 0 và bookings = 0
+  - Tất cả số tiền được làm tròn 2 chữ số thập phân
+  
+}
+

@@ -1,0 +1,91 @@
+meta {
+  name: Create room type
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{PrefixURL}}/hotels/{{hotelId}}/room-types
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Deluxe Suite",
+    "description": "Spacious suite with ocean view and premium amenities",
+    "price": 150,
+    "maxOccupancy": 2,
+    "amenities": ["WiFi", "TV", "Air Conditioning", "Minibar"],
+    "coverImage": "https://example.com/images/deluxe-suite-cover.jpg",
+    "galleryImages": [
+      "https://example.com/images/deluxe-suite-1.jpg",
+      "https://example.com/images/deluxe-suite-2.jpg",
+      "https://example.com/images/deluxe-suite-3.jpg"
+    ]
+  }
+}
+
+vars:pre-request {
+  hotelId: 1
+}
+
+docs {
+  # Create Room Type API
+  
+  ## Mô tả
+  API này tạo một loại phòng (room type) mới cho khách sạn. Room type định nghĩa các đặc điểm chung của một nhóm phòng.
+  
+  ## Endpoint
+  `POST {{PrefixURL}}/hotels/{hotelId}/room-types`
+  
+  ## Path Parameters
+  - `hotelId` (Long): ID của khách sạn
+  
+  ## Request Body
+  - `name` (String, required): Tên loại phòng
+  - `description` (String, optional): Mô tả
+  - `price` (Double, optional): Giá mặc định
+  - `maxOccupancy` (Integer, optional): Số người tối đa (mặc định: 2)
+  - `amenities` (List<String>, optional): Danh sách tiện ích
+  - `coverImage` (String, optional): URL ảnh bìa
+  - `galleryImages` (List<String>, optional): Danh sách URL ảnh trong gallery
+  
+  ## Response
+  
+  ### Thành công (201 Created):
+  
+  ```json
+  {
+    "status": 201,
+    "message": "Created room type for hotel ID: 1",
+    "result": {
+      "id": 1,
+      "code": "RT-1698123456789-123",
+      "name": "Deluxe Suite",
+      "capacity": 2,
+      "description": "Spacious suite with ocean view and premium amenities",
+      "amenities": ["WiFi", "TV", "Air Conditioning", "Minibar"],
+      "coverImage": "https://example.com/images/deluxe-suite-cover.jpg",
+      "galleryImages": [
+        "https://example.com/images/deluxe-suite-1.jpg",
+        "https://example.com/images/deluxe-suite-2.jpg",
+        "https://example.com/images/deluxe-suite-3.jpg"
+      ]
+    }
+  }
+  ```
+  
+  ### Lỗi - Hotel không tồn tại (404 Not Found):
+  
+  ```json
+  {
+    "status": 404,
+    "message": "Hotel not found"
+  }
+  ```
+  
+  ## Lưu ý
+  - Code sẽ được tự động tạo nếu không được cung cấp (format: RT-timestamp-random)
+  - Capacity mặc định là 2 nếu không được chỉ định
+}
